@@ -1,0 +1,17 @@
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+artifacts/
+*.db
+*.db-wal
+*.db-shm
+.env
+*.pem
+*.key
+graphify-out/
