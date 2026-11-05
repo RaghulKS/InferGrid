@@ -1,0 +1,45 @@
+syntax = "proto3";
+package infergrid.v1;
+
+service ControlPlane {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (Ack);
+  rpc Acquire(WorkerSession) returns (Lease);
+  rpc Start(LeaseOwner) returns (Ack);
+  rpc Finish(FinishRequest) returns (Ack);
+  rpc Drain(WorkerSession) returns (Ack);
+}
+
+message WorkerSession { string worker_id = 1; string session = 2; }
+message RegisterRequest {
+  string worker_id = 1;
+  repeated string runtimes = 2;
+  uint32 capacity = 3;
+  uint64 memory_mb = 4;
+  string accelerator = 5;
+  repeated string precisions = 6;
+  string inventory_json = 7;
+}
+message RegisterResponse { string session = 1; double heartbeat_interval_s = 2; }
+message HeartbeatRequest {
+  WorkerSession worker = 1;
+  repeated string loaded_models = 2;
+  string telemetry_json = 3;
+}
+message Lease {
+  bool available = 1;
+  string job_id = 2;
+  uint64 generation = 3;
+  string worker_id = 4;
+  string model_manifest_json = 5;
+  string payload_json = 6;
+  double deadline_unix = 7;
+}
+message LeaseOwner { WorkerSession worker = 1; string job_id = 2; uint64 generation = 3; }
+message FinishRequest {
+  LeaseOwner owner = 1;
+  string result_json = 2;
+  string error = 3;
+  bool retryable = 4;
+}
+message Ack { bool accepted = 1; }
