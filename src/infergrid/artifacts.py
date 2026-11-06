@@ -1,0 +1,122 @@
+"""Integrity and format checks for operator-provisioned, immutable model files."""
+
+import hashlib
+import json
+from pathlib import Path, PurePosixPath, PureWindowsPath
+
+from infergrid.contracts import ModelManifest
+
+
+def safe_path(root: str | Path, relative: str) -> Path:
+    root = Path(root).resolve(strict=True)
+    if (
+        not relative
+        or "\\" in relative
+        or PurePosixPath(relative).is_absolute()
+        or PureWindowsPath(relative).drive
+        or ".." in PurePosixPath(relative).parts
+    ):
+        raise ValueError("artifact path must be relative and contain no traversal")
+    path = (root / relative).resolve(strict=True)
+    if not path.is_relative_to(root) or not path.is_file():
+        raise ValueError("artifact must be a file inside the approved root")
+    return path
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_integrity(manifest: ModelManifest, root: str | Path) -> Path:
+    try:
+        path = safe_path(root, manifest.path)
+        if path.stat().st_size != manifest.size_bytes:
+            raise ValueError("artifact size mismatch")
+        if sha256_file(path) != manifest.sha256:
+            raise ValueError("artifact checksum mismatch")
+        return path
+    except (OSError, RuntimeError) as exc:
+        raise ValueError(f"artifact cannot be accessed: {exc}") from exc
+
+
+def validate_onnx_structure(path: Path) -> None:
+    import onnx
+
+    model = onnx.load_model(path, load_external_data=False)
+    # Single-file artifacts keep every byte covered by the manifest digest.
+    for tensor in _onnx_tensors(model):
+        if tensor.data_location == onnx.TensorProto.EXTERNAL or tensor.external_data:
+            raise ValueError("ONNX external data is unsupported; use a self-contained model")
+    onnx.checker.check_model(model, full_check=True)
+
+
+def _onnx_tensors(message):
+    if message.DESCRIPTOR.full_name == "onnx.TensorProto":
+        yield message
+        return
+    for field, value in message.ListFields():
+        if field.message_type is not None:
+            for child in value if field.is_repeated else [value]:
+                yield from _onnx_tensors(child)
+
+
+def validate_snapshot(path: Path, root: str | Path) -> dict:
+    if path.stat().st_size > 4_000_000:
+        raise ValueError("snapshot index is too large")
+    index = json.loads(path.read_text(encoding="utf-8"))
+    if set(index) != {"model", "files"} or not isinstance(index["model"], str):
+        raise ValueError("snapshot index requires model and files")
+    if not isinstance(index["files"], list) or not 1 <= len(index["files"]) <= 10000:
+        raise ValueError("snapshot files must be a bounded list")
+    weights = False
+    seen = set()
+    for entry in index["files"]:
+        if set(entry) != {"path", "sha256", "size_bytes"}:
+            raise ValueError("invalid snapshot file entry")
+        item = safe_path(root, entry["path"])
+        if item.suffix not in {".json", ".txt", ".safetensors", ".model", ".tiktoken"}:
+            raise ValueError("snapshot contains unsupported or unsafe serialization")
+        if entry["path"] in seen:
+            raise ValueError("duplicate snapshot file")
+        seen.add(entry["path"])
+        if item.stat().st_size != entry["size_bytes"] or sha256_file(item) != entry["sha256"]:
+            raise ValueError("snapshot file integrity mismatch")
+        weights |= item.suffix == ".safetensors"
+    if not weights:
+        raise ValueError("snapshot must contain safetensors weights")
+    return index
+
+
+def validate_manifest(manifest: ModelManifest, root: str | Path) -> ModelManifest:
+    """Reject before registry admission; smoke execution must actually succeed."""
+    from infergrid.runtimes import load_runtime
+
+    try:
+        path = verify_integrity(manifest, root)
+        if manifest.runtime == "onnx":
+            if path.suffix != ".onnx":
+                raise ValueError("ONNX runtime requires .onnx")
+            validate_onnx_structure(path)
+        elif manifest.runtime == "reference" and path.suffix != ".npz":
+            raise ValueError("reference runtime requires a safe .npz artifact")
+        elif manifest.runtime == "vllm":
+            validate_snapshot(path, root)
+        runtime = load_runtime(manifest, root)
+        try:
+            payload = (
+                {"prompt": "Hello", "max_tokens": 1}
+                if manifest.runtime == "vllm"
+                else {"inputs": [[0.0] * manifest.input_width]}
+            )
+            runtime.infer_batch([payload])
+        finally:
+            runtime.close()
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError(f"artifact validation failed: {type(exc).__name__}: {exc}") from exc
+    return manifest
