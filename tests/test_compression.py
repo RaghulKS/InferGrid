@@ -1,0 +1,32 @@
+import numpy as np
+import pytest
+
+from infergrid.compression import prepare_models
+
+
+def test_reference_prep_needs_only_numpy(tmp_path):
+    result = prepare_models(tmp_path, reference_only=True)
+    assert result["manifests"][0]["runtime"] == "reference"
+    before = (tmp_path / "reference.npz").read_bytes()
+    prepare_models(tmp_path, reference_only=True)
+    assert (tmp_path / "reference.npz").read_bytes() == before
+
+
+def test_iris_onnx_quantization_and_heldout_quality(tmp_path):
+    pytest.importorskip("sklearn")
+    pytest.importorskip("skl2onnx")
+    report = prepare_models(tmp_path, repetitions=2)
+    assert report["dataset"]["test_samples"] == 30
+    assert len(report["results"]) == 3
+    for result in report["results"]:
+        assert result["accuracy"] >= 0.8
+        assert result["samples_per_second"] > 0
+        assert result["provider"] == "CPUExecutionProvider"
+        assert np.isfinite(result["max_abs_error_vs_sklearn_fp32"])
+    assert report["results"][0]["max_abs_error_vs_sklearn_fp32"] < 0.001
+    assert report["results"][0]["quality_gate"]["passed"]
+    # This model's INT8 probability drift exceeds the stated fidelity budget.
+    assert not report["results"][1]["quality_gate"]["passed"]
+    assert not report["results"][2]["quality_gate"]["passed"]
+    with np.load(tmp_path / "evaluation-inputs.npz", allow_pickle=False) as inputs:
+        assert inputs["inputs"].shape == (30, 4)
