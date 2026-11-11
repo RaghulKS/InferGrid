@@ -9,6 +9,10 @@ def service_token():
     token = os.environ.get("INFERGRID_TOKEN", "")
     if not token and os.environ.get("INFERGRID_TOKEN_FILE"):
         token = Path(os.environ["INFERGRID_TOKEN_FILE"]).read_text().strip()
+    if ("INFERGRID_TOKEN" in os.environ or "INFERGRID_TOKEN_FILE" in os.environ) and len(
+        token
+    ) < 32:
+        raise ValueError("configured service token must contain at least 32 characters")
     return token
 
 
@@ -32,8 +36,10 @@ def validate_bind(host):
 def channel(target):
     import grpc
 
-    options = [("grpc.max_send_message_length", 2_000_000),
-               ("grpc.max_receive_message_length", 2_000_000)]
+    options = [
+        ("grpc.max_send_message_length", 2_000_000),
+        ("grpc.max_receive_message_length", 2_000_000),
+    ]
     ca = os.getenv("INFERGRID_TLS_CA")
     if ca:
         credentials = grpc.ssl_channel_credentials(Path(ca).read_bytes())

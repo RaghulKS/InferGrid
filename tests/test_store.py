@@ -11,8 +11,16 @@ from infergrid.store import Conflict, Overloaded, Store
 def setup(tmp_path):
     now = [1000.0]
     store = Store(tmp_path / "state.db", clock=lambda: now[0], heartbeat_s=10, lease_s=5)
-    model = ModelManifest(id="test", version="1", runtime="reference", path="weights.json",
-                          sha256="a" * 64, size_bytes=100, license="MIT", provenance="test")
+    model = ModelManifest(
+        id="test",
+        version="1",
+        runtime="reference",
+        path="weights.json",
+        sha256="a" * 64,
+        size_bytes=100,
+        license="MIT",
+        provenance="test",
+    )
     store.register_model(model)
     info = WorkerInfo(id="w1", runtimes=["reference"], memory_mb=100, capacity=2)
     session = store.register_worker(info)
@@ -121,8 +129,13 @@ def test_worker_restart_recovers_immediately(setup):
 
 def test_gpu_allocation_cannot_be_registered_twice(setup):
     store, _, _, _, _ = setup
-    gpu = WorkerInfo(id="gpu1", runtimes=["onnx"], accelerator="cuda", memory_mb=1000,
-                     inventory={"gpu_uuids": ["GPU-owned"]})
+    gpu = WorkerInfo(
+        id="gpu1",
+        runtimes=["onnx"],
+        accelerator="cuda",
+        memory_mb=1000,
+        inventory={"gpu_uuids": ["GPU-owned"]},
+    )
     store.register_worker(gpu)
     with pytest.raises(Conflict):
         store.register_worker(gpu.model_copy(update={"id": "gpu2"}))
