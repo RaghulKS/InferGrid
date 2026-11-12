@@ -1,0 +1,129 @@
+{
+  "id": null,
+  "uid": "infergrid-inference",
+  "title": "InferGrid / Inference throughput and latency",
+  "tags": [
+    "infergrid"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request throughput",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(infergrid_requests_total[1m])) by (outcome)",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "P50 job duration",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5, sum(rate(infergrid_job_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "P99 job duration",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.99, sum(rate(infergrid_job_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.git
+.local
+.venv
+artifacts
+**/__pycache__
+*.db*
+.env
+*.pem
+*.key
+.pytest_cache
+.ruff_cache
+graphify-out

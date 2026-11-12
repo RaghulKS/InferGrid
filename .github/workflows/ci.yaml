@@ -1,0 +1,57 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.13"
+          enable-cache: true
+      - run: uv sync --locked --python 3.12 --extra evaluation --extra gpu
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src/infergrid --ignore-missing-imports --exclude proto
+      - run: uv run pytest -q
+      - run: uv run python scripts/generate_proto.py && git diff --exit-code -- src/infergrid/proto
+      - run: uv run pip-audit --skip-editable
+      - run: kubectl kustomize deploy/kubernetes/base > /tmp/infergrid-cpu.yaml
+      - run: kubectl kustomize deploy/kubernetes/overlays/gpu > /tmp/infergrid-gpu.yaml
+      - run: docker build -f deploy/docker/Dockerfile -t infergrid:local .
+      - run: docker compose -f deploy/docker/compose.yaml config --no-interpolate --no-path-resolution
+      - name: Create isolated CPU Kubernetes cluster
+        uses: helm/kind-action@v1.15.1
+        with:
+          version: v0.30.0
+          kubectl_version: v1.34.0
+          node_image: kindest/node:v1.34.0
+          cluster_name: infergrid
+          wait: 60s
+      - name: Prepare reference model and private development token
+        run: |
+          uv run python scripts/prepare_models.py --output artifacts --reference-only
+          mkdir -p .local
+          uv run python -c "import secrets; from pathlib import Path; Path('.local/control-token').write_text(secrets.token_urlsafe(48))"
+          chmod 600 .local/control-token
+      - name: Deploy CPU workers and control plane
+        run: |
+          kind load docker-image infergrid:local --name infergrid
+          kubectl --context kind-infergrid create namespace infergrid
+          kubectl --context kind-infergrid -n infergrid create secret generic infergrid-auth --from-file=token=.local/control-token
+          kubectl --context kind-infergrid apply -k deploy/kubernetes/base
+          kubectl --context kind-infergrid -n infergrid rollout status deployment/infergrid-control --timeout=120s
+          kubectl --context kind-infergrid -n infergrid rollout status deployment/infergrid-worker --timeout=120s
+      - name: Exercise inference, pod replacement, scaling and persistent restart
+        run: uv run python scripts/kubernetes/smoke.py --context kind-infergrid --manifest artifacts/reference.manifest.json
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Scan committed history for secrets
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.0 detect --source=/repo --redact --exit-code=1

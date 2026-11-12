@@ -1,0 +1,129 @@
+{
+  "id": null,
+  "uid": "infergrid-artifacts",
+  "title": "InferGrid / Model deployment and validation",
+  "tags": [
+    "infergrid"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Registry models",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_models",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Rejected artifacts",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_artifact_validations_total{outcome=\"rejected\"}",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Load failures",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_model_load_failures_total",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": null,
+  "uid": "infergrid-workers",
+  "title": "InferGrid / Worker and accelerator health",
+  "tags": [
+    "infergrid"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Workers by state",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_workers",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Worker heartbeat age",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_worker_heartbeat_age_seconds",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Active jobs",
+      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_jobs{state=\"running\"}",
+          "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    }
+  ]
+}

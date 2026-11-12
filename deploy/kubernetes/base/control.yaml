@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infergrid-control
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: infergrid-control}
+  template:
+    metadata:
+      labels: {app: infergrid-control, app.kubernetes.io/part-of: infergrid}
+    spec:
+      serviceAccountName: infergrid
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: prepare-artifact
+          image: infergrid:local
+          imagePullPolicy: IfNotPresent
+          command: [python, /app/scripts/prepare_models.py, --output, /artifacts, --reference-only]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: artifacts, mountPath: /artifacts}
+            - {name: tmp, mountPath: /tmp}
+      containers:
+        - name: control
+          image: infergrid:local
+          imagePullPolicy: IfNotPresent
+          args: [serve, --db, /state/infergrid.db, --artifacts, /artifacts, --host, 0.0.0.0]
+          env:
+            - {name: INFERGRID_ALLOW_INSECURE, value: "1"}
+            - name: INFERGRID_TOKEN
+              valueFrom:
+                secretKeyRef: {name: infergrid-auth, key: token}
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: grpc, containerPort: 50051}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: state, mountPath: /state}
+            - {name: artifacts, mountPath: /artifacts, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: state
+          persistentVolumeClaim: {claimName: infergrid-state}
+        - name: artifacts
+          persistentVolumeClaim: {claimName: infergrid-artifacts}
+        - name: tmp
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infergrid-control
+spec:
+  selector: {app: infergrid-control}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+    - {name: grpc, port: 50051, targetPort: grpc}

@@ -1,0 +1,86 @@
+name: infergrid
+x-app: &app
+  image: infergrid:local
+  build:
+    context: ../..
+    dockerfile: deploy/docker/Dockerfile
+  environment: &app-env
+    INFERGRID_TOKEN_FILE: /run/secrets/control_token
+    INFERGRID_ALLOW_INSECURE: "1"
+  secrets: [control_token]
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  networks: [private]
+services:
+  artifacts:
+    <<: *app
+    entrypoint: [python, /app/scripts/prepare_models.py]
+    command: [--output, /artifacts, --reference-only]
+    volumes: [artifacts:/artifacts]
+  control:
+    <<: *app
+    command: [serve, --db, /state/infergrid.db, --artifacts, /artifacts, --host, 0.0.0.0]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: [state:/state, artifacts:/artifacts:ro]
+    depends_on:
+      artifacts: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    stop_grace_period: 30s
+  worker:
+    <<: *app
+    command: [worker, --target, control:50051, --artifacts, /artifacts, --id, compose-cpu, --capacity, "8", --metrics-host, 0.0.0.0, --metrics-port, "9101"]
+    volumes: [artifacts:/artifacts:ro]
+    depends_on:
+      control: {condition: service_healthy}
+    stop_grace_period: 30s
+    healthcheck:
+      test: [CMD, infergrid, worker-health, --max-age, "30"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus]
+    volumes:
+      - ../monitoring/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alerts.yaml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    secrets: [control_token]
+    networks: [private]
+    ports: ["127.0.0.1:9090:9090"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    secrets: [grafana_password]
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    networks: [private]
+    ports: ["127.0.0.1:3000:3000"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+networks:
+  private:
+    internal: true
+volumes:
+  state:
+  artifacts:
+  prometheus:
+  grafana:
+secrets:
+  control_token:
+    file: ../../.local/control-token
+  grafana_password:
+    file: ../../.local/grafana-password

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infergrid-worker
+spec:
+  replicas: 1
+  template:
+    spec:
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: worker
+          image: infergrid:gpu
+          args: [worker, --target, infergrid-control:50051, --artifacts, /artifacts, --id, "$(POD_NAME)", --provider, CUDAExecutionProvider, --capacity, "8", --metrics-host, 0.0.0.0, --metrics-port, "9101"]
+          resources:
+            requests: {cpu: "1", memory: 2Gi, nvidia.com/gpu: "1"}
+            limits: {cpu: "4", memory: 8Gi, nvidia.com/gpu: "1"}

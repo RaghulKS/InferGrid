@@ -1,0 +1,5 @@
+FROM infergrid:local
+USER root
+RUN uv pip uninstall --python /app/.venv/bin/python onnxruntime \
+    && uv pip install --python /app/.venv/bin/python 'onnxruntime-gpu[cuda,cudnn]==1.32.0'
+USER 10001:10001
