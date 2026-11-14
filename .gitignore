@@ -15,3 +15,4 @@ artifacts/
 *.pem
 *.key
 graphify-out/
+benchmarks/results/**/.runtime/

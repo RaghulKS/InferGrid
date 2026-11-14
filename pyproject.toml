@@ -41,5 +41,8 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "src/infergrid/proto/*" = ["ALL"]
 
+[tool.ruff.format]
+exclude = ["src/infergrid/proto/*"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/infergrid"]
