@@ -1,3 +1,5 @@
+from zipfile import ZipFile
+
 import numpy as np
 import pytest
 
@@ -10,6 +12,12 @@ def test_reference_prep_needs_only_numpy(tmp_path):
     before = (tmp_path / "reference.npz").read_bytes()
     prepare_models(tmp_path, reference_only=True)
     assert (tmp_path / "reference.npz").read_bytes() == before
+    second = tmp_path / "second"
+    prepare_models(second, reference_only=True)
+    assert (second / "reference.npz").read_bytes() == before
+    with ZipFile(second / "reference.npz") as archive:
+        assert all(item.date_time == (1980, 1, 1, 0, 0, 0) for item in archive.infolist())
+        assert all(item.create_system == 3 for item in archive.infolist())
 
 
 def test_iris_onnx_quantization_and_heldout_quality(tmp_path):

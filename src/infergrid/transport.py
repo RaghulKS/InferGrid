@@ -53,15 +53,18 @@ class ControlPlane(rpc.ControlPlaneServicer):
         return pb.RegisterResponse(session=session, heartbeat_interval_s=self.store.heartbeat_s / 3)
 
     async def Heartbeat(self, request, context):
-        await self.call(
+        if len(request.active_leases) > 128:
+            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "too many active leases")
+        revoked = await self.call(
             context,
             self.store.heartbeat,
             request.worker.worker_id,
             request.worker.session,
             list(request.loaded_models),
             json.loads(request.telemetry_json or "{}"),
+            [(lease.job_id, lease.generation) for lease in request.active_leases],
         )
-        return pb.Ack(accepted=True)
+        return pb.Ack(accepted=True, revoked_job_ids=revoked)
 
     async def Acquire(self, request, context):
         lease = await self.call(context, self.store.acquire, request.worker_id, request.session)

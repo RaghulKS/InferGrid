@@ -1,5 +1,6 @@
 """Small real inference backends. Optional framework imports remain lazy."""
 
+import asyncio
 import json
 import os
 from pathlib import Path
@@ -134,6 +135,7 @@ class OnnxRuntime:
     def infer_batch(self, payloads: list[dict]) -> list[dict]:
         dtype = np.float16 if self.input.type == "tensor(float16)" else np.float32
         inputs, sizes = tensor_inputs(payloads, self.manifest.input_width, dtype)
+        assert self.output is not None
         output = self.session.run([self.output.name], {self.input.name: inputs})[0]
         return tensor_results(output, sizes, self.manifest.output_width)
 
@@ -155,11 +157,13 @@ class VllmRuntime:
         if parsed.scheme == "http" and parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
             raise ValueError("plaintext vLLM endpoint must use loopback")
         token = os.environ.get("INFERGRID_VLLM_TOKEN", "")
+        self.endpoint = endpoint.rstrip("/") + "/"
+        self.headers = {"Authorization": f"Bearer {token}"} if token else {}
         self.client = httpx.Client(
-            base_url=endpoint.rstrip("/") + "/",
+            base_url=self.endpoint,
             timeout=60,
             trust_env=False,
-            headers={"Authorization": f"Bearer {token}"} if token else {},
+            headers=self.headers,
         )
         self.model = index["model"]
         try:
@@ -195,6 +199,25 @@ class VllmRuntime:
             data = response.json()
             results.append({"text": data["choices"][0]["text"], "usage": data.get("usage", {})})
         return results
+
+    async def ainfer(self, payload: dict, timeout_s: float):
+        """A cancelled job closes its own HTTP transport without affecting peers."""
+        import httpx
+
+        if not np.isfinite(timeout_s) or not 0 < timeout_s <= 86400:
+            raise ValueError("generation timeout must be positive and at most 86400 seconds")
+        request = self._request(payload)
+        async with asyncio.timeout(timeout_s):
+            async with httpx.AsyncClient(
+                base_url=self.endpoint,
+                headers=self.headers,
+                timeout=timeout_s,
+                trust_env=False,
+            ) as client:
+                response = await client.post("completions", json=request)
+                response.raise_for_status()
+                data = response.json()
+                return {"text": data["choices"][0]["text"], "usage": data.get("usage", {})}
 
     def stream(self, payload: dict):
         with self.client.stream(

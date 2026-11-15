@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 
 import httpx
@@ -68,6 +69,50 @@ def test_actual_onnx_cpu_and_provider_rejection(tmp_path):
     with pytest.raises(ValueError, match="INT8 manifest"):
         load_runtime(manifest.model_copy(update={"precision": "int8"}), tmp_path)
     runtime.close()
+
+
+async def test_vllm_async_parity_and_cancellation_cleanup(monkeypatch):
+    runtime = object.__new__(VllmRuntime)
+    runtime.model = "pinned-model"
+    runtime.endpoint = "http://127.0.0.1/v1/"
+    runtime.headers = {}
+    started, closed = asyncio.Event(), asyncio.Event()
+
+    class Transport(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            import json
+
+            payload = json.loads(request.content)
+            if payload["prompt"] == "wait":
+                started.set()
+                await asyncio.Event().wait()
+            return httpx.Response(
+                200, json={"choices": [{"text": "Hi"}], "usage": {"completion_tokens": 1}}
+            )
+
+        async def aclose(self):
+            closed.set()
+
+    actual_client = httpx.AsyncClient
+    monkeypatch.setattr(
+        httpx, "AsyncClient", lambda **kwargs: actual_client(transport=Transport(), **kwargs)
+    )
+    assert await runtime.ainfer({"prompt": "hello", "max_tokens": 1}, 1) == {
+        "text": "Hi",
+        "usage": {"completion_tokens": 1},
+    }
+    assert closed.is_set()
+    closed.clear()
+    request = asyncio.create_task(runtime.ainfer({"prompt": "wait"}, 10))
+    await asyncio.wait_for(started.wait(), 1)
+    request.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await request
+    assert closed.is_set()
+    closed.clear()
+    with pytest.raises(TimeoutError):
+        await runtime.ainfer({"prompt": "wait"}, 0.01)
+    assert closed.is_set()
 
 
 def test_vllm_adapter_request_contract_without_claiming_gpu():

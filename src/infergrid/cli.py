@@ -86,6 +86,7 @@ def main():
     report.add_argument("--output", default="benchmarks/report.html")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     try:
         if args.command == "serve":
             import uvicorn

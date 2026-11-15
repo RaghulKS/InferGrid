@@ -52,6 +52,7 @@ class Worker:
         self.provider = provider
         self.stop = asyncio.Event()
         self.tasks = set()
+        self.leases = {}
         self.runtime_lock = asyncio.Condition()
         self.model_key = None
         self.runtime = None
@@ -112,15 +113,13 @@ class Worker:
             entered = True
             remaining = lease.deadline_unix - time.time()
             payload = json.loads(lease.payload_json)
+            if remaining <= 0:
+                raise TimeoutError("job deadline expired during model loading")
             if batcher:
                 result = await batcher.submit(payload, time.monotonic() + remaining)
             else:
                 # vLLM receives concurrent independent requests; it owns token-level batching.
-                result = (
-                    await asyncio.wait_for(
-                        asyncio.to_thread(runtime.infer_batch, [payload]), max(0, remaining)
-                    )
-                )[0]
+                result = await runtime.ainfer(payload, timeout_s=max(0.001, remaining))
             request = pb.FinishRequest(owner=owner, result_json=json.dumps(result, allow_nan=False))
         except asyncio.CancelledError:
             raise
@@ -163,15 +162,22 @@ class Worker:
                     GPU_FREE.set(device["free_bytes"])
                     if "utilization" in device:
                         GPU_UTIL.set(device["utilization"])
-                await self.stub.Heartbeat(
+                response = await self.stub.Heartbeat(
                     pb.HeartbeatRequest(
                         worker=identity,
                         loaded_models=[self.model_key] if self.model_key else [],
                         telemetry_json=json.dumps(inventory),
+                        active_leases=[
+                            pb.LeaseOwner(job_id=lease[0], generation=lease[1])
+                            for lease in self.leases.values()
+                        ],
                     ),
                     timeout=3,
                     metadata=metadata(),
                 )
+                for task, lease in tuple(self.leases.items()):
+                    if lease[0] in response.revoked_job_ids:
+                        task.cancel()
                 path = health_path()
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(str(time.time()))
@@ -220,6 +226,7 @@ class Worker:
             try:
                 while not self.stop.is_set() and not self.stale:
                     self.tasks = {t for t in self.tasks if not t.done()}
+                    self.leases = {t: lease for t, lease in self.leases.items() if not t.done()}
                     if len(self.tasks) >= self.capacity:
                         await asyncio.wait(
                             self.tasks, timeout=0.1, return_when=asyncio.FIRST_COMPLETED
@@ -227,7 +234,9 @@ class Worker:
                         continue
                     lease = await self.stub.Acquire(identity, timeout=3, metadata=metadata())
                     if lease.available:
-                        self.tasks.add(asyncio.create_task(self.execute(lease, identity)))
+                        task = asyncio.create_task(self.execute(lease, identity))
+                        self.tasks.add(task)
+                        self.leases[task] = (lease.job_id, lease.generation)
                     else:
                         await asyncio.sleep(0.05)
                 with suppress(grpc.aio.AioRpcError):

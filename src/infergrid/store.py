@@ -251,7 +251,7 @@ class Store:
             raise Conflict("worker session expired; register again")
         return row
 
-    def heartbeat(self, worker_id, session, loaded_models=None, inventory=None):
+    def heartbeat(self, worker_id, session, loaded_models=None, inventory=None, active_leases=()):
         with self.tx() as db:
             row = self.session(db, worker_id, session)
             info = json.loads(row["info"])
@@ -269,6 +269,18 @@ class Store:
                 "AND session=? AND state IN ('scheduled','running') AND lease_until>?",
                 (self.clock() + self.lease_s, worker_id, session, self.clock()),
             )
+            revoked = []
+            for job_id, generation in active_leases:
+                job = db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
+                if (
+                    job is None
+                    or job["state"] not in ACTIVE
+                    or job["generation"] != generation
+                    or job["worker_id"] != worker_id
+                    or job["session"] != session
+                ):
+                    revoked.append(job_id)
+            return revoked
 
     def drain(self, worker_id, session=None):
         with self.tx() as db:

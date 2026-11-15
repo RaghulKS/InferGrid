@@ -91,7 +91,7 @@ async def run_benchmark(url, config, output):
                     "index": index,
                     "state": state,
                     "error": error,
-                    "latency_s": time.perf_counter() - offered_at,
+                    "latency_s": time.perf_counter() - (offered_at if arrival_rate else began),
                     "client_queue_s": began - offered_at,
                 }
 
@@ -146,6 +146,7 @@ def local_demo(output, requests=100):
     port, grpc_port = free_port(), free_port()
     url = f"http://127.0.0.1:{port}"
     processes, streams = [], []
+    exporters = {}
     ownership = runtime_dir / "ownership.json"
 
     def spawn(name, arguments):
@@ -163,6 +164,8 @@ def local_demo(output, requests=100):
         return process
 
     def worker(name, batch_size=8, wait=5):
+        metrics_port = free_port()
+        exporters[name] = f"http://127.0.0.1:{metrics_port}/metrics"
         return spawn(
             name,
             [
@@ -179,6 +182,8 @@ def local_demo(output, requests=100):
                 str(batch_size),
                 "--batch-wait-ms",
                 str(wait),
+                "--metrics-port",
+                str(metrics_port),
             ],
         )
 
@@ -284,6 +289,11 @@ def local_demo(output, requests=100):
                         )
                     )
                 for process in active:
+                    name = process.args[process.args.index("--id") + 1]
+                    with httpx.Client(trust_env=False) as metrics_client:
+                        (root / f"{name}-metrics.prom").write_text(
+                            metrics_client.get(exporters[name]).text
+                        )
                     process.terminate()
                     process.wait(10)
                 time.sleep(2.2)

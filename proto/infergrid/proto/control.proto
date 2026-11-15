@@ -25,6 +25,7 @@ message HeartbeatRequest {
   WorkerSession worker = 1;
   repeated string loaded_models = 2;
   string telemetry_json = 3;
+  repeated LeaseOwner active_leases = 4;
 }
 message Lease {
   bool available = 1;
@@ -42,4 +43,4 @@ message FinishRequest {
   string error = 3;
   bool retryable = 4;
 }
-message Ack { bool accepted = 1; }
+message Ack { bool accepted = 1; repeated string revoked_job_ids = 2; }

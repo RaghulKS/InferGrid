@@ -78,6 +78,9 @@ def test_cancellation_fences_result_and_frees_reservation(setup):
     lease = store.acquire("w1", session)
     store.start("w1", session, job["id"], lease["generation"])
     store.cancel(job["id"])
+    assert store.heartbeat("w1", session, active_leases=[(job["id"], lease["generation"])]) == [
+        job["id"]
+    ]
     with pytest.raises(Conflict):
         store.finish("w1", session, job["id"], lease["generation"], result={"ok": True})
     assert store.workers()[0]["active_jobs"] == 0

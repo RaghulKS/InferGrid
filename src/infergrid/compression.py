@@ -1,11 +1,14 @@
 """Reproducible ONNX quantization and quality measurements on held-out inputs."""
 
+import io
 import json
+import os
 import platform
 import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 import numpy as np
 
@@ -44,8 +47,13 @@ def quantize_onnx(source: Path, dynamic: Path, static: Path, calibration: np.nda
 
     if len(calibration) == 0 or not np.isfinite(calibration).all():
         raise ValueError("calibration requires finite representative samples")
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = int(os.environ.get("INFERGRID_ORT_THREADS", "1"))
+    options.inter_op_num_threads = 1
     name = (
-        ort.InferenceSession(str(source), providers=["CPUExecutionProvider"]).get_inputs()[0].name
+        ort.InferenceSession(str(source), sess_options=options, providers=["CPUExecutionProvider"])
+        .get_inputs()[0]
+        .name
     )
 
     class Reader(CalibrationDataReader):
@@ -71,6 +79,8 @@ def evaluate(root: Path, manifests: list[ModelManifest], inputs, labels, baselin
     if repetitions < 1 or len(inputs) < 1 or len(inputs) != len(labels):
         raise ValueError("evaluation requires matching inputs/labels and positive repetitions")
     from importlib.metadata import version
+
+    import onnxruntime as ort
 
     records = []
     for manifest in manifests:
@@ -114,10 +124,13 @@ def evaluate(root: Path, manifests: list[ModelManifest], inputs, labels, baselin
             "passed": records[-1]["max_abs_error_vs_sklearn_fp32"] <= 0.05,
         }
     try:
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        commit = (
+            os.environ.get("INFERGRID_COMMIT")
+            or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        )
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
     except (subprocess.SubprocessError, FileNotFoundError):
-        commit = "unavailable"
+        commit = os.environ.get("INFERGRID_COMMIT", "unavailable")
         dirty = None
     return {
         "timestamp": datetime.now(UTC).isoformat(),
@@ -129,7 +142,8 @@ def evaluate(root: Path, manifests: list[ModelManifest], inputs, labels, baselin
             "gpu_count": 0,
         },
         "versions": {
-            name: version(name) for name in ("numpy", "onnx", "onnxruntime", "scikit-learn")
+            **{name: version(name) for name in ("numpy", "onnx", "scikit-learn")},
+            "onnxruntime": ort.__version__,
         },
         "dataset": {
             "name": "Iris",
@@ -155,11 +169,17 @@ def prepare_models(output: str | Path, *, reference_only=False, repetitions=10):
     reference = root / "reference.npz"
     if not reference.exists():
         rng = np.random.default_rng(42)
-        np.savez(
-            reference,
-            weights=rng.normal(size=(4, 3)).astype(np.float32),
-            bias=np.zeros(3, np.float32),
-        )
+        with ZipFile(reference, "w", compression=ZIP_STORED) as archive:
+            for name, array in (
+                ("weights", rng.normal(size=(4, 3)).astype("<f4")),
+                ("bias", np.zeros(3, dtype="<f4")),
+            ):
+                content = io.BytesIO()
+                np.lib.format.write_array(content, array, version=(1, 0), allow_pickle=False)
+                info = ZipInfo(name + ".npy", date_time=(1980, 1, 1, 0, 0, 0))
+                info.create_system = 3
+                info.external_attr = 0o600 << 16
+                archive.writestr(info, content.getvalue())
     manifest = manifest_for(reference, model_id="reference", version="1", runtime="reference")
     manifest = manifest.model_copy(
         update={

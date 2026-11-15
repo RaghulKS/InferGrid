@@ -148,12 +148,15 @@ def run(root: Path, repetitions=1000):
         ],
     }
     try:
-        report["commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        report["commit"] = (
+            os.environ.get("INFERGRID_COMMIT")
+            or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        )
         report["working_tree_dirty"] = bool(
             subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
         )
     except (subprocess.SubprocessError, FileNotFoundError):
-        report["commit"] = "unavailable"
+        report["commit"] = os.environ.get("INFERGRID_COMMIT", "unavailable")
     prepare_models(root, repetitions=10)
     with np.load(root / "evaluation-inputs.npz", allow_pickle=False) as data:
         inputs, labels = data["inputs"], data["labels"]
