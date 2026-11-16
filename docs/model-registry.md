@@ -1,0 +1,17 @@
+# Immutable model registry
+
+An operator places artifacts under a configured root and registers a manifest via
+`POST /v1/models` or `infergrid model register --manifest FILE`. The manifest pins
+identity, version, size, SHA256, safe relative path, runtime, precision, dimensions,
+accelerator estimate, license and provenance. Admission runs structural and real
+smoke-inference checks before committing the version. Identical registration is
+idempotent; differing metadata for the same version conflicts.
+
+Workers verify bytes again before loading. Mount artifacts read-only during
+execution. Distribute the same artifact bytes to each worker; database metadata
+alone does not transfer models. Snapshot indexes hash every included safetensors
+file. External ONNX tensor data is intentionally rejected rather than accepting
+unhashed companions. An artifact replaced after registration fails its digest.
+
+Compiler-produced ONNX files can use this same validation path. There is no custom
+compiler, TensorRT engine adapter, upload server or remote-code execution feature.
