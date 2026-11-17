@@ -114,6 +114,7 @@ def server_command(python: Path, model: Path):
         "--generation-config",
         "vllm",
         "--disable-log-requests",
+        "--disable-prefix-caching",
     ]
 
 
@@ -356,6 +357,19 @@ def run(model, output, requests=24):
         "license": "Apache-2.0",
         "manifest": manifest.model_dump(),
         "hardware": hardware,
+        "runtime_versions": json.loads(
+            subprocess.check_output(
+                [
+                    str(python),
+                    "-c",
+                    "import importlib.metadata as m,json; "
+                    "print(json.dumps({n:m.version(n) "
+                    "for n in ('vllm','torch','transformers')}))",
+                ],
+                text=True,
+                timeout=15,
+            )
+        ),
         "gpu_count": 1,
         "configuration": {
             "gpu_memory_utilization": 0.35,
@@ -366,6 +380,7 @@ def run(model, output, requests=24):
             "max_output_tokens": 64,
             "temperature": 0,
             "seed": 42,
+            "prefix_caching": False,
         },
         "limits": [
             "Short controlled run on one allocated GPU; no production availability claim.",

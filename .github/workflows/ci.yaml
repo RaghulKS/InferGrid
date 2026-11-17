@@ -15,7 +15,7 @@ jobs:
       - run: uv sync --locked --python 3.12 --extra evaluation --extra gpu
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy src/infergrid --ignore-missing-imports --exclude proto
+      - run: uv run mypy src/infergrid --ignore-missing-imports --follow-imports skip --check-untyped-defs --exclude proto
       - run: uv run pytest -q
       - run: uv run python scripts/generate_proto.py && git diff --exit-code -- src/infergrid/proto
       - run: uv run pip-audit --skip-editable

@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+from typing import Any
 
 from prometheus_client import Histogram
 
@@ -22,7 +23,7 @@ class DynamicBatcher:
         self.runtime = runtime
         self.max_size = max_size
         self.wait_s = wait_ms / 1000
-        self.queue = asyncio.Queue(maxsize=capacity)
+        self.queue: asyncio.Queue[Any] = asyncio.Queue(maxsize=capacity)
         self.task = None
         self.closed = False
 

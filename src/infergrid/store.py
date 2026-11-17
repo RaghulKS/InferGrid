@@ -411,7 +411,7 @@ class Store:
                     locality = f"{model['id']}:{model['version']}" in info["loaded_models"]
                     free = info["memory_mb"] - reserved - job["memory_mb"]
                     if self.policy == "locality":
-                        score = (not locality, count / info["capacity"], free, worker["id"])
+                        score: tuple = (not locality, count / info["capacity"], free, worker["id"])
                     elif self.policy == "best-fit":
                         score = (free, count, worker["id"])
                     else:
