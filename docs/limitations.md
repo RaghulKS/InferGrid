@@ -1,0 +1,26 @@
+# Limits and unverified scope
+
+- Single control plane, SQLite/local disk, no automatic leader failover or replicated store.
+  State survives process/pod restart with its volume, not loss of that volume.
+- No multi-tenant isolation, per-client authorization, user billing or public upload service.
+  Control-plane participants share one administrative trust domain.
+- Small, conservative GPU memory estimates and one cached tensor model per worker.
+  External memory pressure can still produce OOM. No allocator-fragmentation predictor.
+- One CUDA-visible GPU per worker. No validated MIG topology, cross-node GPU networking,
+  custom accelerator provisioning, firmware operations or large physical fleet deployment.
+- Tensor runtime subprocesses provide owned-process supervision, not a hostile-code sandbox.
+  Approved model roots should be immutable/read-only; hashes do not remove native parser risks.
+- Final-result job API; SSE is a runtime/benchmark feature. No transparent replay of partial
+  streams. Cancellation fences publication; already-started kernels can still complete.
+- The vLLM adapter trusts an operator-launched local server advertising the pinned name.
+  Snapshot hashes verify local bytes but cannot cryptographically attest server-loaded weights.
+- ONNX supports one dynamic-rank2 float input and one dense rank2 output; external tensor
+  data is rejected. No arbitrary multimodal schema, TensorRT engine or custom compiler adapter.
+- Tiny Iris model/data and authored LLM prompts are not representative production quality
+  benchmarks. Failed INT8 fidelity gates prohibit a blanket compression-success claim.
+- GPU SLURM and CPU Kubernetes evidence are separate unless an actual tunnel-integrated run
+  is recorded. GPU Kubernetes profiles alone do not validate GPU pods.
+- Short controlled experiments do not establish long-term availability, SLOs or scaling gains.
+  No hardware embedded-edge, multi-GPU, pruning or quantized-vLLM result is claimed absent evidence.
+- CLI focuses on supported operations; it does not implement every illustrative command in
+  the initial brief. See `infergrid --help` for actual syntax.

@@ -1,0 +1,11 @@
+{
+  "requests": 1000,
+  "concurrency": 8,
+  "warmup": 20,
+  "job": {
+    "model": "iris",
+    "version": "fp32",
+    "payload": {"inputs": [[5.1, 3.5, 1.4, 0.2]]},
+    "timeout_s": 60
+  }
+}
