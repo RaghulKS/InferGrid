@@ -51,6 +51,10 @@ def kernel_evidence(root, manifest, inputs):
     """Provider registration alone cannot prove any kernel ran on GPU."""
     import onnxruntime as ort
 
+    if "CUDAExecutionProvider" not in ort.get_available_providers():
+        raise ValueError("CUDAExecutionProvider is unavailable for kernel profiling")
+    if hasattr(ort, "preload_dlls"):
+        ort.preload_dlls(directory="")
     options = ort.SessionOptions()
     options.intra_op_num_threads = options.inter_op_num_threads = 1
     options.enable_profiling = True
@@ -58,6 +62,9 @@ def kernel_evidence(root, manifest, inputs):
     session = ort.InferenceSession(
         str(root / manifest.path), options, providers=["CUDAExecutionProvider"]
     )
+    if session.get_providers()[0] != "CUDAExecutionProvider":
+        raise ValueError("CUDA provider failed to initialize for kernel profiling")
+    session.disable_fallback()
     session.run(None, {session.get_inputs()[0].name: inputs[:1].astype(np.float32)})
     profile_path = Path(session.end_profiling())
     events = json.loads(profile_path.read_text(encoding="utf-8"))

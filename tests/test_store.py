@@ -153,3 +153,18 @@ def test_priority_aging_and_placement_event(setup):
     assert event["detail"]["eligible"] == ["w1"]
     assert store.get(first["id"])["state"] == "queued"
     assert "session" not in json.dumps(store.get(higher["id"]))
+
+
+def test_status_snapshot_does_not_block_job_claim(setup):
+    store, _, _, session, request = setup
+    job = store.submit(request)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        with store.tx(write=False) as snapshot:
+            snapshot.execute("SELECT COUNT(*) FROM jobs").fetchone()
+            lease = pool.submit(store.acquire, "w1", session).result(timeout=2)
+            assert lease["job_id"] == job["id"]
+            assert (
+                snapshot.execute("SELECT state FROM jobs WHERE id=?", (job["id"],)).fetchone()[0]
+                == "queued"
+            )
+    assert store.get(job["id"])["state"] == "scheduled"

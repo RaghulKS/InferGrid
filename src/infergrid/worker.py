@@ -83,13 +83,28 @@ class Worker:
                     if manifest.runtime == "vllm":
                         from infergrid.runtimes import load_runtime
 
-                        self.runtime = await asyncio.to_thread(
-                            load_runtime, manifest, self.root, self.provider
-                        )
+                        factory = load_runtime
+                        arguments = (manifest, self.root, self.provider)
                     else:
-                        self.runtime = await asyncio.to_thread(
-                            RuntimeProcess, manifest, self.root, self.provider, min(30, remaining)
-                        )
+                        factory = RuntimeProcess
+                        arguments = (manifest, self.root, self.provider, min(30, remaining))
+                    loading = asyncio.create_task(asyncio.to_thread(factory, *arguments))
+                    try:
+                        self.runtime = await asyncio.shield(loading)
+                    except asyncio.CancelledError:
+                        # Close resources returned by a cancelled constructor thread.
+                        while not loading.done():
+                            with suppress(asyncio.CancelledError, Exception):
+                                await asyncio.shield(loading)
+                        with suppress(Exception):
+                            abandoned = loading.result()
+                            closing = asyncio.create_task(asyncio.to_thread(abandoned.close))
+                            while not closing.done():
+                                with suppress(asyncio.CancelledError):
+                                    await asyncio.shield(closing)
+                            closing.result()
+                        raise
+                    if manifest.runtime != "vllm":
                         self.batcher = DynamicBatcher(
                             self.runtime, self.batch_size, self.batch_wait_ms, self.capacity
                         )

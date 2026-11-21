@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import os
+import sys
 from pathlib import Path
 
 import httpx
@@ -16,6 +18,19 @@ def test_llm_requires_authorized_allocation(tmp_path, monkeypatch):
     monkeypatch.delenv("SLURM_JOB_ID", raising=False)
     with pytest.raises(ValueError, match="authorized InferGrid SLURM"):
         llm.run(tmp_path, tmp_path / "report.json")
+
+
+def test_venv_interpreter_preserves_its_entry_path(tmp_path, monkeypatch):
+    python = tmp_path / "venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    if os.name == "nt":
+        python.write_bytes(b"test interpreter path")
+    else:
+        python.symlink_to(sys.executable)
+        assert python.resolve() != python.absolute()
+    monkeypatch.setenv("INFERGRID_VLLM_PYTHON", str(python))
+    assert llm.vllm_interpreter() == python.absolute()
+    assert llm.server_command(llm.vllm_interpreter(), tmp_path)[0] == str(python.absolute())
 
 
 def test_snapshot_is_immutable_and_binds_safe_file_bytes(tmp_path):

@@ -92,9 +92,63 @@ def cancel(job_id: str, manifest: Path) -> None:
     subprocess.run(["scancel", job_id], check=True)
 
 
+def status(job_id: str, manifest: Path) -> dict:
+    """Reconcile exact tracked jobs with accounting before allowing a new submission."""
+    if not job_id.isdecimal():
+        raise ValueError("job ID must be numeric")
+    lock = manifest.with_suffix(".lock")
+    lock.open("x").close()
+    try:
+        state = json.loads(manifest.read_text())
+        owned = next((job for job in state["jobs"] if job["id"] == job_id), None)
+        if not owned or not owned["name"].startswith("infergrid-"):
+            raise ValueError("job ID is not in InferGrid ownership manifest")
+        result = subprocess.run(
+            [
+                "sacct",
+                "-n",
+                "-P",
+                "-j",
+                job_id,
+                "--format=JobIDRaw,JobName%100,State,ElapsedRaw,AllocTRES%200",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        row = next(
+            (
+                line.split("|")
+                for line in result.stdout.splitlines()
+                if line.split("|")[0] == job_id
+            ),
+            None,
+        )
+        if row:
+            if row[1] != owned["name"]:
+                raise ValueError("accounting job ownership does not match")
+            owned.update(state=row[2], elapsed_s=int(row[3]), allocated_resources=row[4])
+            owned["finished"] = row[2].split()[0] in {
+                "COMPLETED",
+                "FAILED",
+                "CANCELLED",
+                "TIMEOUT",
+                "OUT_OF_MEMORY",
+                "NODE_FAIL",
+                "PREEMPTED",
+                "BOOT_FAIL",
+                "DEADLINE",
+                "REVOKED",
+            }
+            write_state(manifest, state)
+        return owned
+    finally:
+        lock.unlink()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["submit", "cancel"])
+    parser.add_argument("action", choices=["submit", "cancel", "status"])
     parser.add_argument("--manifest", type=Path, default=Path(".local/slurm-ownership.json"))
     parser.add_argument("--script", type=Path)
     parser.add_argument("--partition")
@@ -109,7 +163,10 @@ def main() -> None:
     else:
         if args.job_id is None:
             parser.error("cancel requires --job-id")
-        cancel(args.job_id, args.manifest)
+        if args.action == "cancel":
+            cancel(args.job_id, args.manifest)
+        else:
+            print(json.dumps(status(args.job_id, args.manifest), indent=2))
 
 
 if __name__ == "__main__":

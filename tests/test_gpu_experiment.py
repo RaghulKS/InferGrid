@@ -1,6 +1,10 @@
 import importlib.util
+import json
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 spec = importlib.util.spec_from_file_location(
@@ -34,3 +38,42 @@ def test_gpu_report_statistics_and_privacy(monkeypatch):
     assert "uuid" not in inventory["gpus"][0]
     assert "gpu_uuids" not in inventory
     assert "hostname" not in inventory
+
+
+def test_kernel_profiler_preloads_cuda_and_rejects_fallback(tmp_path, monkeypatch):
+    calls = []
+    profile = tmp_path / "profile.json"
+    profile.write_text(json.dumps([{"cat": "Node", "args": {"provider": "CUDAExecutionProvider"}}]))
+
+    class Session:
+        def __init__(self, *_args, **_kwargs):
+            assert calls == ["preloaded"]
+
+        def get_providers(self):
+            return ["CUDAExecutionProvider"]
+
+        def disable_fallback(self):
+            pass
+
+        def get_inputs(self):
+            return [SimpleNamespace(name="input")]
+
+        def run(self, *_args):
+            calls.append("inferred")
+
+        def end_profiling(self):
+            return str(profile)
+
+    ort = SimpleNamespace(
+        get_available_providers=lambda: ["CUDAExecutionProvider"],
+        preload_dlls=lambda directory: calls.append("preloaded"),
+        SessionOptions=SimpleNamespace,
+        InferenceSession=Session,
+    )
+    monkeypatch.setitem(sys.modules, "onnxruntime", ort)
+    result = gpu.kernel_evidence(tmp_path, SimpleNamespace(path="model.onnx"), np.zeros((1, 4)))
+    assert result["gpu_kernel_observed"] and calls == ["preloaded", "inferred"]
+    calls.clear()
+    monkeypatch.setattr(Session, "get_providers", lambda _: ["CPUExecutionProvider"])
+    with pytest.raises(ValueError, match="failed to initialize"):
+        gpu.kernel_evidence(tmp_path, SimpleNamespace(path="model.onnx"), np.zeros((1, 4)))

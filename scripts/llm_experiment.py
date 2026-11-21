@@ -118,6 +118,14 @@ def server_command(python: Path, model: Path):
     ]
 
 
+def vllm_interpreter():
+    # Resolving a venv's Python symlink selects the base interpreter and loses its packages.
+    python = Path(os.environ["INFERGRID_VLLM_PYTHON"]).absolute()
+    if not python.is_file():
+        raise ValueError("INFERGRID_VLLM_PYTHON must name an existing interpreter")
+    return python
+
+
 def wait_ready(process, headers, timeout_s=300):
     until = time.monotonic() + timeout_s
     with httpx.Client(headers=headers, timeout=2, trust_env=False) as client:
@@ -319,7 +327,7 @@ def run(model, output, requests=24):
         raise ValueError("requires an authorized InferGrid SLURM GPU allocation")
     if requests < 8 or requests > 10000:
         raise ValueError("requests must be 8..10000 per concurrency setting")
-    python = Path(os.environ["INFERGRID_VLLM_PYTHON"]).resolve(strict=True)
+    python = vllm_interpreter()
     model = model.resolve(strict=True)
     hardware = public_inventory()
     memory_mb = math.ceil(hardware["gpus"][0]["total_bytes"] * 0.35 / 2**20)

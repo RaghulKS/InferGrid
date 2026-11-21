@@ -43,6 +43,11 @@ class Store:
             raise ValueError("unknown scheduling policy")
         self.policy = policy
         Path(path).parent.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(self.path, timeout=10)
+        try:
+            connection.execute("PRAGMA journal_mode=WAL")
+        finally:
+            connection.close()
         with self.tx() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS models (
@@ -67,13 +72,14 @@ class Store:
             """)
 
     @contextmanager
-    def tx(self):
+    def tx(self, *, write=True):
         db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         db.row_factory = sqlite3.Row
         try:
-            db.execute("PRAGMA journal_mode=WAL")
             db.execute("PRAGMA synchronous=FULL")
-            db.execute("BEGIN IMMEDIATE")
+            if not write:
+                db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield db
             if db.in_transaction:
                 db.commit()
@@ -105,7 +111,7 @@ class Store:
         return manifest.model_dump()
 
     def models(self):
-        with self.tx() as db:
+        with self.tx(write=False) as db:
             return [json.loads(r[0]) for r in db.execute("SELECT manifest FROM models")]
 
     @staticmethod
@@ -204,7 +210,7 @@ class Store:
         return value
 
     def get(self, job_id):
-        with self.tx() as db:
+        with self.tx(write=False) as db:
             return self.decode(db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone())
 
     def cancel(self, job_id):
@@ -291,7 +297,7 @@ class Store:
 
     def workers(self):
         now = self.clock()
-        with self.tx() as db:
+        with self.tx(write=False) as db:
             result = []
             for row in db.execute("SELECT * FROM workers"):
                 info = json.loads(row["info"])
@@ -499,7 +505,7 @@ class Store:
                 self.event(db, job_id, "succeeded", {"duration_s": self.clock() - row["created"]})
 
     def events(self, job_id=None, after=0):
-        with self.tx() as db:
+        with self.tx(write=False) as db:
             rows = db.execute(
                 "SELECT * FROM events WHERE seq>? "
                 + ("AND job_id=? " if job_id else "")
@@ -509,5 +515,5 @@ class Store:
             return [dict(r) | {"detail": json.loads(r["detail"])} for r in rows]
 
     def counts(self):
-        with self.tx() as db:
+        with self.tx(write=False) as db:
             return dict(db.execute("SELECT state,COUNT(*) FROM jobs GROUP BY state").fetchall())
