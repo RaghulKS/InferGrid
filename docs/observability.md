@@ -14,6 +14,10 @@ before startup, then run:
 docker compose -f deploy/docker/compose.yaml up --build -d
 ```
 
+Workers use an internal network. The three loopback-published services also join
+an access bridge so Docker Desktop can publish their loopback ports; worker gRPC
+and metrics ports are never published on the host.
+
 Grafana login is `admin` with the generated private password. Dashboard JSON is in
 `deploy/monitoring/grafana/dashboards/`; provisioning is file-based and editable
 source wins on restart. Panels show no data until their real series exists.
@@ -27,6 +31,13 @@ The development alert rules flag failed scrapes, unavailable workers, queue pres
 errors, tail latency, repeated lease expiration, GPU memory pressure and repeated
 model load failure. These thresholds are diagnostic defaults, not production SLOs.
 GPU metrics are only meaningful when collected from allocation-visible devices.
+
+Executed local validation is recorded in
+`benchmarks/results/observability/validation.json` with a raw metrics snapshot.
+It completed 20 reference CPU jobs, observed both scrape targets healthy, found all
+nine dashboards and queried real Prometheus data through Grafana's datasource.
+Run `uv run python deploy/monitoring/validate.py` against a running Compose stack
+to repeat it. The validation records exact container image identities and timestamps.
 
 References: [Prometheus configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/),
 [Grafana provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/).

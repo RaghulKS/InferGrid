@@ -4,7 +4,9 @@ COPY --from=uv /uv /usr/local/bin/uv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 \
     PATH="/app/.venv/bin:$PATH" HOME=/tmp
 WORKDIR /app
-COPY pyproject.toml uv.lock README.md LICENSE ./
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-install-project --no-dev --extra evaluation --extra gpu
+COPY README.md LICENSE ./
 COPY src ./src
 COPY scripts ./scripts
 RUN uv sync --locked --no-dev --extra evaluation --extra gpu --no-editable \

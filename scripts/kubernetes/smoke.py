@@ -3,9 +3,11 @@
 import argparse
 import json
 import os
+import platform
 import subprocess
 import time
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -61,7 +63,9 @@ def port_forward(context: str, port: int, log_path: Path):
                 if process.poll() is not None:
                     raise RuntimeError(f"owned port-forward failed; inspect {log_path}")
                 try:
-                    response = httpx.get(f"http://127.0.0.1:{port}/readyz", timeout=1)
+                    response = httpx.get(
+                        f"http://127.0.0.1:{port}/readyz", timeout=1, trust_env=False
+                    )
                     if response.status_code == 200:
                         yield f"http://127.0.0.1:{port}"
                         return
@@ -80,6 +84,7 @@ def port_forward(context: str, port: int, log_path: Path):
 
 
 def main() -> None:
+    started_at = datetime.now(UTC).isoformat()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--context", required=True)
     parser.add_argument("--port", type=int, default=18080)
@@ -96,7 +101,23 @@ def main() -> None:
     namespace = json.loads(kubectl(args.context, "get", "namespace", "infergrid", "-o", "json"))
     if namespace["metadata"].get("labels", {}).get("app.kubernetes.io/part-of") != "infergrid":
         raise RuntimeError("namespace ownership label is missing")
-    manifest = json.loads(args.manifest.read_text())
+    expected_manifest = json.loads(args.manifest.read_text())
+    # NPZ ZIP timestamps can differ: validate the bytes actually provisioned in the pod.
+    manifest = json.loads(
+        kubectl(
+            args.context,
+            "exec",
+            "deployment/infergrid-control",
+            "--",
+            "cat",
+            f"/artifacts/{args.manifest.name}",
+        )
+    )
+    if (manifest["id"], manifest["version"]) != (
+        expected_manifest["id"],
+        expected_manifest["version"],
+    ):
+        raise RuntimeError("deployed artifact identity differs from the requested manifest")
     workload = {
         "model": manifest["id"],
         "version": manifest["version"],
@@ -106,7 +127,7 @@ def main() -> None:
     headers = {"Authorization": f"Bearer {token}"}
     with (
         port_forward(args.context, args.port, forward_log) as url,
-        httpx.Client(base_url=url, headers=headers, timeout=15) as client,
+        httpx.Client(base_url=url, headers=headers, timeout=15, trust_env=False) as client,
     ):
         response = client.post("/v1/models", json=manifest)
         if response.status_code not in {200, 201, 409}:
@@ -132,28 +153,60 @@ def main() -> None:
     kubectl(args.context, "rollout", "status", "deployment/infergrid-control", "--timeout=120s")
     with (
         port_forward(args.context, args.port, forward_log) as url,
-        httpx.Client(base_url=url, headers=headers, timeout=15) as client,
+        httpx.Client(base_url=url, headers=headers, timeout=15, trust_env=False) as client,
     ):
         # A control-plane restart preserves previously completed job results.
         for job_id in jobs:
             response = client.get(f"/v1/jobs/{job_id}")
             response.raise_for_status()
             assert response.json()["state"] == "succeeded"
+        kubectl(args.context, "rollout", "restart", "deployment/infergrid-worker")
+        kubectl(args.context, "rollout", "status", "deployment/infergrid-worker", "--timeout=120s")
+        response = client.post("/v1/jobs", json=workload)
+        response.raise_for_status()
+        post_restart = wait_job(client, response.json()["id"])
         metrics = client.get("/metrics")
         metrics.raise_for_status()
         assert "infergrid_jobs" in metrics.text
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    pods = json.loads(kubectl(args.context, "get", "pods", "-o", "json"))
+    images = [
+        {"role": pod["metadata"]["labels"].get("app"), "image_id": status["imageID"]}
+        for pod in pods["items"]
+        if not pod["metadata"].get("deletionTimestamp")
+        for status in pod.get("status", {}).get("containerStatuses", [])
+    ]
     args.output.write_text(
         json.dumps(
             {
+                "started_at": started_at,
+                "finished_at": datetime.now(UTC).isoformat(),
+                "git_commit": subprocess.run(
+                    ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+                ).stdout.strip(),
+                "working_tree_dirty": bool(
+                    subprocess.run(
+                        ["git", "status", "--porcelain"], check=True, capture_output=True, text=True
+                    ).stdout
+                ),
+                "environment": {
+                    "platform": platform.system(),
+                    "python": platform.python_version(),
+                    "gpu_count": 0,
+                    "runtime": manifest["runtime"],
+                },
                 "context": args.context,
+                "images": images,
                 "deleted_pod": victim,
                 "completed_jobs": completed,
+                "post_restart_job": post_restart,
+                "retried_jobs": sum(job["attempts"] > 1 for job in completed),
                 "metrics_observed": True,
             },
             indent=2,
         )
     )
+    args.output.with_suffix(".prom").write_text(metrics.text)
     print(f"Kubernetes CPU smoke passed; evidence: {args.output}")
 
 

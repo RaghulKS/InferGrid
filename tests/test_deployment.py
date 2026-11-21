@@ -68,6 +68,8 @@ def test_compose_has_loopback_ports_and_private_secret_files():
     for service in config["services"].values():
         for port in service.get("ports", []):
             assert port.startswith("127.0.0.1:")
+            assert "access" in service["networks"]
+    assert config["services"]["worker"]["networks"] == ["private"]
     assert config["secrets"]["control_token"]["file"].endswith(".local/control-token")
     assert config["services"]["control"]["environment"]["INFERGRID_TOKEN_FILE"]
     for name in ("Dockerfile.dockerignore", "Dockerfile.gpu.dockerignore"):

@@ -23,6 +23,7 @@ services:
     <<: *app
     command: [serve, --db, /state/infergrid.db, --artifacts, /artifacts, --host, 0.0.0.0]
     ports: ["127.0.0.1:8080:8080"]
+    networks: [private, access]
     volumes: [state:/state, artifacts:/artifacts:ro]
     depends_on:
       artifacts: {condition: service_completed_successfully}
@@ -52,7 +53,7 @@ services:
       - ../monitoring/alerts.yaml:/etc/prometheus/alerts.yml:ro
       - prometheus:/prometheus
     secrets: [control_token]
-    networks: [private]
+    networks: [private, access]
     ports: ["127.0.0.1:9090:9090"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
@@ -67,13 +68,15 @@ services:
       - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana:/var/lib/grafana
-    networks: [private]
+    networks: [private, access]
     ports: ["127.0.0.1:3000:3000"]
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
 networks:
   private:
     internal: true
+  access:
+    driver: bridge
 volumes:
   state:
   artifacts:
