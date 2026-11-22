@@ -1,6 +1,7 @@
 """Validate a running local InferGrid Compose stack against real inference telemetry."""
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -31,6 +32,7 @@ def main():
     parser.add_argument("--api", default="http://127.0.0.1:8080")
     parser.add_argument("--prometheus", default="http://127.0.0.1:9090")
     parser.add_argument("--grafana", default="http://127.0.0.1:3000")
+    parser.add_argument("--benchmark-report", type=Path)
     parser.add_argument(
         "--output", type=Path, default=Path("benchmarks/results/observability/validation.json")
     )
@@ -133,6 +135,52 @@ def main():
         )
         response.raise_for_status()
         assert response.json()["data"]["result"], "Grafana must read real Prometheus samples"
+        benchmark_evidence = None
+        if args.benchmark_report:
+            report_bytes = args.benchmark_report.read_bytes()
+            report = json.loads(report_bytes)
+            expected = {
+                tuple(str(row[name]) for name in ("model", "version", "precision")): row
+                for row in report["results"]
+            }
+            metric_values = {}
+            for metric, column in (
+                ("infergrid_benchmark_latency_seconds", "p50_seconds"),
+                ("infergrid_benchmark_artifact_bytes", "artifact_bytes"),
+                ("infergrid_benchmark_accuracy", "accuracy"),
+            ):
+
+                def observed_benchmarks(metric=metric, column=column):
+                    response = grafana.get(
+                        "/api/datasources/proxy/uid/infergrid-prometheus/api/v1/query",
+                        params={"query": metric},
+                    )
+                    response.raise_for_status()
+                    observed = {
+                        tuple(
+                            sample["metric"][name] for name in ("model", "version", "precision")
+                        ): float(sample["value"][1])
+                        for sample in response.json()["data"]["result"]
+                    }
+                    assert set(observed) == set(expected)
+                    for key, value in observed.items():
+                        assert abs(value - float(expected[key][column])) <= max(
+                            1e-12, abs(value) * 1e-12
+                        )
+                    return [
+                        {"model": key[0], "version": key[1], "precision": key[2], "value": value}
+                        for key, value in observed.items()
+                    ]
+
+                metric_values[metric] = wait_until(observed_benchmarks)
+            benchmark_evidence = {
+                "source": str(args.benchmark_report).replace("\\", "/"),
+                "sha256": hashlib.sha256(report_bytes).hexdigest(),
+                "source_timestamp": report["timestamp"],
+                "source_commit": report["commit"],
+                "source_hardware": report["hardware"],
+                "observed_metrics": metric_values,
+            }
         response = api.get("/metrics")
         response.raise_for_status()
         metrics = response.text
@@ -183,6 +231,7 @@ def main():
                 "dashboards": dashboards,
                 "datasource_health": datasource,
                 "grafana_queried_real_samples": True,
+                "benchmark_evidence": benchmark_evidence,
                 "limitations": [
                     "Local development validation, not a production uptime test.",
                     "Reference CPU workload; no GPU observability claim.",

@@ -79,6 +79,16 @@ def test_compose_has_loopback_ports_and_private_secret_files():
         assert "*.key" in patterns
 
 
+def test_optional_benchmark_overlay_uses_read_only_existing_evidence():
+    overlay = yaml.safe_load((ROOT / "deploy/docker/compose.benchmarks.yaml").read_text())
+    control = overlay["services"]["control"]
+    assert control["environment"]["INFERGRID_BENCHMARK_REPORT"] == "/benchmarks/evaluation.json"
+    mount = control["volumes"][0]
+    assert mount["read_only"] is True
+    assert mount["bind"]["create_host_path"] is False
+    assert mount["source"].endswith("benchmarks/results/cpu/evaluation.json")
+
+
 def test_slurm_submission_tracks_exact_id_and_rejects_duplicate(tmp_path, monkeypatch):
     module = load_script("infergrid_slurm_submit", "scripts/amarel/submit.py")
     script = tmp_path / "owned.sbatch"

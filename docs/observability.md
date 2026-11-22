@@ -27,6 +27,21 @@ Worker metrics use port 9101 on the private deployment network. That exporter is
 unauthenticated; do not publish it externally. Worker readiness uses a recent
 successful control-plane heartbeat rather than process existence alone.
 
+The optional benchmark overlay publishes actual saved evaluation results:
+
+```sh
+docker compose -f deploy/docker/compose.yaml -f deploy/docker/compose.benchmarks.yaml up --build -d
+uv run python deploy/monitoring/validate.py --benchmark-report benchmarks/results/cpu/evaluation.json --output benchmarks/results/observability/with-benchmarks.json
+```
+
+It mounts the existing CPU evaluation JSON read-only. The overlay intentionally
+fails if that file is missing; the base Compose stack works without it. Quantization
+panels show the file's measured median latency, artifact bytes and held-out accuracy
+by model/version/precision. They retain the source experiment's hardware and timing
+limits; they are not measurements of the container host. GPU panels stay empty
+without actual allocated-device telemetry. The validator compares every exported
+benchmark value against the source JSON and saves its digest and provenance.
+
 The development alert rules flag failed scrapes, unavailable workers, queue pressure,
 errors, tail latency, repeated lease expiration, GPU memory pressure and repeated
 model load failure. These thresholds are diagnostic defaults, not production SLOs.

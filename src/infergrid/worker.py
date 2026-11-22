@@ -7,8 +7,10 @@ import logging
 import os
 import tempfile
 import time
+from collections.abc import Callable
 from contextlib import suppress
 from pathlib import Path
+from typing import Any
 
 import grpc
 from prometheus_client import start_http_server
@@ -80,6 +82,8 @@ class Worker:
             if self.model_key != key or self.runtime is None:
                 await self.close_runtime()
                 try:
+                    factory: Callable[..., Any]
+                    arguments: tuple[Any, ...]
                     if manifest.runtime == "vllm":
                         from infergrid.runtimes import load_runtime
 
