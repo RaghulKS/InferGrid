@@ -13,7 +13,7 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 import numpy as np
 
 from infergrid.artifacts import sha256_file, validate_manifest
-from infergrid.contracts import ModelManifest
+from infergrid.contracts import ModelManifest, NumericalGate
 from infergrid.runtimes import load_runtime
 
 
@@ -84,7 +84,7 @@ def evaluate(root: Path, manifests: list[ModelManifest], inputs, labels, baselin
 
     records = []
     for manifest in manifests:
-        validate_manifest(manifest, root)
+        validate_manifest(manifest, root, check_quality=False)
         start = time.perf_counter()
         runtime = load_runtime(manifest, root)
         load_s = time.perf_counter() - start
@@ -246,6 +246,12 @@ def prepare_models(output: str | Path, *, reference_only=False, repetitions=10):
             (static, "static-int8", "int8"),
         )
     ]
+    gate = NumericalGate(
+        inputs=test_x.tolist(),
+        expected=classifier.predict_proba(test_x).tolist(),
+        max_abs_error=0.05,
+    )
+    manifests = [item.model_copy(update={"numerical_gate": gate}) for item in manifests]
     for item in manifests:
         (root / f"iris-{item.version}.manifest.json").write_text(
             item.model_dump_json(indent=2), encoding="utf-8"

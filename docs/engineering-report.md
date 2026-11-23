@@ -37,7 +37,10 @@ does not prove physical accelerator throughput or fleet scale.
 The same Iris MLP is evaluated in FP32, dynamicINT8 and staticINT8, with separate
 training/calibration/test samples. INT8 maximum probability errors exceed the
 configured0.05 gate in the observed CPU run; artifacts also grow at this tiny size.
-These failures are retained. Integrity/loadability success is not quality approval.
+These failures are retained. Golden-output gates in generated manifests recompute
+held-out inference at admission and reject failing versions. Linux CPU instruction
+sets can produce different INT8 drift; CI tests the gate against measured error
+instead of hardcoding a Windows-specific failure outcome.
 
 ## Scaling path
 

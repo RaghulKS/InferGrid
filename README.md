@@ -50,8 +50,9 @@ uv run infergrid job status JOB_ID
 
 The reproducible Iris MLP uses 90 training, 30 calibration and 30 held-out examples.
 FP32 and INT8 artifacts, quality gates and raw timing results are generated locally.
-The observed INT8 variants fail the strict probability-fidelity gate; do not
-promote them on the strength of artifact integrity alone. This tiny model is an
+The observed Windows INT8 variants fail the strict probability-fidelity gate;
+their manifests are rejected at model admission. CPU-specific numerical results
+can differ. This tiny model is an
 engineering fixture, not a production accuracy or compression claim.
 
 ## What is implemented

@@ -5,7 +5,11 @@ An operator places artifacts under a configured root and registers a manifest vi
 identity, version, size, SHA256, safe relative path, runtime, precision, dimensions,
 accelerator estimate, license and provenance. Admission runs structural and real
 smoke-inference checks before committing the version. Identical registration is
-idempotent; differing metadata for the same version conflicts.
+idempotent; differing metadata for the same version conflicts. An optional
+numerical_gate contains bounded public golden inputs/outputs and a maximum error.
+Admission recomputes actual inference and rejects versions exceeding that budget.
+Generated Iris manifests use the held-out reference probabilities and0.05 budget;
+raw failed variants stay in evaluation reports even when admission rejects them.
 
 Workers verify bytes again before loading. Mount artifacts read-only during
 execution. Distribute the same artifact bytes to each worker; database metadata

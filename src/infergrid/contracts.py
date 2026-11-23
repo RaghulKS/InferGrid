@@ -7,6 +7,15 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 RuntimeName = Literal["reference", "onnx", "vllm"]
 
 
+class NumericalGate(BaseModel):
+    """Operator-configured golden outputs; integrity checks alone do not prove quality."""
+
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    inputs: list[list[float]] = Field(min_length=1, max_length=256)
+    expected: list[list[float]] = Field(min_length=1, max_length=256)
+    max_abs_error: float = Field(ge=0, le=1)
+
+
 class ModelManifest(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
@@ -22,6 +31,7 @@ class ModelManifest(BaseModel):
     accelerator: str = Field(default="cpu", max_length=64)
     license: str = Field(min_length=1, max_length=256)
     provenance: str = Field(min_length=1, max_length=2048)
+    numerical_gate: NumericalGate | None = None
 
 
 class JobRequest(BaseModel):

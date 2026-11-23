@@ -91,7 +91,9 @@ def validate_snapshot(path: Path, root: str | Path) -> dict:
     return index
 
 
-def validate_manifest(manifest: ModelManifest, root: str | Path) -> ModelManifest:
+def validate_manifest(
+    manifest: ModelManifest, root: str | Path, *, check_quality=True
+) -> ModelManifest:
     """Reject before registry admission; smoke execution must actually succeed."""
     from infergrid.runtimes import load_runtime
 
@@ -113,6 +115,18 @@ def validate_manifest(manifest: ModelManifest, root: str | Path) -> ModelManifes
                 else {"inputs": [[0.0] * manifest.input_width]}
             )
             runtime.infer_batch([payload])
+            if manifest.numerical_gate and check_quality:
+                import numpy as np
+
+                gate = manifest.numerical_gate
+                if manifest.runtime == "vllm":
+                    raise ValueError("numerical tensor gates require a tensor runtime")
+                expected = np.asarray(gate.expected, dtype=np.float32)
+                actual = np.asarray(runtime.infer_batch([{"inputs": gate.inputs}])[0]["outputs"])
+                if actual.shape != expected.shape or not np.isfinite(expected).all():
+                    raise ValueError("numerical gate expected output shape is invalid")
+                if np.max(np.abs(actual - expected)) > gate.max_abs_error:
+                    raise ValueError("numerical deployment gate failed")
         finally:
             runtime.close()
     except ValueError:

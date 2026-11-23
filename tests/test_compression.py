@@ -3,7 +3,9 @@ from zipfile import ZipFile
 import numpy as np
 import pytest
 
+from infergrid.artifacts import validate_manifest
 from infergrid.compression import prepare_models
+from infergrid.contracts import ModelManifest
 
 
 def test_reference_prep_needs_only_numpy(tmp_path):
@@ -38,5 +40,14 @@ def test_iris_onnx_quantization_and_heldout_quality(tmp_path):
         assert result["quality_gate"]["passed"] == (
             result["max_abs_error_vs_sklearn_fp32"] <= result["quality_gate"]["max_abs_error_limit"]
         )
+    for result in report["results"]:
+        manifest = ModelManifest.model_validate_json(
+            (tmp_path / f"iris-{result['version']}.manifest.json").read_text()
+        )
+        if result["quality_gate"]["passed"]:
+            validate_manifest(manifest, tmp_path)
+        else:
+            with pytest.raises(ValueError, match="numerical deployment gate"):
+                validate_manifest(manifest, tmp_path)
     with np.load(tmp_path / "evaluation-inputs.npz", allow_pickle=False) as inputs:
         assert inputs["inputs"].shape == (30, 4)
