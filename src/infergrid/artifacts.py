@@ -121,7 +121,7 @@ def validate_manifest(
                 gate = manifest.numerical_gate
                 if manifest.runtime == "vllm":
                     raise ValueError("numerical tensor gates require a tensor runtime")
-                expected = np.asarray(gate.expected, dtype=np.float32)
+                expected: np.ndarray = np.asarray(gate.expected, dtype=np.float32)
                 actual = np.asarray(runtime.infer_batch([{"inputs": gate.inputs}])[0]["outputs"])
                 if actual.shape != expected.shape or not np.isfinite(expected).all():
                     raise ValueError("numerical gate expected output shape is invalid")

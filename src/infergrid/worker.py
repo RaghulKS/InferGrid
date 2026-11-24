@@ -173,7 +173,7 @@ class Worker:
                 await asyncio.sleep(0.2 * 2**attempt)
 
     async def heartbeat(self, identity, interval):
-        while not self.stop.is_set():
+        while True:
             try:
                 inventory = await asyncio.to_thread(discover, self.provider)
                 for device in inventory.get("gpus", []):
@@ -209,10 +209,7 @@ class Worker:
                 LOG.exception("worker health failed")
                 self.stale = True
                 return
-            try:
-                await asyncio.wait_for(self.stop.wait(), interval)
-            except TimeoutError:
-                pass
+            await asyncio.sleep(interval)
 
     async def run(self):
         inventory = await asyncio.to_thread(discover, self.provider)
