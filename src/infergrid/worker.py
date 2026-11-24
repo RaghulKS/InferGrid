@@ -147,10 +147,20 @@ class Worker:
             return
         except Exception as exc:
             LOG.warning("job %s failed: %s", lease.job_id, exc)
+            fatal_device = any(
+                message in str(exc).lower()
+                for message in (
+                    "uncorrectable ecc",
+                    "device has been lost",
+                    "gpu is lost",
+                )
+            )
+            if fatal_device:
+                self.stop.set()
             request = pb.FinishRequest(
                 owner=owner,
                 error=f"{type(exc).__name__}: {exc}"[:2048],
-                retryable=not isinstance(exc, (ValueError, TimeoutError)),
+                retryable=fatal_device or not isinstance(exc, (ValueError, TimeoutError)),
             )
         finally:
             if entered:
