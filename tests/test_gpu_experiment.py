@@ -48,6 +48,7 @@ def test_kernel_profiler_preloads_cuda_and_rejects_fallback(tmp_path, monkeypatc
     class Session:
         def __init__(self, *_args, **_kwargs):
             assert calls == ["preloaded"]
+            assert _kwargs["providers"] == [("CUDAExecutionProvider", {"use_tf32": "0"})]
 
         def get_providers(self):
             return ["CUDAExecutionProvider"]

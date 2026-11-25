@@ -106,7 +106,10 @@ class OnnxRuntime:
         options.inter_op_num_threads = 1
         if not 1 <= options.intra_op_num_threads <= 128:
             raise ValueError("INFERGRID_ORT_THREADS must be 1..128")
-        self.session = ort.InferenceSession(str(path), sess_options=options, providers=[provider])
+        providers = (
+            [(provider, {"use_tf32": "0"})] if provider == "CUDAExecutionProvider" else [provider]
+        )
+        self.session = ort.InferenceSession(str(path), sess_options=options, providers=providers)
         self.session.disable_fallback()
         if self.session.get_providers()[0] != provider:
             raise ValueError(f"requested provider failed to initialize: {provider}")

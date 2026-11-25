@@ -60,7 +60,7 @@ def kernel_evidence(root, manifest, inputs):
     options.enable_profiling = True
     options.profile_file_prefix = str(root / "infergrid-cuda-profile")
     session = ort.InferenceSession(
-        str(root / manifest.path), options, providers=["CUDAExecutionProvider"]
+        str(root / manifest.path), options, providers=[("CUDAExecutionProvider", {"use_tf32": "0"})]
     )
     if session.get_providers()[0] != "CUDAExecutionProvider":
         raise ValueError("CUDA provider failed to initialize for kernel profiling")
@@ -141,6 +141,7 @@ def run(root: Path, repetitions=1000):
         "timestamp": datetime.now(UTC).isoformat(),
         "platform": platform.system(),
         "gpu_count": 1,
+        "cuda_provider_options": {"use_tf32": "0"},
         "hardware": inventory(),
         "versions": {
             name: version(name) for name in ("numpy", "onnx", "onnxruntime-gpu", "scikit-learn")
@@ -182,8 +183,10 @@ def run(root: Path, repetitions=1000):
     try:
         import onnx
         from onnxruntime.transformers.float16 import convert_float_to_float16
+        from onnxruntime.transformers.onnx_model import OnnxModel
 
         model = convert_float_to_float16(onnx.load(root / cpu_manifest.path), keep_io_types=True)
+        OnnxModel(model).topological_sort()
         path = root / "iris-fp16.onnx"
         encoded = model.SerializeToString()
         if path.exists() and path.read_bytes() != encoded:
