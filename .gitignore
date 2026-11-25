@@ -16,3 +16,4 @@ artifacts/
 *.key
 graphify-out/
 benchmarks/results/**/.runtime/
+benchmarks/results/local/
