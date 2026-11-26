@@ -44,11 +44,12 @@ async def test_graceful_drain_keeps_heartbeats_until_inflight_work_completes(tmp
     task = asyncio.create_task(worker.run())
     try:
         await asyncio.wait_for(started.wait(), 3)
+        draining_at = time.time()
         worker.stop.set()
         await asyncio.wait_for(task, 3)
         result = store.get(job["id"])
         assert result["state"] == "succeeded", json.dumps(result)
-        assert time.time() - store.workers()[0]["heartbeat"] < 0.3
+        assert store.workers()[0]["heartbeat"] > draining_at + 0.3
     finally:
         worker.stop.set()
         if not task.done():
