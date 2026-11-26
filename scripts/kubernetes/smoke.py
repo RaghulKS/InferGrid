@@ -90,6 +90,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=18080)
     parser.add_argument("--manifest", type=Path, default=Path("artifacts/reference.manifest.json"))
     parser.add_argument("--output", type=Path, default=Path(".local/kubernetes-evidence.json"))
+    parser.add_argument("--require-retry", action="store_true")
     args = parser.parse_args()
     if args.context != "kind-infergrid":
         parser.error("this destructive pod test is restricted to context kind-infergrid")
@@ -101,6 +102,15 @@ def main() -> None:
     namespace = json.loads(kubectl(args.context, "get", "namespace", "infergrid", "-o", "json"))
     if namespace["metadata"].get("labels", {}).get("app.kubernetes.io/part-of") != "infergrid":
         raise RuntimeError("namespace ownership label is missing")
+    deployment = json.loads(
+        kubectl(args.context, "get", "deployment/infergrid-worker", "-o", "json")
+    )
+    worker_args = deployment["spec"]["template"]["spec"]["containers"][0]["args"]
+    batch_wait_ms = (
+        float(worker_args[worker_args.index("--batch-wait-ms") + 1])
+        if "--batch-wait-ms" in worker_args
+        else 5.0
+    )
     expected_manifest = json.loads(args.manifest.read_text())
     # NPZ ZIP timestamps can differ: validate the bytes actually provisioned in the pod.
     manifest = json.loads(
@@ -132,21 +142,55 @@ def main() -> None:
         response = client.post("/v1/models", json=manifest)
         if response.status_code not in {200, 201, 409}:
             response.raise_for_status()
-        jobs = []
-        for _ in range(10):
-            response = client.post("/v1/jobs", json=workload)
-            response.raise_for_status()
-            jobs.append(response.json()["id"])
         pods = json.loads(
             kubectl(args.context, "get", "pods", "-l", "app=infergrid-worker", "-o", "json")
         )
-        if not pods["items"]:
+        pod_names = {pod["metadata"]["name"] for pod in pods["items"]}
+        if not pod_names:
             raise RuntimeError("no owned worker pod exists")
-        victim = pods["items"][0]["metadata"]["name"]
-        kubectl(
-            args.context, "delete", "pod", victim, "--wait=false", "--grace-period=0", "--force"
-        )
+        victim, active_at_deletion = None, None
+        jobs = []
+        for index in range(10):
+            response = client.post("/v1/jobs", json=workload)
+            response.raise_for_status()
+            jobs.append(response.json()["id"])
+            if index == 0 and args.require_retry:
+                until = time.monotonic() + 10
+                while time.monotonic() < until:
+                    response = client.get(f"/v1/jobs/{jobs[0]}")
+                    response.raise_for_status()
+                    job = response.json()
+                    if job["state"] in {"scheduled", "running"}:
+                        victim = job["worker_id"]
+                        active_at_deletion = {
+                            name: job[name]
+                            for name in ("id", "state", "worker_id", "generation", "attempts")
+                        }
+                        break
+                    if job["state"] in {"succeeded", "failed", "expired"}:
+                        raise RuntimeError(
+                            "job finished before fault; use a 1000ms test batch window"
+                        )
+                    time.sleep(0.01)
+                if not isinstance(victim, str) or victim not in pod_names:
+                    raise RuntimeError("active job has no verified owned worker pod")
+                kubectl(
+                    args.context,
+                    "delete",
+                    "pod",
+                    victim,
+                    "--wait=false",
+                    "--grace-period=0",
+                    "--force",
+                )
+        if victim is None:
+            victim = sorted(pod_names)[0]
+            kubectl(
+                args.context, "delete", "pod", victim, "--wait=false", "--grace-period=0", "--force"
+            )
         completed = [wait_job(client, job_id) for job_id in jobs]
+        if args.require_retry and not any(job["attempts"] > 1 for job in completed):
+            raise RuntimeError("fault did not interrupt execution; no retry was observed")
         kubectl(args.context, "scale", "deployment/infergrid-worker", "--replicas=3")
         kubectl(args.context, "rollout", "status", "deployment/infergrid-worker", "--timeout=120s")
     kubectl(args.context, "rollout", "restart", "deployment/infergrid-control")
@@ -196,8 +240,21 @@ def main() -> None:
                     "runtime": manifest["runtime"],
                 },
                 "context": args.context,
+                "model_manifest": manifest,
+                "scenario": [
+                    "10 asynchronous jobs",
+                    "delete one worker pod",
+                    "scale to 3 workers",
+                    "restart control plane",
+                    "verify persisted results",
+                    "restart workers",
+                    "fresh cold-load inference",
+                ],
                 "images": images,
                 "deleted_pod": victim,
+                "active_at_deletion": active_at_deletion,
+                "configured_batch_wait_ms": batch_wait_ms,
+                "retry_required": args.require_retry,
                 "completed_jobs": completed,
                 "post_restart_job": post_restart,
                 "retried_jobs": sum(job["attempts"] > 1 for job in completed),

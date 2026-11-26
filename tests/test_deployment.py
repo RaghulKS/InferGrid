@@ -3,6 +3,8 @@
 import importlib.util
 import json
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -44,6 +46,21 @@ def test_gpu_profile_reserves_exactly_one_visible_device():
     assert worker["resources"]["requests"]["nvidia.com/gpu"] == "1"
     assert worker["resources"]["limits"]["nvidia.com/gpu"] == "1"
     assert "CUDAExecutionProvider" in worker["args"]
+
+
+def test_worker_probe_checks_fresh_heartbeat_without_importing_worker(tmp_path):
+    deployment = next(yaml.safe_load_all((ROOT / "deploy/kubernetes/base/worker.yaml").read_text()))
+    worker = deployment["spec"]["template"]["spec"]["containers"][0]
+    health = tmp_path / "worker-ready"
+    for name in ("startupProbe", "readinessProbe", "livenessProbe"):
+        command = worker[name]["exec"]["command"]
+        assert command[:2] == ["python", "-c"]
+        assert "infergrid" not in command[2].replace("infergrid-worker-ready", "worker-ready")
+        script = command[2].replace("/tmp/infergrid-worker-ready", str(health).replace("\\", "/"))
+        health.write_text(str(time.time()))
+        assert subprocess.run([sys.executable, "-c", script]).returncode == 0
+        health.write_text(str(time.time() - 120))
+        assert subprocess.run([sys.executable, "-c", script], capture_output=True).returncode != 0
 
 
 def test_dashboards_are_unique_and_query_actual_series_only():

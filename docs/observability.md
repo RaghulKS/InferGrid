@@ -42,6 +42,13 @@ limits; they are not measurements of the container host. GPU panels stay empty
 without actual allocated-device telemetry. The validator compares every exported
 benchmark value against the source JSON and saves its digest and provenance.
 
+`benchmarks/results/observability/with-benchmarks.json` records an executed overlay
+validation: all three metrics matched all three saved model configurations through
+Grafana's datasource. It also completed 20 new reference jobs and checked both
+scrape targets and nine dashboards. FP32 and INT8 comparisons retain the source
+Windows CPU experiment's negative latency/size results; they are not recomputed
+or presented as container-host benchmarks.
+
 The development alert rules flag failed scrapes, unavailable workers, queue pressure,
 errors, tail latency, repeated lease expiration, GPU memory pressure and repeated
 model load failure. These thresholds are diagnostic defaults, not production SLOs.

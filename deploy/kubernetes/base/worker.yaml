@@ -45,18 +45,18 @@ spec:
             - {name: metrics, containerPort: 9101}
           startupProbe:
             exec:
-              command: [infergrid, worker-health, --max-age, "30"]
+              command: [python, -c, "import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text()) < 30"]
             timeoutSeconds: 5
             periodSeconds: 5
             failureThreshold: 24
           readinessProbe:
             exec:
-              command: [infergrid, worker-health, --max-age, "30"]
+              command: [python, -c, "import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text()) < 30"]
             periodSeconds: 5
             timeoutSeconds: 5
           livenessProbe:
             exec:
-              command: [infergrid, worker-health, --max-age, "60"]
+              command: [python, -c, "import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text()) < 60"]
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
