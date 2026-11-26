@@ -92,8 +92,9 @@ def prepare_snapshot(model: Path, revision: str, memory_mb: int):
 def server_command(python: Path, model: Path):
     return [
         str(python),
-        "-m",
-        "vllm.entrypoints.openai.api_server",
+        "-c",
+        "import faulthandler,runpy; faulthandler.dump_traceback_later(90,repeat=True); "
+        "runpy.run_module('vllm.entrypoints.openai.api_server',run_name='__main__')",
         "--model",
         str(model),
         "--served-model-name",
@@ -126,7 +127,7 @@ def vllm_interpreter():
     return python
 
 
-def wait_ready(process, headers, timeout_s=300):
+def wait_ready(process, headers, timeout_s=600):
     until = time.monotonic() + timeout_s
     with httpx.Client(headers=headers, timeout=2, trust_env=False) as client:
         while time.monotonic() < until:
