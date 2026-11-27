@@ -33,5 +33,7 @@ def _is_package_available(name):
     exec(compile(result, "test-only", "exec"), namespace)
     assert namespace["UNRELATED"] == 42
     assert namespace["_is_package_available"]("test")
+    with pytest.raises(AssertionError, match="deferred"):
+        namespace["PACKAGE_DISTRIBUTION_MAPPING"].get("flash_attn")
     with pytest.raises(ValueError, match="unpatched"):
         patch.backport(result, upstream)

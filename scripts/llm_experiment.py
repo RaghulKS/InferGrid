@@ -116,6 +116,8 @@ def server_command(python: Path, model: Path):
         "vllm",
         "--disable-log-requests",
         "--disable-prefix-caching",
+        "--attention-backend",
+        "FLASH_ATTN",
     ]
 
 
@@ -346,6 +348,7 @@ def run(model, output, requests=24):
         TRANSFORMERS_OFFLINE="1",
         VLLM_NO_USAGE_STATS="1",
         DO_NOT_TRACK="1",
+        PATH=str(python.parent) + os.pathsep + environment.get("PATH", ""),
     )
     previous = {
         name: os.environ.get(name) for name in ("INFERGRID_VLLM_URL", "INFERGRID_VLLM_TOKEN")
@@ -390,6 +393,7 @@ def run(model, output, requests=24):
             "temperature": 0,
             "seed": 42,
             "prefix_caching": False,
+            "attention_backend": "FLASH_ATTN",
         },
         "limits": [
             "Short controlled run on one allocated GPU; no production availability claim.",

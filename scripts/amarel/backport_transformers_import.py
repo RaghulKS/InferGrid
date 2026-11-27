@@ -36,6 +36,22 @@ def backport(original, upstream):
         functions["_package_distribution_mapping"],
         1,
     )
+    compatibility = """
+from collections.abc import Mapping as _MetadataMapping
+class _LazyDistributionMapping(_MetadataMapping):
+    def __getitem__(self, key):
+        return _package_distribution_mapping()[key]
+    def __iter__(self):
+        return iter(_package_distribution_mapping())
+    def __len__(self):
+        return len(_package_distribution_mapping())
+PACKAGE_DISTRIBUTION_MAPPING = _LazyDistributionMapping()
+"""
+    patched = patched.replace(
+        functions["_package_distribution_mapping"],
+        functions["_package_distribution_mapping"] + compatibility,
+        1,
+    )
     for name in ("_candidate_distribution_names", "_is_package_available"):
         node = next(
             node
@@ -64,13 +80,22 @@ def main():
     if len(packages) != 1 or not (packages[0] / "transformers-5.22.2.dist-info").is_dir():
         raise ValueError("backport targets Transformers 5.22.2 only")
     target = packages[0] / "transformers/utils/import_utils.py"
-    original = target.read_text()
+    current = target.read_text()
+    backup = target.with_suffix(".py.infergrid-original")
+    record = venv / "infergrid-transformers-backport.json"
+    if backup.exists():
+        previous = json.loads(record.read_text())
+        if hashlib.sha256(current.encode()).hexdigest() != previous["patched_sha256"]:
+            raise ValueError("target changed outside the recorded InferGrid backport")
+        original = backup.read_text()
+    else:
+        original = current
     with urlopen(UPSTREAM_URL, timeout=30) as response:
         upstream = response.read().decode()
     patched = backport(original, upstream)
-    backup = target.with_suffix(".py.infergrid-original")
-    with backup.open("x") as stream:
-        stream.write(original)
+    if not backup.exists():
+        with backup.open("x") as stream:
+            stream.write(original)
     temporary = target.with_suffix(".py.infergrid-tmp")
     temporary.write_text(patched)
     temporary.replace(target)
