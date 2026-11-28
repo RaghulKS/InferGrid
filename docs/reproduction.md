@@ -65,6 +65,7 @@ Download the Apache2.0 Qwen snapshot with the vLLM environment before the GPU jo
 
 ```python
 from huggingface_hub import snapshot_download
+
 snapshot_download(
     "Qwen/Qwen2.5-0.5B-Instruct",
     revision="7ae557604adf67be50417f59c2c2f167def9a775",
