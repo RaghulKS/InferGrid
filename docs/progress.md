@@ -1,30 +1,52 @@
 # Progress
 
-Initial environment: empty Windows workspace; WSL Ubuntu and dedicated InferGrid
-SSH master verified. Amarel read-only access works. GitHub identity verified as
-RaghulKS; InferGrid repository does not exist. Docker is stopped, no Kubernetes
-context configured. No inference or hardware measurements yet.
+## Executed on 2026-12-06 (America/New_York)
 
-Architecture and shared contracts established. Implementation underway.
+Started from an empty Windows directory. Created the repository under verified
+RaghulKS ownership and a dedicated independently authenticated SSH connection.
+All commits use RaghulKS as author/committer, without co-author trailers.
 
-## Executed milestones — 2026-12-06
+- Full CPU suite: 74 passed, zero failed/skipped, 48.45 seconds. Lint, formatting,
+  mypy with untyped bodies and generated-protocol consistency passed.
+- Actual local service: 600/600 requests in the final reader-concurrency experiment.
+  Owned worker termination detected in 2.39 seconds; result recovered on attempt 2
+  in 15.29 seconds. This interrupted model loading, not a long GPU kernel.
+- Kubernetes 1.34: ten jobs, observed active lease before forced pod deletion, one
+  measured retry, scaling to three workers, persistent control restart, worker
+  restart and fresh cold inference. Default-window smoke passed separately. The
+  controlled retry test uses a 1000 ms batch window, not the default 5 ms.
+- Actual A100 40GB: ONNX FP32/FP16 numerical checks, observed CUDA kernel events,
+  batch sizes 1/8/32/128, dynamic batching, raw latency samples and NVML telemetry.
+- Actual vLLM 0.34/Qwen2.5-0.5B FP16: sync/async generation, real gRPC/queue worker
+  publication, 72/72 streaming requests across concurrency 1/4/8, raw SSE chunks,
+  token usage, TTFT and device-memory samples. Startup 143.58 seconds.
+- Live Prometheus/Grafana: real service jobs, both scrape targets, nine dashboards,
+  datasource queries and all nine measured quantization gauge values checked.
+- No known CPU/dev dependency vulnerabilities at audit time. CI history secret
+  scanning passed. Public evidence was checked against configured secrets and
+  private identifiers. Native parsers remain within a trusted-operator boundary.
+- All seven tracked GPU allocations finished; total 0.32778 allocated GPU-hours,
+  including failed startups, the rejected ECC device and cancelled diagnostics.
+  Owned vLLM groups stopped. Local service experiments stopped. Compose stopped;
+  Kubernetes workers/control scaled to zero, with project storage preserved.
 
-- Private repository created under verified RaghulKS account; milestone commits pushed.
-- 53 integrated CPU tests passed (39.55 s), including real gRPC inference.
-- CPU reference service benchmark: 600/600 measured requests completed. An owned
-  worker was forcibly killed with its job running; heartbeat detection took
-  2.04 s and the job succeeded on attempt 2 after 15.61 s. This interrupted model
-  loading, not a long-running GPU kernel. Raw files are in benchmarks/results/local.
-- Independent review found and corrected blocking gRPC database calls, shared
-  metric cursor races, empty-token fail-open behavior, CUDA/NVML ordinal mismatch,
-  runtime exception misclassification and first-request timeout reuse.
-- Docker image built; isolated kind Kubernetes 1.34.0 cluster created. Application
-  deployment/pod restart validation is running separately.
-- Dependency audit found no known vulnerabilities in the installed CPU/dev environment.
-- Amarel one-GPU smoke allocation identified an A100-PCIE-40GB, CUDA capability 8.0,
-  PyTorch 2.14.0+cu130 and CUDA availability. ONNX experiment initially failed at
-  provenance collection because the GPU distribution is named onnxruntime-gpu;
-  correction and full GPU rerun pending. Device availability alone is not inference validation.
+## Negative results and fixes
 
-Remaining: full GPU inference and vLLM experiments, Kubernetes application smoke,
-monitoring live scrape, final clean-source benchmarks, CI, release/privacy review.
+Windows INT8 variants grew and failed the 0.05 numerical fidelity gate; admission
+now rejects them. Linux CPU outcomes can differ. Default TF32 failed the strict
+CUDA FP32 budget; explicit use_tf32=0 passed without loosening that budget. FP16
+conversion needed ORT's built-in graph sort. One allocated device reported an
+uncorrectable ECC error; its job was stopped and that node excluded from retries.
+
+Transformers 5.22.2 eagerly scanned network-filesystem metadata. A pinned upstream
+lazy import backport, preserving remaining mapping callers, resolved startup.
+Initial harness errors (GPU distribution name, venv symlink resolution and CUDA
+preloading) were fixed with regression coverage. Raw negative reports remain.
+
+## Delivery status
+
+Core implementation and single-GPU/CPU/Kubernetes demonstrations are complete for
+a development prerelease. Final publication checks and release metadata are the
+remaining administrative steps. No multi-GPU, GPU Kubernetes, quantized-vLLM,
+embedded-edge, production failover or sustained-availability claim is made.
+See capabilities.md, engineering-report.md and benchmarks/results for exact scope.

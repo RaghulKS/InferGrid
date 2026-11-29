@@ -53,7 +53,7 @@ def create_app(
             if server:
                 await server.stop(3)
 
-    app = FastAPI(title="InferGrid", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="InferGrid", version="0.1.0rc1", lifespan=lifespan)
 
     @app.middleware("http")
     async def body_limit(request: Request, call_next):

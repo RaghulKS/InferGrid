@@ -1,0 +1,5 @@
+{
+  "timestamp": "2026-12-06T23:48:30.079360+00:00",
+  "passed": false,
+  "error": "ValueError: no actual CUDA kernel observed; refusing GPU validation claim"
+}

@@ -1,0 +1,99 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T00:05:46.723844+00:00",
+    "commit": "d011d413691db102623c3121b0b0df03e1a5ad3b",
+    "dirty_tree": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "python": "3.13.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0"
+    }
+  },
+  "scenario": "owned_worker_process_killed",
+  "state_at_kill": "running",
+  "detection_s": 2.3868746999651194,
+  "recovery_s": 15.290473599918187,
+  "attempts": 2,
+  "generation": 2,
+  "retry_state": "retrying",
+  "result": {
+    "outputs": [
+      [
+        0.9957335591316223,
+        3.198244158397756e-08,
+        0.004266475327312946
+      ]
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": 1796601926.5211039,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "submitted",
+      "detail": {
+        "model": "reference",
+        "version": "1"
+      }
+    },
+    {
+      "seq": 3,
+      "at": 1796601931.8613858,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "scheduled",
+      "detail": {
+        "worker": "fault-victim",
+        "eligible": [
+          "fault-victim"
+        ],
+        "rejected": {},
+        "policy": "locality",
+        "queue_wait_s": 5.330875396728516
+      }
+    },
+    {
+      "seq": 4,
+      "at": 1796601934.325441,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "retrying",
+      "detail": {
+        "attempts": 1,
+        "error": "worker or lease lost"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 1796601934.3255563,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "lease_expired",
+      "detail": {}
+    },
+    {
+      "seq": 7,
+      "at": 1796601940.1524925,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "scheduled",
+      "detail": {
+        "worker": "recovery-worker",
+        "eligible": [
+          "recovery-worker"
+        ],
+        "rejected": {},
+        "policy": "locality",
+        "queue_wait_s": 13.63591980934143
+      }
+    },
+    {
+      "seq": 8,
+      "at": 1796601946.3241653,
+      "job_id": "8408c851066a48c4a92665a71c146ab2",
+      "kind": "succeeded",
+      "detail": {
+        "duration_s": 19.815085411071777
+      }
+    }
+  ]
+}

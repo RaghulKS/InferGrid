@@ -1,0 +1,5 @@
+{
+  "timestamp": "2026-12-07T00:03:33.028577+00:00",
+  "passed": false,
+  "error": "ValueError: CUDA provider failed to initialize for kernel profiling"
+}

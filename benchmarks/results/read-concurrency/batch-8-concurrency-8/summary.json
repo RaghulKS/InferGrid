@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T00:07:38.375878+00:00",
+    "commit": "35146c6c0cf601f3f3d629d64fca638a8d6238e0",
+    "dirty_tree": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "python": "3.13.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0"
+    }
+  },
+  "config": {
+    "requests": 100,
+    "concurrency": 8,
+    "warmup": 5,
+    "job": {
+      "model": "reference",
+      "version": "1",
+      "timeout_s": 60,
+      "payload": {
+        "inputs": [
+          [
+            5.1,
+            3.5,
+            1.4,
+            0.2
+          ]
+        ]
+      }
+    },
+    "batch_size": 8,
+    "batch_wait_ms": 5,
+    "workers": 2,
+    "hardware": "CPU reference, two actual processes"
+  },
+  "summary": {
+    "requests": 100,
+    "succeeded": 100,
+    "failed": 0,
+    "elapsed_s": 9.030248299939558,
+    "throughput_rps": 11.073892619394455,
+    "latency_s": {
+      "50": 0.7082611999940127,
+      "90": 0.8382374100619928,
+      "95": 0.8542905199690722,
+      "99": 1.0285638649901376
+    },
+    "tail_estimate_warning": true
+  }
+}

@@ -24,3 +24,6 @@
   No hardware embedded-edge, multi-GPU, pruning or quantized-vLLM result is claimed absent evidence.
 - CLI focuses on supported operations; it does not implement every illustrative command in
   the initial brief. See `infergrid --help` for actual syntax.
+- The tested vLLM environment needs a pinned upstream metadata-import backport to
+  Transformers 5.22.2 on the tested shared filesystem. Reproduce the recorded patch;
+  an unpatched environment can have multi-minute startup. CPU installs do not need it.

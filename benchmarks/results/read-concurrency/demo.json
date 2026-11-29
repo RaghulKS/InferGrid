@@ -1,0 +1,440 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T00:07:53.829717+00:00",
+    "commit": "35146c6c0cf601f3f3d629d64fca638a8d6238e0",
+    "dirty_tree": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "python": "3.13.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0"
+    }
+  },
+  "recovery": {
+    "provenance": {
+      "timestamp_utc": "2026-12-07T00:05:46.723844+00:00",
+      "commit": "d011d413691db102623c3121b0b0df03e1a5ad3b",
+      "dirty_tree": true,
+      "platform": "Windows-11-10.0.26200-SP0",
+      "cpu_count": 12,
+      "python": "3.13.15",
+      "versions": {
+        "numpy": "2.5.5",
+        "httpx": "0.29.0",
+        "grpcio": "1.86.0"
+      }
+    },
+    "scenario": "owned_worker_process_killed",
+    "state_at_kill": "running",
+    "detection_s": 2.3868746999651194,
+    "recovery_s": 15.290473599918187,
+    "attempts": 2,
+    "generation": 2,
+    "retry_state": "retrying",
+    "result": {
+      "outputs": [
+        [
+          0.9957335591316223,
+          3.198244158397756e-08,
+          0.004266475327312946
+        ]
+      ]
+    },
+    "events": [
+      {
+        "seq": 1,
+        "at": 1796601926.5211039,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "submitted",
+        "detail": {
+          "model": "reference",
+          "version": "1"
+        }
+      },
+      {
+        "seq": 3,
+        "at": 1796601931.8613858,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "scheduled",
+        "detail": {
+          "worker": "fault-victim",
+          "eligible": [
+            "fault-victim"
+          ],
+          "rejected": {},
+          "policy": "locality",
+          "queue_wait_s": 5.330875396728516
+        }
+      },
+      {
+        "seq": 4,
+        "at": 1796601934.325441,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "retrying",
+        "detail": {
+          "attempts": 1,
+          "error": "worker or lease lost"
+        }
+      },
+      {
+        "seq": 5,
+        "at": 1796601934.3255563,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "lease_expired",
+        "detail": {}
+      },
+      {
+        "seq": 7,
+        "at": 1796601940.1524925,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "scheduled",
+        "detail": {
+          "worker": "recovery-worker",
+          "eligible": [
+            "recovery-worker"
+          ],
+          "rejected": {},
+          "policy": "locality",
+          "queue_wait_s": 13.63591980934143
+        }
+      },
+      {
+        "seq": 8,
+        "at": 1796601946.3241653,
+        "job_id": "8408c851066a48c4a92665a71c146ab2",
+        "kind": "succeeded",
+        "detail": {
+          "duration_s": 19.815085411071777
+        }
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:06:23.196997+00:00",
+        "commit": "d011d413691db102623c3121b0b0df03e1a5ad3b",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 1,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 21.08254909981042,
+        "throughput_rps": 4.743259438247874,
+        "latency_s": {
+          "50": 0.20050850010011345,
+          "90": 0.26329425997100775,
+          "95": 0.2912806548411025,
+          "99": 0.43948708691634303
+        },
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:06:34.177500+00:00",
+        "commit": "d011d413691db102623c3121b0b0df03e1a5ad3b",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 8,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 9.331952899927273,
+        "throughput_rps": 10.715870629906343,
+        "latency_s": {
+          "50": 0.7235687500797212,
+          "90": 0.8482481300132351,
+          "95": 0.9131784750963561,
+          "99": 1.0468364330823539
+        },
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:06:46.787742+00:00",
+        "commit": "d011d413691db102623c3121b0b0df03e1a5ad3b",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 16,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 11.09394590021111,
+        "throughput_rps": 9.013925333644998,
+        "latency_s": {
+          "50": 1.6486511499388143,
+          "90": 2.2244355500442907,
+          "95": 2.3014187550987115,
+          "99": 2.419406269008761
+        },
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:07:27.889751+00:00",
+        "commit": "35146c6c0cf601f3f3d629d64fca638a8d6238e0",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 1,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 24.263582499930635,
+        "throughput_rps": 4.121402929690448,
+        "latency_s": {
+          "50": 0.22570909990463406,
+          "90": 0.28449653997085994,
+          "95": 0.32341754991794,
+          "99": 0.7173074589809425
+        },
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:07:38.375878+00:00",
+        "commit": "35146c6c0cf601f3f3d629d64fca638a8d6238e0",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 8,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 9.030248299939558,
+        "throughput_rps": 11.073892619394455,
+        "latency_s": {
+          "50": 0.7082611999940127,
+          "90": 0.8382374100619928,
+          "95": 0.8542905199690722,
+          "99": 1.0285638649901376
+        },
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "provenance": {
+        "timestamp_utc": "2026-12-07T00:07:51.100183+00:00",
+        "commit": "35146c6c0cf601f3f3d629d64fca638a8d6238e0",
+        "dirty_tree": true,
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_count": 12,
+        "python": "3.13.15",
+        "versions": {
+          "numpy": "2.5.5",
+          "httpx": "0.29.0",
+          "grpcio": "1.86.0"
+        }
+      },
+      "config": {
+        "requests": 100,
+        "concurrency": 16,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 100,
+        "succeeded": 100,
+        "failed": 0,
+        "elapsed_s": 10.79159799986519,
+        "throughput_rps": 9.266468228454139,
+        "latency_s": {
+          "50": 1.5363677500281483,
+          "90": 2.150333459908143,
+          "95": 2.2655380398733542,
+          "99": 2.3833595710108058
+        },
+        "tail_estimate_warning": true
+      }
+    }
+  ],
+  "physical_gpus": 0,
+  "limitations": [
+    "CPU reference workload only",
+    "Short-run tail estimates",
+    "Model-load phase interrupted; not a long GPU kernel failure"
+  ]
+}

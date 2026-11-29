@@ -1,0 +1,17 @@
+{
+  "tests": 74,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 48.378,
+  "timestamp": "2026-12-06T19:26:36.275295-05:00",
+  "checks": [
+    "pytest full CPU suite",
+    "mypy core with untyped bodies",
+    "ruff lint and format",
+    "generated protobuf matches source"
+  ],
+  "limitations": [
+    "GPU inference evidence is separate from CPU pytest results."
+  ]
+}

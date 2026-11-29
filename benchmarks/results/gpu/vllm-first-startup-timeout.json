@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-12-07T00:07:00.433065+00:00",
+  "commit": "88a74b60fed1408e5a3fc02d61ed43974adbfbf8",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "license": "Apache-2.0",
+  "manifest": {
+    "id": "qwen",
+    "version": "7ae557604adf-fp16",
+    "runtime": "vllm",
+    "path": "qwen.snapshot.json",
+    "sha256": "950d96f16b9e49be81ab561164a09e566f58ce6fb538f733a60997694c493fce",
+    "size_bytes": 1180,
+    "precision": "fp16",
+    "input_width": 4,
+    "output_width": 3,
+    "memory_mb": 14336,
+    "accelerator": "cuda",
+    "license": "Apache-2.0",
+    "provenance": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "hardware": {
+    "cpu_count": 32,
+    "driver": "580.126.09",
+    "gpus": [
+      {
+        "model": "NVIDIA A100-PCIE-40GB",
+        "total_bytes": 42949672960,
+        "free_bytes": 42401333248,
+        "used_bytes": 548339712,
+        "utilization": 0.0,
+        "temperature_c": 31,
+        "power_w": 40.47,
+        "compute_capability": [
+          8,
+          0
+        ]
+      }
+    ]
+  },
+  "runtime_versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2"
+  },
+  "gpu_count": 1,
+  "configuration": {
+    "gpu_memory_utilization": 0.35,
+    "max_model_len": 1024,
+    "max_num_seqs": 8,
+    "enforce_eager": true,
+    "dtype": "float16",
+    "max_output_tokens": 64,
+    "temperature": 0,
+    "seed": 42,
+    "prefix_caching": false
+  },
+  "limits": [
+    "Short controlled run on one allocated GPU; no production availability claim.",
+    "Public authored prompts are not a quality evaluation dataset.",
+    "SSE chunks can coalesce tokens; exact per-token latency is not observable.",
+    "Mean inter-token estimate: first-to-last content time / (output tokens - 1).",
+    "Request latency excludes client semaphore waiting; throughput includes all requests.",
+    "Small sample P95/P99 estimates are unreliable; raw requests/chunks are retained.",
+    "NVML memory is allocated-device total, not per-process memory.",
+    "vLLM owns continuous batching and KV cache; InferGrid measures its adapter."
+  ],
+  "passed": false,
+  "error": "TimeoutError: vLLM server did not become ready within startup budget",
+  "telemetry": [],
+  "cleanup": {
+    "owned_server_stopped": true,
+    "private_log": "infergrid-llm-lpuk13au/server.log"
+  }
+}

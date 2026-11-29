@@ -1,0 +1,524 @@
+{
+  "started_at": "2026-12-06T23:38:33.732580+00:00",
+  "finished_at": "2026-12-06T23:40:02.101804+00:00",
+  "git_commit": "cce01a585dbb8180a5e98236a146538a37c7a3fd",
+  "working_tree_dirty": true,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.13.15",
+    "gpu_count": 0,
+    "runtime": "reference"
+  },
+  "context": "kind-infergrid",
+  "deleted_pod": "infergrid-worker-757b5d8476-fjcwf",
+  "completed_jobs": [
+    {
+      "id": "3f78b74f9a4546f8acf278296d4317f6",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600316.9335935,
+      "deadline": 1796600376.9335935,
+      "ready_at": 1796600316.9335935,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600317.1091466,
+      "completed": 1796600324.2118306,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16
+    },
+    {
+      "id": "b26901f6e2ea4670959a1a2d719a11fe",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.0029209,
+      "deadline": 1796600377.0029209,
+      "ready_at": 1796600329.2066529,
+      "priority": 0,
+      "attempts": 2,
+      "generation": 2,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600329.4144752,
+      "completed": 1796600329.4334931,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": "worker or lease lost",
+      "memory_mb": 16
+    },
+    {
+      "id": "00c3cbd1609b4c7e99b465d99889e848",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.1173213,
+      "deadline": 1796600377.1173213,
+      "ready_at": 1796600317.1173213,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600317.624287,
+      "completed": 1796600324.1750026,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16
+    },
+    {
+      "id": "1d67414bb6e64ec2a300ac91ead203d0",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.160579,
+      "deadline": 1796600377.160579,
+      "ready_at": 1796600329.2069585,
+      "priority": 0,
+      "attempts": 2,
+      "generation": 2,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600329.2531517,
+      "completed": 1796600329.3530784,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": "worker or lease lost",
+      "memory_mb": 16
+    },
+    {
+      "id": "4ce88725d802407cb6551f4270e35663",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.256313,
+      "deadline": 1796600377.256313,
+      "ready_at": 1796600317.256313,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600318.1564598,
+      "completed": 1796600324.2297637,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16
+    },
+    {
+      "id": "b67c400cd2504f63bfc66d8a794d728d",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.3979537,
+      "deadline": 1796600377.3979537,
+      "ready_at": 1796600329.2070801,
+      "priority": 0,
+      "attempts": 2,
+      "generation": 2,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600329.2959146,
+      "completed": 1796600329.322264,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": "worker or lease lost",
+      "memory_mb": 16
+    },
+    {
+      "id": "b5bf664b4966477a9051e146abf45784",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.4775074,
+      "deadline": 1796600377.4775074,
+      "ready_at": 1796600317.4775074,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600318.2315936,
+      "completed": 1796600324.2032928,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16
+    },
+    {
+      "id": "c855a0d942c64904a41dede56f4feda2",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.6297889,
+      "deadline": 1796600377.6297889,
+      "ready_at": 1796600329.207352,
+      "priority": 0,
+      "attempts": 2,
+      "generation": 2,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600329.3022478,
+      "completed": 1796600329.3842173,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": "worker or lease lost",
+      "memory_mb": 16
+    },
+    {
+      "id": "dc10a93caeba40fe85e757b267c268ce",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.7391922,
+      "deadline": 1796600377.7391922,
+      "ready_at": 1796600317.7391922,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600318.4898572,
+      "completed": 1796600324.2651367,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16
+    },
+    {
+      "id": "8c511add3aa74089aae99cfff8a2ecb6",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796600317.8454669,
+      "deadline": 1796600377.8454669,
+      "ready_at": 1796600329.207415,
+      "priority": 0,
+      "attempts": 2,
+      "generation": 2,
+      "worker_id": "infergrid-worker-757b5d8476-t26hb",
+      "lease_until": null,
+      "started": 1796600329.3638582,
+      "completed": 1796600329.3928103,
+      "result": {
+        "outputs": [
+          [
+            0.5601311326026917,
+            0.029377484694123268,
+            0.41049137711524963
+          ]
+        ]
+      },
+      "error": "worker or lease lost",
+      "memory_mb": 16
+    }
+  ],
+  "post_restart_job": {
+    "id": "b3b68481872345a8a512f1d432262b11",
+    "request": {
+      "accelerator": "cpu",
+      "max_attempts": 3,
+      "memory_mb": 0,
+      "model": "reference",
+      "payload": {
+        "inputs": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "precision": "fp32",
+      "priority": 0,
+      "timeout_s": 60,
+      "version": "1"
+    },
+    "idempotency_key": null,
+    "state": "succeeded",
+    "created": 1796600396.053367,
+    "deadline": 1796600456.053367,
+    "ready_at": 1796600396.053367,
+    "priority": 0,
+    "attempts": 1,
+    "generation": 1,
+    "worker_id": "infergrid-worker-7579476b4f-nq2bz",
+    "lease_until": null,
+    "started": 1796600397.1439557,
+    "completed": 1796600401.8513272,
+    "result": {
+      "outputs": [
+        [
+          0.5601311326026917,
+          0.029377484694123268,
+          0.41049137711524963
+        ]
+      ]
+    },
+    "error": null,
+    "memory_mb": 16
+  },
+  "retried_jobs": 5,
+  "metrics_observed": true
+}

@@ -1,0 +1,8 @@
+{
+  "package": "transformers",
+  "version": "5.22.2",
+  "upstream_commit": "fbdb715c41eba47b8e507e3688f55a375be27b0e",
+  "upstream_source": "https://raw.githubusercontent.com/huggingface/transformers/fbdb715c41eba47b8e507e3688f55a375be27b0e/src/transformers/utils/import_utils.py",
+  "original_sha256": "f1b51c2d65e03f146ec1ca85d24db13807cbaae38b744100bc0b93c525fd2df7",
+  "patched_sha256": "2519f69cd5da95f3cfe25a00e923fdce6a88cb1559999218991af4f32922dce4"
+}

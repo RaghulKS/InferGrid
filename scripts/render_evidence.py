@@ -99,6 +99,28 @@ def main(root, output):
             fig.suptitle("Actual allocated GPU ONNX runtime: synchronous host-output timings")
             fig.savefig(output / "gpu-onnx.svg")
             plt.close(fig)
+    path = root / "gpu/vllm.json"
+    if path.exists():
+        data = json.loads(path.read_text())
+        if data.get("passed"):
+            rows = data["suites"]
+            x = [row["concurrency"] for row in rows]
+            fig, axes = plt.subplots(1, 3, figsize=(12, 4), constrained_layout=True)
+            axes[0].plot(x, [row["output_tokens_per_second"] for row in rows], marker="o")
+            axes[0].set_ylabel("Output tokens / second")
+            axes[1].plot(x, [row["latency_seconds"]["p95"] for row in rows], marker="o")
+            axes[1].set_ylabel("P95 request latency (seconds)")
+            axes[2].plot(x, [1000 * row["ttft_seconds"]["p50"] for row in rows], marker="o")
+            axes[2].set_ylabel("Median first-content latency (ms)")
+            for ax in axes:
+                ax.set_xlabel("Concurrent requests")
+                ax.grid(alpha=0.25)
+            fig.suptitle(
+                "A10040GB: Qwen2.5-0.5B, vLLM FP16, eager FlashAttention\n"
+                "24 requests per point, 64 output tokens, prefix caching off; uncertain tails"
+            )
+            fig.savefig(output / "gpu-vllm.svg")
+            plt.close(fig)
 
 
 if __name__ == "__main__":

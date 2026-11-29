@@ -1,0 +1,49 @@
+{
+  "all_finished": true,
+  "allocations": [
+    {
+      "run": 1,
+      "state": "FAILED",
+      "elapsed_seconds": 106,
+      "gpus": 1
+    },
+    {
+      "run": 2,
+      "state": "FAILED",
+      "elapsed_seconds": 25,
+      "gpus": 1
+    },
+    {
+      "run": 3,
+      "state": "CANCELLED",
+      "elapsed_seconds": 173,
+      "gpus": 1
+    },
+    {
+      "run": 4,
+      "state": "FAILED",
+      "elapsed_seconds": 350,
+      "gpus": 1
+    },
+    {
+      "run": 5,
+      "state": "CANCELLED",
+      "elapsed_seconds": 309,
+      "gpus": 1
+    },
+    {
+      "run": 6,
+      "state": "FAILED",
+      "elapsed_seconds": 36,
+      "gpus": 1
+    },
+    {
+      "run": 7,
+      "state": "COMPLETED",
+      "elapsed_seconds": 181,
+      "gpus": 1
+    }
+  ],
+  "allocated_gpu_hours_including_failures": 0.3277777777777778,
+  "note": "One GPU per tracked allocation; includes failed startups and cancelled diagnostics."
+}

@@ -92,6 +92,13 @@ counted as passing when skipped in CPU CI.
 
 ## Evidence and limits
 
+Validated on an allocated NVIDIA A100 40GB: ONNX FP32/FP16, tensor microbatching,
+and vLLM Qwen2.5-0.5B generation through a real gRPC worker. The final measured
+streaming run completed 72/72 requests; 74 CPU tests and live local Kubernetes
+failure/restart checks passed. These are short development experiments.
+
+![Actual vLLM GPU measurements](benchmarks/figures/gpu-vllm.svg)
+
 [Progress](docs/progress.md) records executed checks. [Engineering report](docs/engineering-report.md)
 and [capability matrix](docs/capabilities.md) distinguish CPU, Kubernetes, actual
 GPU, simulation and pending work. Raw evidence is under `benchmarks/results/`.
@@ -113,6 +120,8 @@ claim is made. See [limitations](docs/limitations.md).
 [batching](docs/dynamic-batching.md) · [compression](docs/model-compression.md) ·
 [recovery](docs/fault-recovery.md) · [measurement](docs/benchmark-methodology.md) ·
 [security](docs/security.md)
+
+[Exact reproduction](docs/reproduction.md) · [Independent evidence review](docs/review-evidence.md)
 
 MIT for project source. Model/dataset licenses and provenance are recorded separately
 in manifests and experiment reports; they are not relicensed by this repository.
