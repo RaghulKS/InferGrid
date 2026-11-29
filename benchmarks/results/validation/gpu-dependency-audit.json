@@ -1,0 +1,26 @@
+{
+  "scope": "Exact Linux GPU environment versions, no-deps advisory lookup; executable packages not imported by the audit.",
+  "dependencies_checked": 199,
+  "scanner_records": 3,
+  "unique_advisories": [
+    {
+      "id": "GHSA-h35f-9h28-mq5c",
+      "severity": "medium",
+      "affected_path": "macOS sdist Unicode exclusion",
+      "url": "https://github.com/advisories/GHSA-h35f-9h28-mq5c"
+    },
+    {
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "severity": "low",
+      "affected_path": "Windows legacy wheel installation",
+      "url": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w"
+    }
+  ],
+  "affected_package": {
+    "name": "setuptools",
+    "tested_version": "80.10.2",
+    "upstream_constraint": "vllm0.34.0 requires setuptools>=78.1.1,<81.0.0 on Python>3.11"
+  },
+  "disposition": "Residual findings disclosed. Affected packaging paths were not used by the isolated Linux inference run. Upgrade when compatible with upstream runtime. Not a clean GPU audit.",
+  "high_or_critical_findings": 0
+}

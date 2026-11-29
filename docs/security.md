@@ -22,3 +22,16 @@ outside Git. GPU images still require driver/runtime/hardware compatibility chec
 CI scans dependencies and committed history; scanner execution must be observed
 before reporting a clean scan. Dependency scanning is a point-in-time check, not
 a guarantee. Do not publish unreviewed private metadata in benchmark artifacts.
+
+## Recorded GPU dependency findings
+
+The exact GPU environment audit reported three records representing two unique
+setuptools advisories: [medium macOS sdist exclusion bypass](https://github.com/advisories/GHSA-h35f-9h28-mq5c)
+and [low Windows legacy wheel path escape](https://github.com/advisories/GHSA-xmj3-9gf7-h52w).
+vLLM 0.34.0 requires setuptools<81 on Python>3.11; the fixes require83/84.1.
+The validated Linux inference run uses neither affected packaging path. These are
+reported residual dependency findings, not a clean GPU audit or a patched setuptools
+claim. Do not reuse that environment for untrusted package builds/installations.
+Upgrade when the upstream runtime supports fixed setuptools. No high/critical
+finding was identified in this recorded advisory check. The locked CPU/dev audit
+reported no known vulnerabilities. See benchmarks/results/validation/gpu-dependency-audit.json.

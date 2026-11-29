@@ -27,3 +27,6 @@
 - The tested vLLM environment needs a pinned upstream metadata-import backport to
   Transformers 5.22.2 on the tested shared filesystem. Reproduce the recorded patch;
   an unpatched environment can have multi-minute startup. CPU installs do not need it.
+- vLLM pins an older setuptools with two known medium/low packaging advisories.
+  Their macOS/Windows build/install paths were not used by the validated Linux
+  runtime. The GPU dependency audit is not clean; details are in security.md.
