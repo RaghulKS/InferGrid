@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import grpc
+import httpx
 from prometheus_client import start_http_server
 
 from infergrid.batching import DynamicBatcher
@@ -157,10 +158,16 @@ class Worker:
             )
             if fatal_device:
                 self.stop.set()
+            permanent_http = (
+                isinstance(exc, httpx.HTTPStatusError)
+                and 400 <= exc.response.status_code < 500
+                and exc.response.status_code not in (408, 429)
+            )
             request = pb.FinishRequest(
                 owner=owner,
                 error=f"{type(exc).__name__}: {exc}"[:2048],
-                retryable=fatal_device or not isinstance(exc, (ValueError, TimeoutError)),
+                retryable=fatal_device
+                or (not isinstance(exc, (ValueError, TimeoutError)) and not permanent_http),
             )
         finally:
             if entered:
