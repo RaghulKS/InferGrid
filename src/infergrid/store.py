@@ -9,7 +9,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
-from infergrid.contracts import JobRequest, ModelManifest, WorkerInfo
+from infergrid.contracts import JobRequest, ModelManifest, WorkerInfo, generation_payload
 
 ACTIVE = ("scheduled", "running")
 TERMINAL = ("succeeded", "failed", "cancelled", "expired")
@@ -123,16 +123,7 @@ class Store:
         if model.accelerator != "cpu" and request.accelerator != model.accelerator:
             raise ValueError("request accelerator must match the model")
         if model.runtime == "vllm":
-            if set(request.payload) - {"prompt", "max_tokens", "temperature"}:
-                raise ValueError("unsupported generation option")
-            if not isinstance(request.payload.get("prompt"), str):
-                raise ValueError("prompt must be text")
-            tokens = request.payload.get("max_tokens", 32)
-            if type(tokens) is not int or not 1 <= tokens <= 4096:
-                raise ValueError("max_tokens must be 1..4096")
-            temperature = request.payload.get("temperature", 0)
-            if not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
-                raise ValueError("temperature must be 0..2")
+            generation_payload(request.payload)
         else:
             if set(request.payload) != {"inputs"}:
                 raise ValueError("tensor payload requires only inputs")

@@ -7,6 +7,23 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 RuntimeName = Literal["reference", "onnx", "vllm"]
 
 
+def generation_payload(payload: dict) -> dict:
+    if set(payload) - {"prompt", "max_tokens", "temperature", "seed"}:
+        raise ValueError("unsupported generation parameter")
+    if not isinstance(payload.get("prompt"), str) or not 1 <= len(payload["prompt"]) <= 32000:
+        raise ValueError("prompt must contain 1..32000 characters")
+    tokens = payload.get("max_tokens", 32)
+    temperature = payload.get("temperature", 0)
+    seed = payload.get("seed", 0)
+    if type(tokens) is not int or not 1 <= tokens <= 2048:
+        raise ValueError("max_tokens must be 1..2048")
+    if type(temperature) not in (int, float) or not 0 <= temperature <= 2:
+        raise ValueError("temperature must be 0..2")
+    if type(seed) is not int or not 0 <= seed <= 2**32 - 1:
+        raise ValueError("seed must be an unsigned 32-bit integer")
+    return {**payload, "max_tokens": tokens, "temperature": temperature}
+
+
 class NumericalGate(BaseModel):
     """Operator-configured golden outputs; integrity checks alone do not prove quality."""
 

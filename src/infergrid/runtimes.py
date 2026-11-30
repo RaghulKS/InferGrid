@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from infergrid.artifacts import validate_onnx_structure, validate_snapshot, verify_integrity
-from infergrid.contracts import ModelManifest
+from infergrid.contracts import ModelManifest, generation_payload
 
 
 def tensor_inputs(payloads: list[dict], width: int, dtype=np.float32):
@@ -179,20 +179,7 @@ class VllmRuntime:
             raise
 
     def _request(self, payload: dict) -> dict:
-        if set(payload) - {"prompt", "max_tokens", "temperature", "seed"}:
-            raise ValueError("unsupported generation parameter")
-        if not isinstance(payload.get("prompt"), str) or not 1 <= len(payload["prompt"]) <= 32000:
-            raise ValueError("prompt must contain 1..32000 characters")
-        tokens = payload.get("max_tokens", 32)
-        temperature = payload.get("temperature", 0)
-        if type(tokens) is not int or not 1 <= tokens <= 2048:
-            raise ValueError("max_tokens must be 1..2048")
-        if not isinstance(temperature, int | float) or not 0 <= temperature <= 2:
-            raise ValueError("temperature must be 0..2")
-        seed = payload.get("seed", 0)
-        if type(seed) is not int or not 0 <= seed <= 2**32 - 1:
-            raise ValueError("seed must be an unsigned 32-bit integer")
-        return {"model": self.model, **payload, "max_tokens": tokens, "temperature": temperature}
+        return {"model": self.model, **generation_payload(payload)}
 
     def infer_batch(self, payloads: list[dict]) -> list[dict]:
         results = []
