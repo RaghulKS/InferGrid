@@ -6,7 +6,7 @@ Started from an empty Windows directory. Created the repository under verified
 RaghulKS ownership and a dedicated independently authenticated SSH connection.
 All commits use RaghulKS as author/committer, without co-author trailers.
 
-- Full CPU suite: 74 passed, zero failed/skipped, 48.45 seconds. Lint, formatting,
+- Full CPU suite: 86 passed, zero failed/skipped, 30.02 seconds. Lint, formatting,
   mypy with untyped bodies and generated-protocol consistency passed.
 - Actual local service: 600/600 requests in the final reader-concurrency experiment.
   Owned worker termination detected in 2.39 seconds; result recovered on attempt 2
@@ -28,7 +28,8 @@ All commits use RaghulKS as author/committer, without co-author trailers.
 - All seven tracked GPU allocations finished; total 0.32778 allocated GPU-hours,
   including failed startups, the rejected ECC device and cancelled diagnostics.
   Owned vLLM groups stopped. Local service experiments stopped. Compose stopped;
-  Kubernetes workers/control scaled to zero, with project storage preserved.
+  Kubernetes workers/control scaled to zero, with project storage preserved. The
+  owned kind node and dedicated SSH master are stopped; other projects are untouched.
 
 ## Negative results and fixes
 
@@ -46,7 +47,7 @@ preloading) were fixed with regression coverage. Raw negative reports remain.
 ## Delivery status
 
 Core implementation and single-GPU/CPU/Kubernetes demonstrations are complete for
-a development prerelease. Final publication checks and release metadata are the
-remaining administrative steps. No multi-GPU, GPU Kubernetes, quantized-vLLM,
+the v0.1.0-rc.1 development prerelease. The release tag identifies its exact source;
+GitHub release metadata records publication. No multi-GPU, GPU Kubernetes, quantized-vLLM,
 embedded-edge, production failover or sustained-availability claim is made.
 See capabilities.md, engineering-report.md and benchmarks/results for exact scope.

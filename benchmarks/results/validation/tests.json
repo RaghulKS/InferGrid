@@ -1,10 +1,10 @@
 {
-  "tests": 74,
+  "tests": 86,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "elapsed_seconds": 48.378,
-  "timestamp": "2026-12-06T19:26:36.275295-05:00",
+  "elapsed_seconds": 29.908,
+  "timestamp": "2026-12-06T19:41:06.903612-05:00",
   "checks": [
     "pytest full CPU suite",
     "mypy core with untyped bodies",
@@ -13,5 +13,6 @@
   ],
   "limitations": [
     "GPU inference evidence is separate from CPU pytest results."
-  ]
+  ],
+  "source_commit": "3218034c732e3fc17237f28332250682c821bd81"
 }

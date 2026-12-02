@@ -1,0 +1,70 @@
+# InferGrid v0.1.0-rc.1 delivery
+
+[Repository](https://github.com/RaghulKS/InferGrid) ·
+[Prerelease and exact source tag](https://github.com/RaghulKS/InferGrid/releases/tag/v0.1.0-rc.1) ·
+[Capability matrix](capabilities.md) · [Measured report](engineering-report.md)
+
+## Implemented and validated
+
+- FastAPI admission, immutable versioned registry, local-disk SQLite WAL queue,
+  typed gRPC workers, transactional placement/reservations and fenced publication.
+- Priority/aging, FIFO/load/memory/locality policies, bounded retries/deadlines,
+  cancellation revocations, graceful drain, heartbeat/lease recovery and owned
+  runtime-process supervision. At-least-once execution, not exactly-once execution.
+- Safe reference/ONNX inference, numerical admission gates, dynamic tensor batching,
+  CPU INT8 workflows and held-out Iris evaluation. Failed variants stay failed.
+- Actual A100 40GB ONNX FP32/FP16, observed CUDA provider events and real microbatch
+  experiments. Strict FP32 maximum error about 2e-7; FP16 about 0.0045.
+- Actual vLLM/Qwen2.5-0.5B FP16 sync/async/SSE generation and a real InferGrid gRPC
+  worker result. 72/72 measured streams succeeded, with 88.67/315.05/625.30 output
+  tokens/s at concurrency 1/4/8. These are short, model-specific runtime experiments.
+- Local Kubernetes CPU deployment, observed active-job pod deletion/retry, scaling,
+  persistent restart and cold inference. GPU profiles rendered, not GPU-pod validated.
+- Live Prometheus/Grafana scraping, nine dashboards, real job samples and actual
+  quantization report values. CPU/Kubernetes and SLURM GPU demonstrations are separate.
+- 86 CPU tests passed with zero skips/failures. Clean wheel installation executed
+  real inference and recovery. Lint, format, mypy and reproducible proto checks passed.
+
+## Evidence
+
+- `benchmarks/results/read-concurrency/`: actual HTTP requests, latency samples,
+  recovery events and real worker batch histograms; 600/600 requests succeeded.
+- `benchmarks/results/cpu/`: FP32/INT8 accuracy, raw timings, artifact sizes and gates.
+- `benchmarks/results/gpu/`: CUDA profile, FP32/FP16 timings, actual batch sizes,
+  NVML samples, 72 raw vLLM streams, pinned model revision and exact environments.
+- `benchmarks/results/kubernetes/`: default smoke and controlled active-retry run,
+  actual image digests, lease generations and persistent-restart results.
+- `benchmarks/results/observability/`: live scrape/dashboard and source-value checks.
+- `benchmarks/results/validation/`: test/install/license/dependency audit summaries.
+- `benchmarks/figures/`: standard Matplotlib figures from retained measured data.
+
+Each source SHA/dirty marker and image digest is preserved as observed; later fixes
+do not rewrite historical measurements. Scheduling fleet comparisons are labeled
+logical simulation. Short runs do not establish production SLOs or physical fleet scale.
+
+## Security and isolation
+
+All commits use RaghulKS exclusively as author and committer, without co-authors.
+The repository contains no authentication input, private SSH sockets or university
+node/account details. Recorded CPU dependency/history scans passed. The GPU audit
+retains two medium/low setuptools packaging advisories constrained by upstream;
+their affected macOS/Windows paths were not used in the Linux run. See security.md.
+
+Seven tracked allocations are finished, totaling 0.32778 allocated GPU-hours including
+failed diagnostics. Only InferGrid-owned jobs/processes were managed. Its SSH master,
+Compose services, local experiment processes and kind node are stopped. Project
+environments, storage and reproducibility artifacts are preserved. Local kind can
+be resumed with `docker start infergrid-control-plane`; its kubeconfig is ignored
+under `.local/`. Other projects and shared services were not stopped or modified.
+
+## Limits and reproduction
+
+This is a development prerelease with one owning control plane and local durable
+disk. No multi-GPU, GPU Kubernetes, quantized-vLLM, embedded-edge, long-term uptime,
+replicated control plane or multi-tenant isolation claim is made. vLLM validation
+uses the recorded Transformers metadata-import backport. Full limits are in
+limitations.md; installation and experiment commands are in reproduction.md.
+
+No model binaries or private datasets are shipped. Project source is MIT; Qwen's
+Apache-2.0 and Iris's CC-BY-4.0 provenance remain separate. Subscription usage totals
+are unavailable; GPU accounting is measured allocation time, not a billing estimate.

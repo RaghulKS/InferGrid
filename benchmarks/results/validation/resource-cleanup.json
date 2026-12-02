@@ -1,0 +1,11 @@
+{
+  "gpu_allocations_active": 0,
+  "all_seven_allocations_finished": true,
+  "dedicated_ssh_master_closed": true,
+  "local_experiment_processes_stopped": true,
+  "compose_containers_stopped": true,
+  "kubernetes_deployments_scaled_to_zero": true,
+  "owned_kind_node_stopped": true,
+  "project_storage_and_environments_preserved": true,
+  "unrelated_projects_managed": false
+}

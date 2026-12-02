@@ -94,7 +94,7 @@ counted as passing when skipped in CPU CI.
 
 Validated on an allocated NVIDIA A100 40GB: ONNX FP32/FP16, tensor microbatching,
 and vLLM Qwen2.5-0.5B generation through a real gRPC worker. The final measured
-streaming run completed 72/72 requests; 74 CPU tests and live local Kubernetes
+streaming run completed 72/72 requests; 86 CPU tests and live local Kubernetes
 failure/restart checks passed. These are short development experiments.
 
 ![Actual vLLM GPU measurements](benchmarks/figures/gpu-vllm.svg)

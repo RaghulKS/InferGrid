@@ -1,6 +1,7 @@
 {
   "wheel": "infergrid-0.1.0rc1-py3-none-any.whl",
-  "sdist": "infergrid-0.1.0rc1.tar.gz",
+  "wheel_sha256": "2b5f0bea7040596ef6dfae63d1d0972a0136e5cc466d44b478ca2367ab4d2b34",
+  "source_commit": "3218034c732e3fc17237f28332250682c821bd81",
   "sensitive_paths_excluded": true,
   "module_location": "clean environment site-packages",
   "actual_reference_requests": 30,
