@@ -11,6 +11,7 @@ service ControlPlane {
 }
 
 message WorkerSession { string worker_id = 1; string session = 2; }
+message RuntimePrecision { repeated string precisions = 1; }
 message RegisterRequest {
   string worker_id = 1;
   repeated string runtimes = 2;
@@ -19,6 +20,7 @@ message RegisterRequest {
   string accelerator = 5;
   repeated string precisions = 6;
   string inventory_json = 7;
+  map<string, RuntimePrecision> runtime_precisions = 8;
 }
 message RegisterResponse { string session = 1; double heartbeat_interval_s = 2; }
 message HeartbeatRequest {

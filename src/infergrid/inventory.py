@@ -2,6 +2,8 @@
 
 import os
 import platform
+import shutil
+import tempfile
 import uuid
 
 import psutil
@@ -30,6 +32,9 @@ def discover(provider="CPUExecutionProvider"):
         "cpu_count": os.cpu_count(),
         "ram_available_bytes": psutil.virtual_memory().available,
         "gpu_uuids": [],
+        "cpu_utilization": psutil.cpu_percent(interval=None) / 100,
+        "process_rss_bytes": psutil.Process().memory_info().rss,
+        "runtime_disk_free_bytes": shutil.disk_usage(tempfile.gettempdir()).free,
     }
     for limit_path, usage_path in (
         ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory.current"),

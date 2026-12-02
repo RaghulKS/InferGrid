@@ -10,6 +10,7 @@ import grpc
 from pydantic import ValidationError
 
 from infergrid.contracts import WorkerInfo
+from infergrid.database import StoreUnavailable
 from infergrid.proto import control_pb2 as pb
 from infergrid.proto import control_pb2_grpc as rpc
 from infergrid.security import service_token, validate_bind
@@ -27,6 +28,8 @@ class ControlPlane(rpc.ControlPlaneServicer):
             await context.abort(grpc.StatusCode.UNAUTHENTICATED, "authentication required")
         try:
             return await asyncio.to_thread(fn, *args, **kwargs)
+        except StoreUnavailable:
+            await context.abort(grpc.StatusCode.UNAVAILABLE, "database temporarily unavailable")
         except Conflict as exc:
             if fn.__name__ == "finish":
                 from infergrid.metrics import STALE
@@ -45,6 +48,10 @@ class ControlPlane(rpc.ControlPlaneServicer):
                 memory_mb=request.memory_mb,
                 accelerator=request.accelerator,
                 precisions=list(request.precisions),
+                runtime_precisions={
+                    name: list(support.precisions)
+                    for name, support in request.runtime_precisions.items()
+                },
                 inventory=json.loads(request.inventory_json or "{}"),
             )
             return self.store.register_worker(info)

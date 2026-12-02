@@ -60,10 +60,17 @@ class RuntimeProcess:
             raise
 
     def receive(self, timeout_s=None):
-        if not self.pipe.poll(self.timeout_s if timeout_s is None else timeout_s):
+        try:
+            available = self.pipe.poll(self.timeout_s if timeout_s is None else timeout_s)
+            response = self.pipe.recv() if available else None
+        except (EOFError, OSError):
+            self.abort()
+            raise RuntimeError("runtime subprocess connection lost") from None
+        if not available:
             self.abort()
             raise TimeoutError("runtime subprocess exceeded execution budget")
-        ok, value = self.pipe.recv()
+        assert response is not None
+        ok, value = response
         if not ok:
             category, message = value
             if category in ("ValueError", "TypeError", "FileNotFoundError"):
@@ -75,7 +82,11 @@ class RuntimeProcess:
         with self.lock:
             if self.closed:
                 raise RuntimeError("runtime process stopped")
-            self.pipe.send(payloads)
+            try:
+                self.pipe.send(payloads)
+            except (EOFError, OSError):
+                self.abort()
+                raise RuntimeError("runtime subprocess connection lost") from None
             return self.receive(timeout_s)
 
     def abort(self):
@@ -86,6 +97,7 @@ class RuntimeProcess:
             if self.process.is_alive():
                 self.process.kill()
                 self.process.join(2)
+        self.pipe.close()
 
     def close(self):
         if self.closed:

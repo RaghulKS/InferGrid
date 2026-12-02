@@ -25,6 +25,44 @@ GPU_MEMORY = Gauge("infergrid_gpu_memory_used_bytes", "Allocation-visible GPU us
 GPU_FREE = Gauge("infergrid_gpu_memory_free_bytes", "Allocation-visible GPU free memory")
 GPU_UTIL = Gauge("infergrid_gpu_utilization_ratio", "Allocation-visible GPU utilization")
 HEARTBEAT_AGE = Gauge("infergrid_worker_heartbeat_age_seconds", "Maximum tracked heartbeat age")
+COMPLETIONS = PromCounter(
+    "infergrid_job_completions_total", "Durable terminal transitions", ["outcome"]
+)
+HTTP_LATENCY = Histogram(
+    "infergrid_http_request_seconds", "HTTP response latency", ["operation", "status"]
+)
+SCHEDULING = Histogram("infergrid_scheduling_seconds", "Transactional acquisition call duration")
+PLACEMENTS = PromCounter(
+    "infergrid_scheduling_decisions_total",
+    "Candidate evaluations and placements",
+    ["outcome", "reason"],
+)
+MODEL_LOAD = Histogram("infergrid_model_load_seconds", "Runtime construction duration", ["outcome"])
+LOADED = Gauge("infergrid_loaded_models", "Currently cached immutable versions in this worker")
+ACTIVE_JOBS = Gauge("infergrid_active_jobs", "Active durable reservations")
+RESERVED_MEMORY = Gauge("infergrid_reserved_memory_bytes", "Durable active memory reservations")
+WORKER_TRANSITIONS = PromCounter(
+    "infergrid_worker_transitions_total", "Observed health changes", ["transition"]
+)
+RESCHEDULE = Histogram("infergrid_reschedule_seconds", "Lease-loss to subsequent placement delay")
+CPU_UTIL = Gauge("infergrid_cpu_utilization_ratio", "Host CPU utilization sample")
+PROCESS_RSS = Gauge("infergrid_worker_process_rss_bytes", "Worker supervisor resident memory")
+RAM_AVAILABLE = Gauge("infergrid_ram_available_bytes", "Allocation-aware available system memory")
+DISK_FREE = Gauge(
+    "infergrid_runtime_disk_free_bytes", "Available runtime temporary filesystem space"
+)
+GPU_TEMPERATURE = Gauge("infergrid_gpu_temperature_celsius", "Allocation-visible GPU temperature")
+GPU_POWER = Gauge("infergrid_gpu_power_watts", "Allocation-visible GPU power")
+OUTPUT_TOKENS = PromCounter(
+    "infergrid_output_tokens_total", "Authoritative completed generation tokens"
+)
+GENERATION_LATENCY = Histogram(
+    "infergrid_generation_seconds", "Completed nonstreaming generation latency"
+)
+TTFT = Histogram("infergrid_generation_ttft_seconds", "Streaming time to first content")
+ITL = Histogram(
+    "infergrid_generation_itl_estimate_seconds", "Streaming mean inter-token interval estimate"
+)
 BENCHMARK_LATENCY = Gauge(
     "infergrid_benchmark_latency_seconds",
     "Measured benchmark median latency",
@@ -83,8 +121,10 @@ def update_gauges(store):
     inventory = store.workers()
     workers = Counter(w["state"] for w in inventory)
     HEARTBEAT_AGE.set(max((max(0, store.clock() - w["heartbeat"]) for w in inventory), default=0))
-    for state in ("ready", "draining", "unavailable"):
+    for state in ("ready", "busy", "degraded", "draining", "unavailable"):
         WORKERS.labels(state).set(workers.get(state, 0))
+    ACTIVE_JOBS.set(sum(w["active_jobs"] for w in inventory))
+    RESERVED_MEMORY.set(sum(w["reserved_memory_mb"] for w in inventory) * 2**20)
     MODELS.set(len(store.models()))
     if os.getenv("INFERGRID_BENCHMARK_REPORT"):
         load_benchmark_report(os.environ["INFERGRID_BENCHMARK_REPORT"])
@@ -96,6 +136,7 @@ class EventMetrics:
     def __init__(self):
         self.cursor = 0
         self.lock = Lock()
+        self.worker_states = {}
 
     def update(self, store):
         with self.lock:
@@ -114,5 +155,43 @@ class EventMetrics:
                 JOB_DURATION.observe(detail["duration_s"])
             elif kind == "scheduled":
                 QUEUE_WAIT.observe(detail["queue_wait_s"])
+                if detail.get("reschedule_delay_s") is not None:
+                    RESCHEDULE.observe(detail["reschedule_delay_s"])
+            if kind in {"succeeded", "failed", "expired", "cancelled"}:
+                COMPLETIONS.labels(kind).inc()
             self.cursor = event["seq"]
+        for worker in store.workers():
+            state = worker["state"]
+            previous = self.worker_states.get(worker["id"])
+            if previous is not None and previous != state:
+                transition = (
+                    "lost"
+                    if state == "unavailable"
+                    else "recovered"
+                    if previous == "unavailable"
+                    else "health"
+                )
+                WORKER_TRANSITIONS.labels(transition).inc()
+            self.worker_states[worker["id"]] = state
         update_gauges(store)
+
+
+def worker_resources(inventory):
+    for key, gauge in (
+        ("cpu_utilization", CPU_UTIL),
+        ("process_rss_bytes", PROCESS_RSS),
+        ("ram_available_bytes", RAM_AVAILABLE),
+        ("runtime_disk_free_bytes", DISK_FREE),
+    ):
+        if key in inventory:
+            gauge.set(inventory[key])
+    for gpu in inventory.get("gpus", []):
+        for key, gauge in (
+            ("used_bytes", GPU_MEMORY),
+            ("free_bytes", GPU_FREE),
+            ("utilization", GPU_UTIL),
+            ("temperature_c", GPU_TEMPERATURE),
+            ("power_w", GPU_POWER),
+        ):
+            if key in gpu:
+                gauge.set(gpu[key])

@@ -19,7 +19,7 @@ from prometheus_client import start_http_server
 from infergrid.batching import DynamicBatcher
 from infergrid.contracts import ModelManifest
 from infergrid.inventory import discover
-from infergrid.metrics import GPU_FREE, GPU_MEMORY, GPU_UTIL, LOAD_FAILURES
+from infergrid.metrics import LOAD_FAILURES, LOADED, MODEL_LOAD, worker_resources
 from infergrid.proto import control_pb2 as pb
 from infergrid.proto import control_pb2_grpc as rpc
 from infergrid.runtime_process import RuntimeProcess
@@ -69,6 +69,7 @@ class Worker:
         elif self.runtime:
             await asyncio.to_thread(self.runtime.close)
         self.runtime = self.batcher = self.model_key = None
+        LOADED.set(0)
 
     async def enter_runtime(self, manifest, deadline):
         key = f"{manifest.id}:{manifest.version}"
@@ -82,6 +83,7 @@ class Worker:
                 raise TimeoutError("job deadline expired before model loading")
             if self.model_key != key or self.runtime is None:
                 await self.close_runtime()
+                load_started = time.monotonic()
                 try:
                     factory: Callable[..., Any]
                     arguments: tuple[Any, ...]
@@ -114,8 +116,11 @@ class Worker:
                             self.runtime, self.batch_size, self.batch_wait_ms, self.capacity
                         )
                     self.model_key = key
+                    LOADED.set(1)
+                    MODEL_LOAD.labels("succeeded").observe(time.monotonic() - load_started)
                 except Exception:
                     LOAD_FAILURES.inc()
+                    MODEL_LOAD.labels("failed").observe(time.monotonic() - load_started)
                     raise
             self.users += 1
             return self.runtime, self.batcher
@@ -133,6 +138,16 @@ class Worker:
             entered = True
             remaining = lease.deadline_unix - time.time()
             payload = json.loads(lease.payload_json)
+            if set(payload) == {"input_artifact"}:
+                from infergrid.artifacts import input_payload
+                from infergrid.contracts import InputArtifact
+
+                payload = await asyncio.to_thread(
+                    input_payload,
+                    InputArtifact.model_validate(payload["input_artifact"]),
+                    self.root,
+                    manifest.input_width,
+                )
             if remaining <= 0:
                 raise TimeoutError("job deadline expired during model loading")
             if batcher:
@@ -193,11 +208,8 @@ class Worker:
         while True:
             try:
                 inventory = await asyncio.to_thread(discover, self.provider)
-                for device in inventory.get("gpus", []):
-                    GPU_MEMORY.set(device["used_bytes"])
-                    GPU_FREE.set(device["free_bytes"])
-                    if "utilization" in device:
-                        GPU_UTIL.set(device["utilization"])
+                inventory["artifact_readable"] = os.access(self.root, os.R_OK)
+                worker_resources(inventory)
                 response = await self.stub.Heartbeat(
                     pb.HeartbeatRequest(
                         worker=identity,
@@ -230,16 +242,35 @@ class Worker:
 
     async def run(self):
         inventory = await asyncio.to_thread(discover, self.provider)
-        runtimes = ["reference"]
+        runtimes = [] if inventory.get("gpus") else ["reference"]
         if importlib.util.find_spec("onnxruntime"):
-            runtimes.append("onnx")
+            import onnxruntime as ort
+
+            if self.provider in ort.get_available_providers():
+                runtimes.append("onnx")
         if os.getenv("INFERGRID_VLLM_URL"):
             runtimes.append("vllm")
+        precisions = ["fp32", "int8", "fp16"] if "onnx" in runtimes else ["fp32"]
+        runtime_precisions = {"reference": ["fp32"]} if "reference" in runtimes else {}
+        if "onnx" in runtimes:
+            runtime_precisions["onnx"] = ["fp32", "int8", "fp16"]
+        if "vllm" in runtimes:
+            configured = os.getenv("INFERGRID_VLLM_PRECISIONS", "fp16").split(",")
+            if not configured or any(
+                p not in {"fp16", "bf16", "gptq", "awq", "fp8"} for p in configured
+            ):
+                raise ValueError("invalid operator-configured vLLM precisions")
+            precisions = sorted(set(precisions + configured))
+            runtime_precisions["vllm"] = configured
         gpu = inventory.get("gpus", [])
         memory_mb = int(
             (gpu[0]["free_bytes"] if gpu else inventory["ram_available_bytes"]) * 0.8 / 2**20
         )
         async with channel(self.target) as connection:
+            # DNS/HTTP2 startup has a separate budget from the registration transaction.
+            await asyncio.wait_for(connection.channel_ready(), timeout=15)
+            if self.stop.is_set():
+                return
             self.stub = rpc.ControlPlaneStub(connection)
             response = await self.stub.Register(
                 pb.RegisterRequest(
@@ -248,7 +279,11 @@ class Worker:
                     capacity=self.capacity,
                     memory_mb=memory_mb,
                     accelerator="cuda" if gpu else "cpu",
-                    precisions=["fp32", "int8", "fp16"] if "onnx" in runtimes else ["fp32"],
+                    precisions=precisions,
+                    runtime_precisions={
+                        name: pb.RuntimePrecision(precisions=values)
+                        for name, values in runtime_precisions.items()
+                    },
                     inventory_json=json.dumps(inventory),
                 ),
                 timeout=5,
@@ -294,14 +329,19 @@ class Worker:
 
 
 async def run_worker(*args, **kwargs):
-    while True:
+    shutdown = asyncio.Event()
+    while not shutdown.is_set():
         worker = Worker(*args, **kwargs)
         loop = asyncio.get_running_loop()
         import signal
 
+        def request_shutdown(worker=worker):
+            shutdown.set()
+            worker.stop.set()
+
         for sig in (signal.SIGINT, signal.SIGTERM):
             with suppress(NotImplementedError):
-                loop.add_signal_handler(sig, worker.stop.set)
+                loop.add_signal_handler(sig, request_shutdown)
         try:
             await worker.run()
             if not worker.stale:
@@ -310,7 +350,12 @@ async def run_worker(*args, **kwargs):
             if exc.code() == grpc.StatusCode.UNAUTHENTICATED:
                 raise
             LOG.warning("control plane unavailable: %s", exc.code().name)
-        await asyncio.sleep(1)
+        except TimeoutError:
+            LOG.warning("control plane connection timed out")
+        try:
+            await asyncio.wait_for(shutdown.wait(), timeout=1)
+        except TimeoutError:
+            pass
 
 
 def expose_metrics(host, port):

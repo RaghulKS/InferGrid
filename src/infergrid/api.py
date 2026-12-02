@@ -1,8 +1,10 @@
 """Authenticated admission API, results, registry and service lifecycle."""
 
 import asyncio
+import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
@@ -10,12 +12,15 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
-from infergrid.artifacts import validate_manifest
-from infergrid.contracts import JobRequest, ModelManifest
-from infergrid.metrics import REQUESTS, VALIDATIONS, EventMetrics
+from infergrid.artifacts import input_payload, validate_manifest
+from infergrid.contracts import JobRequest, ModelManifest, ModelStateChange
+from infergrid.database import StoreUnavailable
+from infergrid.metrics import HTTP_LATENCY, REQUESTS, VALIDATIONS, EventMetrics
 from infergrid.security import service_token
 from infergrid.store import Conflict, Overloaded, Store
 from infergrid.transport import start_grpc
+
+LOG = logging.getLogger(__name__)
 
 
 def create_app(
@@ -38,8 +43,11 @@ def create_app(
 
         async def recover():
             while True:
-                await asyncio.to_thread(store.recover)
-                await asyncio.to_thread(metrics.update, store)
+                try:
+                    await asyncio.to_thread(store.recover)
+                    await asyncio.to_thread(metrics.update, store)
+                except StoreUnavailable:
+                    LOG.warning("database unavailable; recovery will reconnect")
                 await asyncio.sleep(0.5)
 
         task = asyncio.create_task(recover())
@@ -54,6 +62,26 @@ def create_app(
                 await server.stop(3)
 
     app = FastAPI(title="InferGrid", version="0.1.0rc1", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def request_timing(request: Request, call_next):
+        path = request.url.path
+        operation = (
+            "infer"
+            if path == "/v1/infer"
+            else "submit"
+            if path == "/v1/jobs" and request.method == "POST"
+            else "registry"
+            if path.startswith(("/v1/models", "/v1/model-"))
+            else "read"
+        )
+        began, status = time.monotonic(), "5xx"
+        try:
+            response = await call_next(request)
+            status = f"{response.status_code // 100}xx"
+            return response
+        finally:
+            HTTP_LATENCY.labels(operation, status).observe(time.monotonic() - began)
 
     @app.middleware("http")
     async def body_limit(request: Request, call_next):
@@ -81,6 +109,14 @@ def create_app(
     @app.exception_handler(Conflict)
     async def conflict(request, exc):
         return JSONResponse({"detail": str(exc)}, status_code=409)
+
+    @app.exception_handler(StoreUnavailable)
+    async def unavailable(request, exc):
+        return JSONResponse(
+            {"detail": "database temporarily unavailable"},
+            status_code=503,
+            headers={"Retry-After": "1"},
+        )
 
     @app.exception_handler(Overloaded)
     async def overloaded(request, exc):
@@ -121,6 +157,7 @@ def create_app(
             validate_manifest(manifest, root)
         except Exception as exc:
             VALIDATIONS.labels("rejected").inc()
+            store.reject_model(manifest, str(exc).replace(str(root), "<artifact-root>"))
             raise ValueError(f"artifact rejected: {exc}") from exc
         result = store.register_model(manifest)
         VALIDATIONS.labels("approved").inc()
@@ -130,8 +167,45 @@ def create_app(
     def models():
         return store.models()
 
+    @app.get("/v1/model-registry", dependencies=secured)
+    def model_registry():
+        return store.model_registry()
+
+    @app.get("/v1/model-validations", dependencies=secured)
+    def model_validations():
+        return [event for event in store.events() if event["kind"] == "model_validated"]
+
+    @app.post("/v1/models/{name}/{version}/state", dependencies=secured)
+    def model_state(name: str, version: str, change: ModelStateChange):
+        if change.state == "approved":
+            manifest = next(
+                (m for m in store.models() if m["id"] == name and m["version"] == version), None
+            )
+            if manifest is None:
+                raise KeyError("model not found")
+            register_model(ModelManifest.model_validate(manifest))
+        return store.set_model_state(name, version, change.state)
+
+    def validate_input(request):
+        if request.input_artifact is not None:
+            manifest = next(
+                (
+                    m
+                    for m in store.models()
+                    if m["id"] == request.model and m["version"] == request.version
+                ),
+                None,
+            )
+            if manifest is None:
+                raise ValueError("unknown approved model version")
+            model = ModelManifest.model_validate(manifest)
+            if model.runtime == "vllm" or request.payload:
+                raise ValueError("choose tensor input artifact or inline inputs")
+            input_payload(request.input_artifact, root, model.input_width)
+
     @app.post("/v1/jobs", dependencies=secured, status_code=202)
     def submit(request: JobRequest, idempotency_key: str | None = Header(default=None)):
+        validate_input(request)
         job = store.submit(request, idempotency_key)
         REQUESTS.labels("accepted").inc()
         return job
@@ -160,6 +234,7 @@ def create_app(
 
     @app.post("/v1/infer", dependencies=secured)
     async def infer(request: JobRequest, idempotency_key: str | None = Header(default=None)):
+        await asyncio.to_thread(validate_input, request)
         job = await asyncio.to_thread(store.submit, request, idempotency_key)
         REQUESTS.labels("accepted").inc()
         while job["state"] not in ("succeeded", "failed", "expired", "cancelled"):

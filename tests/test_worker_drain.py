@@ -34,6 +34,7 @@ async def test_graceful_drain_keeps_heartbeats_until_inflight_work_completes(tmp
         id="llm",
         version="1",
         runtime="vllm",
+        precision="fp16",
         path="index.json",
         sha256="0" * 64,
         size_bytes=1,
@@ -41,7 +42,9 @@ async def test_graceful_drain_keeps_heartbeats_until_inflight_work_completes(tmp
         provenance="test-only",
     )
     store.register_model(manifest)
-    job = store.submit(JobRequest(model="llm", version="1", payload={"prompt": "hello"}))
+    job = store.submit(
+        JobRequest(model="llm", version="1", payload={"prompt": "hello"}, precision="fp16")
+    )
     server, port = await start_grpc(store, port=0)
     worker = Worker(f"127.0.0.1:{port}", tmp_path, "drain-worker", capacity=1, batch_size=1)
     heartbeat = store.heartbeat

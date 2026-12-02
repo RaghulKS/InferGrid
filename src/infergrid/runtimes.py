@@ -3,6 +3,7 @@
 import asyncio
 import json
 import os
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 from zipfile import ZipFile
@@ -11,6 +12,7 @@ import numpy as np
 
 from infergrid.artifacts import validate_onnx_structure, validate_snapshot, verify_integrity
 from infergrid.contracts import ModelManifest, generation_payload
+from infergrid.metrics import GENERATION_LATENCY, ITL, OUTPUT_TOKENS, TTFT
 
 
 def tensor_inputs(payloads: list[dict], width: int, dtype=np.float32):
@@ -81,6 +83,8 @@ class ReferenceRuntime:
 
 class OnnxRuntime:
     def __init__(self, manifest: ModelManifest, path: Path, provider: str):
+        if manifest.precision not in {"fp32", "fp16", "int8"}:
+            raise ValueError("ONNX runtime supports fp32, fp16 and int8 artifacts")
         import onnx
         import onnxruntime as ort
 
@@ -184,11 +188,21 @@ class VllmRuntime:
     def infer_batch(self, payloads: list[dict]) -> list[dict]:
         results = []
         for payload in payloads:
+            began = time.monotonic()
             response = self.client.post("completions", json=self._request(payload))
             response.raise_for_status()
             data = response.json()
-            results.append({"text": data["choices"][0]["text"], "usage": data.get("usage", {})})
+            results.append(self.generation_result(data, began))
         return results
+
+    @staticmethod
+    def generation_result(data, began):
+        usage = data.get("usage") or {}
+        tokens = usage.get("completion_tokens")
+        if type(tokens) is int and tokens >= 0:
+            OUTPUT_TOKENS.inc(tokens)
+        GENERATION_LATENCY.observe(time.monotonic() - began)
+        return {"text": data["choices"][0]["text"], "usage": usage}
 
     async def ainfer(self, payload: dict, timeout_s: float):
         """A cancelled job closes its own HTTP transport without affecting peers."""
@@ -197,6 +211,7 @@ class VllmRuntime:
         if not np.isfinite(timeout_s) or not 0 < timeout_s <= 86400:
             raise ValueError("generation timeout must be positive and at most 86400 seconds")
         request = self._request(payload)
+        began = time.monotonic()
         async with asyncio.timeout(timeout_s):
             async with httpx.AsyncClient(
                 base_url=self.endpoint,
@@ -207,16 +222,37 @@ class VllmRuntime:
                 response = await client.post("completions", json=request)
                 response.raise_for_status()
                 data = response.json()
-                return {"text": data["choices"][0]["text"], "usage": data.get("usage", {})}
+                return self.generation_result(data, began)
 
     def stream(self, payload: dict):
+        began, first, last, usage = time.monotonic(), None, None, {}
         with self.client.stream(
-            "POST", "completions", json={**self._request(payload), "stream": True}
+            "POST",
+            "completions",
+            json={
+                **self._request(payload),
+                "stream": True,
+                "stream_options": {"include_usage": True},
+            },
         ) as response:
             response.raise_for_status()
             for line in response.iter_lines():
                 if line.startswith("data: ") and line != "data: [DONE]":
-                    yield json.loads(line[6:])
+                    event = json.loads(line[6:])
+                    if event.get("usage"):
+                        usage = event["usage"]
+                    if any(choice.get("text") for choice in event.get("choices", [])):
+                        last = time.monotonic()
+                        if first is None:
+                            first = last
+                            TTFT.observe(first - began)
+                    yield event
+        tokens = usage.get("completion_tokens")
+        if type(tokens) is int and tokens >= 0:
+            OUTPUT_TOKENS.inc(tokens)
+            if tokens > 1 and first is not None and last is not None:
+                ITL.observe((last - first) / (tokens - 1))
+        GENERATION_LATENCY.observe(time.monotonic() - began)
 
     def close(self):
         self.client.close()

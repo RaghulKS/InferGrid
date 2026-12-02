@@ -168,3 +168,82 @@ def test_status_snapshot_does_not_block_job_claim(setup):
                 == "queued"
             )
     assert store.get(job["id"])["state"] == "scheduled"
+
+
+def test_live_pressure_and_cached_model_headroom(setup):
+    store, _, info, session, request = setup
+    model = ModelManifest.model_validate(store.models()[0]).model_copy(
+        update={"version": "resident", "memory_mb": 32}
+    )
+    store.register_model(model)
+    request = request.model_copy(update={"version": "resident"})
+    store.submit(request)
+    store.heartbeat(info.id, session, [], {"ram_available_bytes": 8 * 2**20})
+    assert store.acquire(info.id, session) is None
+    assert store.workers()[0]["state"] == "degraded"
+    store.heartbeat(info.id, session, ["test:resident"], {"ram_available_bytes": 20 * 2**20})
+    assert store.acquire(info.id, session) is not None
+    store.heartbeat(info.id, session, ["test:resident"], {"runtime_disk_free_bytes": 1})
+    assert store.workers()[0]["health_reason"] == "disk-pressure"
+    with pytest.raises(ValueError, match="telemetry requires an object"):
+        store.heartbeat(info.id, session, inventory=["invalid"])
+
+
+def test_deprecation_fences_retry_after_inflight_lease_expires(setup):
+    store, now, _, session, request = setup
+    job = store.submit(request)
+    lease = store.acquire("w1", session)
+    store.start("w1", session, job["id"], lease["generation"])
+    store.set_model_state(request.model, request.version, "deprecated")
+    now[0] += 6
+    store.recover()
+    now[0] += 3
+    store.heartbeat("w1", session)
+    assert store.acquire("w1", session) is None
+    result = store.get(job["id"])
+    assert result["state"] == "failed" and result["generation"] == 1
+
+
+def test_idle_tensor_cache_is_reclaimable_but_external_vllm_is_not(setup):
+    store, _, _, session, request = setup
+    baseline = ModelManifest.model_validate(store.models()[0])
+    old = baseline.model_copy(update={"version": "old", "memory_mb": 80})
+    new = baseline.model_copy(update={"version": "new", "memory_mb": 70})
+    store.register_model(old)
+    store.register_model(new)
+    store.heartbeat("w1", session, ["test:old"], {"ram_available_bytes": 20 * 2**20})
+    job = store.submit(request.model_copy(update={"version": "new"}))
+    lease = store.acquire("w1", session)
+    assert lease is not None and lease["job_id"] == job["id"]
+    store.cancel(job["id"])
+    external = baseline.model_copy(
+        update={"version": "external", "runtime": "vllm", "memory_mb": 80}
+    )
+    store.register_model(external)
+    store.heartbeat("w1", session, ["test:external"], {"ram_available_bytes": 20 * 2**20})
+    store.submit(request.model_copy(update={"version": "new"}))
+    assert store.acquire("w1", session) is None
+
+
+def test_runtime_precision_matrix_prevents_cross_runtime_placement(setup):
+    store, _, info, _, request = setup
+    manifest = ModelManifest.model_validate(store.models()[0]).model_copy(
+        update={"runtime": "onnx", "version": "half", "precision": "fp16"}
+    )
+    store.register_model(manifest)
+    info = info.model_copy(
+        update={
+            "runtimes": ["onnx", "vllm"],
+            "precisions": ["fp32", "fp16"],
+            "runtime_precisions": {"onnx": ["fp32"], "vllm": ["fp16"]},
+        }
+    )
+    session = store.register_worker(info)
+    store.submit(request.model_copy(update={"version": "half", "precision": "fp16"}))
+    assert store.acquire(info.id, session) is None
+
+
+def test_reference_runtime_cannot_claim_cuda_execution(setup):
+    store, _, _, _, request = setup
+    with pytest.raises(ValueError, match="reference runtime requires CPU"):
+        store.submit(request.model_copy(update={"accelerator": "cuda"}))

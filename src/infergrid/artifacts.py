@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
-from infergrid.contracts import ModelManifest
+from infergrid.contracts import InputArtifact, ModelManifest
 
 
 def safe_path(root: str | Path, relative: str) -> Path:
@@ -29,6 +29,66 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def input_payload(spec: InputArtifact, root: str | Path, width: int) -> dict:
+    from zipfile import BadZipFile
+
+    try:
+        return _input_payload(spec, root, width)
+    except (OSError, ValueError, KeyError, BadZipFile) as exc:
+        message = str(exc).replace(str(Path(root).resolve()), "<artifact-root>")
+        raise ValueError(f"input artifact rejected: {message}") from exc
+
+
+def _input_payload(spec: InputArtifact, root: str | Path, width: int) -> dict:
+    """Resolve only immutable, bounded, numeric NPZ inputs from the approved root."""
+    from zipfile import ZipFile
+
+    import numpy as np
+
+    path = safe_path(root, spec.path)
+    if path.stat().st_size != spec.size_bytes or sha256_file(path) != spec.sha256:
+        raise ValueError("input artifact integrity mismatch")
+    with ZipFile(path) as archive:
+        if [item.filename for item in archive.infolist()] != ["inputs.npy"] or sum(
+            item.file_size for item in archive.infolist()
+        ) > 4_000_000:
+            raise ValueError("input artifact requires inputs.npy, at most 4 MB expanded")
+        with archive.open("inputs.npy") as stream:
+            version = np.lib.format.read_magic(stream)
+            if version not in {(1, 0), (2, 0)}:
+                raise ValueError("unsupported input NPY header version")
+            reader = (
+                np.lib.format.read_array_header_1_0
+                if version == (1, 0)
+                else np.lib.format.read_array_header_2_0
+            )
+            shape, _, dtype = reader(stream)
+            if (
+                dtype.kind not in "fiu"
+                or len(shape) != 2
+                or shape[1] != width
+                or not 1 <= shape[0] <= 256
+                or shape[0] * shape[1] * dtype.itemsize > 4_000_000
+            ):
+                raise ValueError(
+                    "input artifact header exceeds bounded numeric tensor specification"
+                )
+    with np.load(path, allow_pickle=False) as archive:
+        array = archive["inputs"]
+        if (
+            array.dtype.kind not in "fiu"
+            or array.ndim != 2
+            or array.shape[1] != width
+            or not 1 <= len(array) <= 256
+            or not np.isfinite(array).all()
+        ):
+            raise ValueError("input artifact requires a finite numeric tensor with 1..256 rows")
+        array = array.astype(np.float32)
+        if not np.isfinite(array).all():
+            raise ValueError("input artifact exceeds float32 range")
+        return {"inputs": array.tolist()}
 
 
 def verify_integrity(manifest: ModelManifest, root: str | Path) -> Path:

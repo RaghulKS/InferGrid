@@ -5,6 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 RuntimeName = Literal["reference", "onnx", "vllm"]
+PrecisionName = Literal["fp32", "fp16", "bf16", "int8", "awq", "gptq", "fp8"]
 
 
 def generation_payload(payload: dict) -> dict:
@@ -41,7 +42,7 @@ class ModelManifest(BaseModel):
     path: str = Field(min_length=1, max_length=512)
     sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     size_bytes: int = Field(gt=0, le=10_000_000_000)
-    precision: Literal["fp32", "fp16", "bf16", "int8", "awq", "gptq", "fp8"] = "fp32"
+    precision: PrecisionName = "fp32"
     input_width: int = Field(default=4, gt=0, le=65536)
     output_width: int = Field(default=3, gt=0, le=65536)
     memory_mb: int = Field(default=0, ge=0)
@@ -51,11 +52,25 @@ class ModelManifest(BaseModel):
     numerical_gate: NumericalGate | None = None
 
 
+class InputArtifact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str = Field(min_length=1, max_length=512)
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    size_bytes: int = Field(gt=0, le=4_000_000)
+
+
+class ModelStateChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    state: Literal["approved", "deprecated"]
+
+
 class JobRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     model: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     version: str = Field(pattern=r"^[a-zA-Z0-9_.-]{1,64}$")
-    payload: dict[str, Any]
+    payload: dict[str, Any] = Field(default_factory=dict)
+    input_artifact: InputArtifact | None = None
+    correlation_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_.:-]{1,128}$")
     priority: int = Field(default=0, ge=0, le=100)
     timeout_s: float = Field(default=60, gt=0, le=86400)
     max_attempts: int = Field(default=3, ge=1, le=10)
@@ -81,5 +96,15 @@ class WorkerInfo(BaseModel):
     memory_mb: int = Field(default=0, ge=0, le=10_000_000)
     accelerator: str = Field(default="cpu", max_length=64)
     precisions: list[str] = Field(default_factory=lambda: ["fp32"], max_length=8)
+    runtime_precisions: dict[RuntimeName, list[PrecisionName]] = Field(
+        default_factory=dict, max_length=3
+    )
     inventory: dict[str, Any] = Field(default_factory=dict)
     loaded_models: list[str] = Field(default_factory=list, max_length=128)
+
+    @field_validator("runtime_precisions")
+    @classmethod
+    def bounded_capabilities(cls, value):
+        if any(not 1 <= len(precisions) <= 8 for precisions in value.values()):
+            raise ValueError("each runtime requires 1..8 supported precisions")
+        return value

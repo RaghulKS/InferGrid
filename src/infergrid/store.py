@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import secrets
 import sqlite3
 import time
@@ -10,6 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from infergrid.contracts import JobRequest, ModelManifest, WorkerInfo, generation_payload
+from infergrid.metrics import PLACEMENTS, SCHEDULING
 
 ACTIVE = ("scheduled", "running")
 TERMINAL = ("succeeded", "failed", "cancelled", "expired")
@@ -42,7 +44,10 @@ class Store:
         if policy not in ("fifo", "least-loaded", "best-fit", "locality"):
             raise ValueError("unknown scheduling policy")
         self.policy = policy
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self._initialize()
+
+    def _initialize(self):
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         connection = sqlite3.connect(self.path, timeout=10)
         try:
             connection.execute("PRAGMA journal_mode=WAL")
@@ -69,6 +74,10 @@ class Store:
                 CREATE TABLE IF NOT EXISTS events (
                     seq INTEGER PRIMARY KEY, at REAL NOT NULL, job_id TEXT,
                     kind TEXT NOT NULL, detail TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS model_lifecycle (
+                    name TEXT, version TEXT, state TEXT NOT NULL, created REAL NOT NULL,
+                    validated REAL, format TEXT NOT NULL, reason TEXT,
+                    PRIMARY KEY(name,version));
             """)
 
     @contextmanager
@@ -83,6 +92,12 @@ class Store:
             yield db
             if db.in_transaction:
                 db.commit()
+        except sqlite3.OperationalError:
+            if db.in_transaction:
+                db.rollback()
+            from infergrid.database import StoreUnavailable
+
+            raise StoreUnavailable("database temporarily unavailable") from None
         except BaseException:
             if db.in_transaction:
                 db.rollback()
@@ -91,6 +106,13 @@ class Store:
             db.close()
 
     def event(self, db, job, kind, detail):
+        if job:
+            request = db.execute("SELECT request FROM jobs WHERE id=?", (job,)).fetchone()
+            if request:
+                detail = {
+                    **detail,
+                    "correlation_id": json.loads(request[0]).get("correlation_id", job),
+                }
         db.execute(
             "INSERT INTO events(at,job_id,kind,detail) VALUES(?,?,?,?)",
             (self.clock(), job, kind, json.dumps(detail, allow_nan=False)),
@@ -106,8 +128,23 @@ class Store:
             if old and old[0] != data:
                 raise Conflict("model versions are immutable")
             db.execute(
-                "INSERT OR IGNORE INTO models VALUES(?,?,?)", (manifest.id, manifest.version, data)
+                "INSERT INTO models VALUES(?,?,?) ON CONFLICT(name,version) DO NOTHING",
+                (manifest.id, manifest.version, data),
             )
+            db.execute(
+                "INSERT INTO model_lifecycle VALUES(?,?,?,?,?,?,?) "
+                "ON CONFLICT(name,version) DO NOTHING",
+                (
+                    manifest.id,
+                    manifest.version,
+                    "approved",
+                    self.clock(),
+                    self.clock(),
+                    self.artifact_format(manifest),
+                    None,
+                ),
+            )
+            self.validation_event(db, manifest, True, None)
         return manifest.model_dump()
 
     def models(self):
@@ -115,15 +152,104 @@ class Store:
             return [json.loads(r[0]) for r in db.execute("SELECT manifest FROM models")]
 
     @staticmethod
+    def artifact_format(manifest):
+        return {"reference": "npz", "onnx": "onnx", "vllm": "snapshot-json"}[manifest.runtime]
+
+    def validation_event(self, db, manifest, accepted, reason):
+        self.event(
+            db,
+            None,
+            "model_validated",
+            {
+                "model": manifest.id,
+                "version": manifest.version,
+                "sha256": manifest.sha256,
+                "accepted": accepted,
+                "reason": reason,
+            },
+        )
+
+    def reject_model(self, manifest, reason):
+        with self.tx() as db:
+            self.validation_event(db, manifest, False, str(reason)[:1024])
+
+    def model_registry(self):
+        with self.tx(write=False) as db:
+            result = []
+            for row in db.execute(
+                "SELECT m.manifest,l.state,l.created,l.validated,l.format,l.reason "
+                "FROM models m LEFT JOIN model_lifecycle l "
+                "ON m.name=l.name AND m.version=l.version"
+            ):
+                manifest = json.loads(row[0])
+                result.append(
+                    {
+                        **manifest,
+                        "registry": {
+                            "state": row[1] or "approved",
+                            "created": row[2],
+                            "validated": row[3],
+                            "format": row[4]
+                            or self.artifact_format(ModelManifest.model_validate(manifest)),
+                            "reason": row[5],
+                            "legacy_timestamps_unknown": row[2] is None,
+                        },
+                    }
+                )
+            return result
+
+    def set_model_state(self, name, version, state):
+        if state not in {"approved", "deprecated"}:
+            raise ValueError("model state must be approved or deprecated")
+        with self.tx() as db:
+            row = db.execute(
+                "SELECT manifest FROM models WHERE name=? AND version=?", (name, version)
+            ).fetchone()
+            if not row:
+                raise KeyError("model not found")
+            manifest = ModelManifest.model_validate_json(row[0])
+            db.execute(
+                "INSERT INTO model_lifecycle VALUES(?,?,?,?,?,?,?) "
+                "ON CONFLICT(name,version) DO UPDATE SET state=excluded.state,"
+                "validated=CASE WHEN excluded.state='approved' THEN excluded.validated "
+                "ELSE model_lifecycle.validated END",
+                (
+                    name,
+                    version,
+                    state,
+                    self.clock(),
+                    self.clock(),
+                    self.artifact_format(manifest),
+                    None,
+                ),
+            )
+            self.event(db, None, "model_state", {"model": name, "version": version, "state": state})
+            if state == "deprecated":
+                for job in db.execute(
+                    "SELECT * FROM jobs WHERE state IN ('queued','retrying')"
+                ).fetchall():
+                    request = json.loads(job["request"])
+                    if request["model"] == name and request["version"] == version:
+                        self.retry_locked(db, job, "model deprecated before placement", False)
+        return {"model": name, "version": version, "state": state}
+
+    @staticmethod
     def validate_payload(request, model):
         import numpy as np
 
+        if model.runtime == "reference" and request.accelerator != "cpu":
+            raise ValueError("reference runtime requires CPU execution")
         if request.precision != model.precision:
             raise ValueError("request precision must match the pinned model")
         if model.accelerator != "cpu" and request.accelerator != model.accelerator:
             raise ValueError("request accelerator must match the model")
         if model.runtime == "vllm":
+            if request.input_artifact is not None:
+                raise ValueError("input artifacts support tensor models only")
             generation_payload(request.payload)
+        elif request.input_artifact is not None:
+            if request.payload:
+                raise ValueError("choose inline input or an immutable input artifact")
         else:
             if set(request.payload) != {"inputs"}:
                 raise ValueError("tensor payload requires only inputs")
@@ -142,7 +268,7 @@ class Store:
     def submit(self, request: JobRequest, key=None):
         if key is not None and (not 1 <= len(key) <= 128):
             raise ValueError("idempotency key must be 1..128 characters")
-        data = json.dumps(request.model_dump(), sort_keys=True, allow_nan=False)
+        data = json.dumps(request.model_dump(exclude_none=True), sort_keys=True, allow_nan=False)
         fingerprint = hashlib.sha256(data.encode()).hexdigest()
         now = self.clock()
         with self.tx() as db:
@@ -159,6 +285,12 @@ class Store:
             if not raw:
                 raise ValueError("unknown approved model version")
             model = ModelManifest.model_validate_json(raw[0])
+            lifecycle = db.execute(
+                "SELECT state FROM model_lifecycle WHERE name=? AND version=?",
+                (request.model, request.version),
+            ).fetchone()
+            if lifecycle and lifecycle[0] != "approved":
+                raise ValueError("model version is not deployable")
             self.validate_payload(request, model)
             count = db.execute(
                 "SELECT COUNT(*) FROM jobs WHERE state NOT IN "
@@ -167,6 +299,9 @@ class Store:
             if count >= self.queue_limit:
                 raise Overloaded("queue capacity reached")
             job_id = uuid.uuid4().hex
+            stored = json.loads(data)
+            stored["correlation_id"] = request.correlation_id or job_id
+            data = json.dumps(stored, sort_keys=True, allow_nan=False)
             db.execute(
                 """INSERT INTO jobs(id,request,fingerprint,idempotency_key,state,
                 created,deadline,ready_at,priority,memory_mb) VALUES(?,?,?,?,?,?,?,?,?,?)""",
@@ -198,6 +333,7 @@ class Store:
                 value[name] = json.loads(value[name])
         value.pop("session", None)
         value.pop("fingerprint", None)
+        value["correlation_id"] = value["request"].get("correlation_id", value["id"])
         return value
 
     def get(self, job_id):
@@ -249,6 +385,10 @@ class Store:
         return row
 
     def heartbeat(self, worker_id, session, loaded_models=None, inventory=None, active_leases=()):
+        if inventory is not None and (
+            not isinstance(inventory, dict) or len(json.dumps(inventory, allow_nan=False)) > 64_000
+        ):
+            raise ValueError("worker telemetry requires an object of at most 64 KB")
         with self.tx() as db:
             row = self.session(db, worker_id, session)
             info = json.loads(row["info"])
@@ -306,8 +446,44 @@ class Store:
                     (row["id"],),
                 ).fetchone()
                 info.update(active_jobs=active, reserved_memory_mb=memory)
+                if info["state"] == "ready":
+                    reason = self.resource_pressure(info)
+                    if reason:
+                        info.update(state="degraded", health_reason=reason)
+                    elif active >= info["capacity"]:
+                        info["state"] = "busy"
                 result.append(info)
             return result
+
+    @staticmethod
+    def resource_pressure(info, required_mb=0, reclaimable_mb=0):
+        telemetry = info["inventory"].get("telemetry", info["inventory"])
+        if not isinstance(telemetry, dict):
+            return "invalid-telemetry"
+        if telemetry.get("artifact_readable") is False:
+            return "artifact-storage"
+        disk = telemetry.get("runtime_disk_free_bytes")
+        if disk is not None and (type(disk) not in (int, float) or not math.isfinite(disk)):
+            return "invalid-telemetry"
+        if isinstance(disk, (int, float)) and disk < 16 * 2**20:
+            return "disk-pressure"
+        free = telemetry.get("ram_available_bytes")
+        if info["accelerator"] == "cuda" and telemetry.get("gpus"):
+            if (
+                not isinstance(telemetry["gpus"], list)
+                or len(telemetry["gpus"]) != 1
+                or not isinstance(telemetry["gpus"][0], dict)
+            ):
+                return "invalid-telemetry"
+            free = telemetry["gpus"][0].get("free_bytes")
+        if free is not None and (type(free) not in (int, float) or not math.isfinite(free)):
+            return "invalid-telemetry"
+        if (
+            isinstance(free, (int, float))
+            and free + reclaimable_mb * 2**20 < max(required_mb, 16) * 2**20
+        ):
+            return "live-memory"
+        return None
 
     def recover_locked(self, db):
         now = self.clock()
@@ -355,7 +531,7 @@ class Store:
 
     def acquire(self, worker_id, session):
         now = self.clock()
-        with self.tx() as db:
+        with SCHEDULING.time(), self.tx() as db:
             self.recover_locked(db)
             caller = self.session(db, worker_id, session)
             if caller["draining"]:
@@ -377,6 +553,13 @@ class Store:
             ).fetchall()
             for job in jobs:
                 request = json.loads(job["request"])
+                lifecycle = db.execute(
+                    "SELECT state FROM model_lifecycle WHERE name=? AND version=?",
+                    (request["model"], request["version"]),
+                ).fetchone()
+                if lifecycle and lifecycle[0] != "approved":
+                    self.retry_locked(db, job, "model deprecated before placement", False)
+                    continue
                 model = json.loads(
                     db.execute(
                         "SELECT manifest FROM models WHERE name=? AND version=?",
@@ -386,15 +569,35 @@ class Store:
                 candidates, rejected = [], {}
                 for worker in workers:
                     info = json.loads(worker["info"])
+                    locality = f"{model['id']}:{model['version']}" in info["loaded_models"]
+                    incremental = max(0, job["memory_mb"] - (model["memory_mb"] if locality else 0))
                     count, reserved = db.execute(
                         "SELECT COUNT(*),COALESCE(SUM(memory_mb),0) FROM jobs "
                         "WHERE worker_id=? AND state IN ('scheduled','running')",
                         (worker["id"],),
                     ).fetchone()
+                    reclaimable = 0
+                    if count == 0 and not locality and len(info["loaded_models"]) == 1:
+                        cached_key = info["loaded_models"][0].split(":", 1)
+                        if len(cached_key) == 2:
+                            cached = db.execute(
+                                "SELECT manifest FROM models WHERE name=? AND version=?", cached_key
+                            ).fetchone()
+                            if cached:
+                                old_model = json.loads(cached[0])
+                                if old_model["runtime"] == "onnx" or (
+                                    old_model["runtime"] == "reference"
+                                    and info["accelerator"] == "cpu"
+                                ):
+                                    reclaimable = old_model["memory_mb"]
                     reason = None
-                    if model["runtime"] not in info["runtimes"]:
+                    if model["runtime"] not in info["runtimes"] or (
+                        model["runtime"] == "reference" and info["accelerator"] != "cpu"
+                    ):
                         reason = "runtime"
-                    elif request["precision"] not in info["precisions"]:
+                    elif request["precision"] not in info.get("runtime_precisions", {}).get(
+                        model["runtime"], info["precisions"]
+                    ):
                         reason = "precision"
                     elif request["accelerator"] != info["accelerator"]:
                         reason = "accelerator"
@@ -402,10 +605,12 @@ class Store:
                         reason = "capacity"
                     elif reserved + job["memory_mb"] > info["memory_mb"]:
                         reason = "memory"
+                    else:
+                        reason = self.resource_pressure(info, incremental, reclaimable)
                     if reason:
                         rejected[worker["id"]] = reason
+                        PLACEMENTS.labels("rejected", reason).inc()
                         continue
-                    locality = f"{model['id']}:{model['version']}" in info["loaded_models"]
                     free = info["memory_mb"] - reserved - job["memory_mb"]
                     if self.policy == "locality":
                         score: tuple = (not locality, count / info["capacity"], free, worker["id"])
@@ -414,8 +619,12 @@ class Store:
                     else:
                         score = (count / info["capacity"], worker["id"])
                     candidates.append((score, worker["id"]))
-                if not candidates or min(candidates)[1] != worker_id:
+                if not candidates:
+                    PLACEMENTS.labels("unplaced", "no-eligible-worker").inc()
                     continue
+                if min(candidates)[1] != worker_id:
+                    continue
+                PLACEMENTS.labels("scheduled", "none").inc()
                 generation = job["generation"] + 1
                 db.execute(
                     "UPDATE jobs SET state='scheduled',worker_id=?,session=?,generation=?,"
@@ -438,6 +647,11 @@ class Store:
                         "rejected": rejected,
                         "policy": self.policy,
                         "queue_wait_s": now - job["created"],
+                        "reschedule_delay_s": max(
+                            0, now - job["ready_at"] + min(2 ** job["attempts"], 30)
+                        )
+                        if job["state"] == "retrying"
+                        else None,
                     },
                 )
                 return {
@@ -445,7 +659,9 @@ class Store:
                     "generation": generation,
                     "worker_id": worker_id,
                     "model": model,
-                    "payload": request["payload"],
+                    "payload": {"input_artifact": request["input_artifact"]}
+                    if request.get("input_artifact")
+                    else request["payload"],
                     "deadline": job["deadline"],
                 }
             return None

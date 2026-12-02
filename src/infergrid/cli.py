@@ -11,6 +11,7 @@ from pathlib import Path
 
 import httpx
 
+from infergrid.database import open_store
 from infergrid.security import service_token, validate_bind
 
 
@@ -34,7 +35,7 @@ def main():
     parser.add_argument("--url", default=os.getenv("INFERGRID_URL", "http://127.0.0.1:8080"))
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve")
-    serve.add_argument("--db", default=".local/infergrid.db")
+    serve.add_argument("--db", default=os.getenv("INFERGRID_DATABASE_URL", ".local/infergrid.db"))
     serve.add_argument("--artifacts", default="artifacts")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8080)
@@ -92,12 +93,11 @@ def main():
             import uvicorn
 
             from infergrid.api import create_app
-            from infergrid.store import Store
 
             validate_bind(args.host)
             if min(args.lease_s, args.heartbeat_s, args.queue_limit) <= 0:
                 parser.error("lease, heartbeat and queue limit must be positive")
-            store = Store(
+            store = open_store(
                 args.db,
                 lease_s=args.lease_s,
                 heartbeat_s=args.heartbeat_s,

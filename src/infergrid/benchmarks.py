@@ -1,53 +1,114 @@
 """Measured HTTP load, owned-process failure experiments, and portable evidence reports."""
 
 import asyncio
+import hashlib
 import html
 import json
+import math
 import os
 import platform
 import socket
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import UTC, datetime
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import httpx
 import numpy as np
 
+from infergrid.contracts import JobRequest
 from infergrid.security import service_token
 
 
 def provenance():
+    source_files = {}
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
+        root = Path(
+            subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+        )
+        names = (
+            subprocess.check_output(
+                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
+            )
+            .decode()
+            .split("\0")
+        )
+        for name in sorted(set(names)):
+            path = root / name
+            if (
+                name.startswith(("src/", "scripts/", "configs/", "deploy/", "proto/", "tests/"))
+                or name in {"pyproject.toml", "uv.lock"}
+            ) and path.is_file():
+                source_files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     except (OSError, subprocess.SubprocessError):
-        commit, dirty = "unavailable", None
+        commit, dirty = os.environ.get("INFERGRID_COMMIT", "unavailable"), None
+    versions = {}
+    for name in (
+        "numpy",
+        "httpx",
+        "grpcio",
+        "fastapi",
+        "psutil",
+        "onnx",
+        "onnxruntime",
+        "onnxruntime-gpu",
+        "scikit-learn",
+        "torch",
+        "vllm",
+        "transformers",
+    ):
+        try:
+            versions[name] = version(name)
+        except PackageNotFoundError:
+            pass
     return {
         "timestamp_utc": datetime.now(UTC).isoformat(),
         "commit": commit,
         "dirty_tree": dirty,
         "platform": platform.platform(),
         "cpu_count": os.cpu_count(),
+        "processor": platform.processor(),
         "python": platform.python_version(),
-        "versions": {name: version(name) for name in ("numpy", "httpx", "grpcio")},
+        "versions": versions,
+        "source_files_sha256": source_files,
+        "source_sha256": hashlib.sha256(
+            json.dumps(source_files, sort_keys=True).encode()
+        ).hexdigest()
+        if source_files
+        else None,
     }
 
 
-def summarize(records, elapsed):
+def summarize(records, elapsed, *, offered_elapsed=None):
     successful = [r["latency_s"] for r in records if r["state"] == "succeeded"]
+    states = [row["state"] for row in records]
+    timed_out = sum(state in {"expired", "timed_out"} for state in states)
+    rejected = states.count("rejected")
     return {
         "requests": len(records),
         "succeeded": len(successful),
         "failed": len(records) - len(successful),
+        "outcomes": dict(Counter(states)),
+        "timed_out": timed_out,
+        "rejected": rejected,
+        "error_rate": (len(records) - len(successful)) / len(records) if records else 0,
+        "timeout_rate": timed_out / len(records) if records else 0,
+        "rejection_rate": rejected / len(records) if records else 0,
         "elapsed_s": elapsed,
         "throughput_rps": len(successful) / elapsed if elapsed > 0 else 0,
+        "achieved_request_rate": len(records) / elapsed if elapsed > 0 else 0,
+        "offered_request_rate": len(records) / offered_elapsed if offered_elapsed else None,
         "latency_s": {
             str(q): float(np.percentile(successful, q)) if successful else None
             for q in (50, 90, 95, 99)
         },
+        "mean_latency_s": float(np.mean(successful)) if successful else None,
+        "max_latency_s": max(successful) if successful else None,
         "tail_estimate_warning": len(successful) < 1000,
     }
 
@@ -62,53 +123,95 @@ async def run_benchmark(url, config, output):
         or not 1 <= count <= 100000
         or type(concurrency) is not int
         or not 1 <= concurrency <= 256
+        or type(warmup) is not int
         or not 0 <= warmup <= 1000
-        or arrival_rate < 0
+        or type(arrival_rate) not in (int, float)
+        or not math.isfinite(arrival_rate)
+        or not 0 <= arrival_rate <= 100000
     ):
         raise ValueError("invalid benchmark count, concurrency, warmup or arrival rate")
-    request = config["job"]
+    requests = config["jobs"] if "jobs" in config else [config.get("job")]
+    if (
+        not isinstance(requests, list)
+        or not requests
+        or any(not isinstance(j, dict) for j in requests)
+    ):
+        raise ValueError("jobs requires a nonempty list of job objects")
+    requests = [JobRequest.model_validate(job).model_dump() for job in requests]
     path = Path(output)
     path.mkdir(parents=True, exist_ok=True)
     semaphore = asyncio.Semaphore(concurrency)
     token = service_token()
     headers = {"Authorization": f"Bearer {token}"} if token else {}
     async with httpx.AsyncClient(
-        base_url=url, timeout=request.get("timeout_s", 60) + 10, headers=headers, trust_env=False
+        base_url=url,
+        timeout=max(j.get("timeout_s", 60) for j in requests) + 10,
+        headers=headers,
+        trust_env=False,
+        limits=httpx.Limits(max_connections=concurrency, max_keepalive_connections=concurrency),
     ) as client:
 
         async def one(index, offered_at):
             async with semaphore:
                 began = time.perf_counter()
                 state, error = "failed", None
+                status_code, job_id, worker_id = None, None, None
+                request = requests[index % len(requests)]
                 try:
                     response = await client.post("/v1/infer", json=request)
+                    status_code = response.status_code
                     response.raise_for_status()
                     data = response.json()
                     state, error = data["state"], data.get("error")
+                    job_id, worker_id = data.get("id"), data.get("worker_id")
+                except httpx.HTTPStatusError as exc:
+                    state = "rejected" if exc.response.status_code in (429, 503) else "failed"
+                    error = str(exc)[:256]
+                except httpx.TimeoutException as exc:
+                    state, error = "timed_out", str(exc)[:256]
                 except (httpx.HTTPError, ValueError) as exc:
                     error = str(exc)[:256]
                 return {
                     "index": index,
                     "state": state,
                     "error": error,
+                    "status_code": status_code,
+                    "job_id": job_id,
+                    "worker_id": worker_id,
+                    "model": request["model"],
+                    "version": request["version"],
                     "latency_s": time.perf_counter() - (offered_at if arrival_rate else began),
                     "client_queue_s": began - offered_at,
                 }
 
+        warmups = []
         for index in range(warmup):
             result = await one(-index - 1, time.perf_counter())
             if result["state"] != "succeeded":
                 raise RuntimeError(f"warmup failed: {result}")
+            warmups.append(result)
         start = time.perf_counter()
         tasks = []
         for index in range(count):
             if arrival_rate:
                 await asyncio.sleep(max(0, start + index / arrival_rate - time.perf_counter()))
             tasks.append(asyncio.create_task(one(index, time.perf_counter())))
+        offered_elapsed = time.perf_counter() - start
         records = await asyncio.gather(*tasks)
         elapsed = time.perf_counter() - start
-    result = {"provenance": provenance(), "config": config, "summary": summarize(records, elapsed)}
+    result = {
+        "provenance": provenance(),
+        "config": config,
+        "summary": summarize(
+            records, elapsed, offered_elapsed=offered_elapsed if arrival_rate else None
+        ),
+        "limitations": [
+            "Open-loop offers use a client semaphore; client_queue_s measures its delay.",
+            "Short-run tail percentiles are uncertain; raw observations are retained.",
+        ],
+    }
     (path / "requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+    (path / "warmup.jsonl").write_text("".join(json.dumps(r) + "\n" for r in warmups))
     (path / "summary.json").write_text(json.dumps(result, indent=2))
     return result
 
@@ -356,6 +459,11 @@ def make_report(results, output):
         f'<rect x="350" y="{i * 30 + 5}" height="20" width="{row[3] * 2:.1f}" fill="#196b80"/>'
         for i, row in enumerate(rows)
     )
+    recovery_note = (
+        "<p>Recovery evidence: <code>recovery.json</code>.</p>"
+        if (root / "recovery.json").is_file()
+        else ""
+    )
     document = f"""<!doctype html><meta charset="utf-8"><title>InferGrid measured evidence</title>
     <style>body{{font:16px system-ui;max-width:1200px;margin:40px auto;color:#17252a}}
     table{{border-collapse:collapse}}td,th{{padding:8px;border-bottom:1px solid #ccc}}
@@ -367,8 +475,8 @@ def make_report(results, output):
     <svg role="img" aria-label="Measured request throughput by configuration" width="1100"
     height="{max(50, len(rows) * 30)}">{bars}</svg><table><tr><th>Experiment</th>
     <th>Concurrency</th><th>Batch cap</th><th>RPS</th><th>P50 seconds</th><th>P95 seconds</th>
-    <th>P99 seconds</th><th>Failures</th></tr>{table}</table>
-    <p>Recovery evidence: <code>recovery.json</code>. Provenance: each summary JSON.
+    <th>P99 seconds</th><th>Unsuccessful</th></tr>{table}</table>
+    {recovery_note}<p>Provenance: each summary JSON.
     Tensor batching is application-level; vLLM continuous batching is runtime-provided.</p>"""
     target = Path(output)
     target.parent.mkdir(parents=True, exist_ok=True)
