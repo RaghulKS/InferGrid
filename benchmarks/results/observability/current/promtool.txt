@@ -1,0 +1,5 @@
+Checking /mnt/c/Users/rghls/Desktop/Infergrid/benchmarks/results/observability/current/alerts.yaml
+  SUCCESS: 8 rules found
+
+  SUCCESS
+

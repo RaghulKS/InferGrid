@@ -1,0 +1,26 @@
+[
+  {
+    "job_id": "384f657844fe4954aae35289bb6c729b",
+    "model": "iris-64",
+    "admission_to_completion_s": 4.638838529586792,
+    "start_to_completion_s": 4.537650108337402
+  },
+  {
+    "job_id": "224990972ec94aa492cc3659c700dcd6",
+    "model": "iris-32",
+    "admission_to_completion_s": 5.457064867019653,
+    "start_to_completion_s": 5.3259193897247314
+  },
+  {
+    "job_id": "03d7578b17a740b8bd01cc4c3eccf9ad",
+    "model": "iris-64",
+    "admission_to_completion_s": 6.391172647476196,
+    "start_to_completion_s": 6.230720043182373
+  },
+  {
+    "job_id": "dc174ea15f3249bc885a3a77eb9eb3bc",
+    "model": "iris-32",
+    "admission_to_completion_s": 6.74953818321228,
+    "start_to_completion_s": 6.517905235290527
+  }
+]

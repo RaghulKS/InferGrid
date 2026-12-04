@@ -1,0 +1,20 @@
+{
+  "requests": 16,
+  "repetitions": 1,
+  "concurrency": 16,
+  "workers": [
+    1
+  ],
+  "policies": [
+    "fifo"
+  ],
+  "arrival_rates": [
+    1.0
+  ],
+  "seed": 42,
+  "ort_threads": 1,
+  "edge_only": false,
+  "sections": [
+    "overload"
+  ]
+}

@@ -5,7 +5,7 @@ All commits must use author and committer `RaghulKS`, email
 `163767982+RaghulKS@users.noreply.github.com`. Never add co-author trailers.
 Keep user-facing updates very short.
 
-Use Python 3.12+, SQLite WAL with a single control-plane writer service, typed gRPC
+Use Python 3.12+, SQLite WAL for the local baseline or PostgreSQL for HA, typed gRPC
 worker transport, FastAPI admission, immutable validated artifacts, and fenced leases.
 Never claim GPU/Kubernetes validation without execution evidence.
 Keep credentials, private cluster details, SSH sockets and local ownership state out of Git.

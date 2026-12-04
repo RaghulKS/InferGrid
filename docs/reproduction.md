@@ -110,3 +110,34 @@ Raw JSON/JSONL, configuration, source SHA and dirty-tree markers remain alongsid
 figures. Dirty markers are retained honestly when documentation/evidence changed
 concurrently. Kubernetes reports pin the actual image digest separately from the
 local script Git SHA. Private remote logs, socket paths and credentials stay ignored.
+
+## Extended validation
+
+```sh
+uv sync --locked --extra evaluation --extra gpu --extra postgres
+INFERGRID_TEST_POSTGRES_DOCKER=1 uv run pytest -q
+uv run python scripts/validate_docs.py
+```
+
+The [CPU experiment runner](cpu-experiments.md), [fault suite](fault-experiments.md)
+and [HA procedure](decisions/002-postgresql-ha.md) describe their exact owned
+resource commands. Use a separate local filesystem for SQLite, including inside
+an Amarel allocation; do not put a live WAL database on a shared model filesystem.
+
+For the licensed quantized model, download
+`Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int8` at revision
+`c68601e5424e69cdaa6e073673e3c94db27b4397`. Run the existing LLM script inside an
+owned GPU allocation with `INFERGRID_LLM_PRECISION=gptq` and that exact
+`INFERGRID_MODEL_REVISION`. It selects GPTQ Marlin and configures the worker's
+precision advertisement. The FP16 baseline uses the original pinned revision.
+The public [quantized results](../benchmarks/results/gpu/quantized/comparison.json)
+link file digests; their adjacent executed-source ZIP preserves the relevant
+source bytes without compiled caches. The quality corpus URL and SHA256 are
+recorded in both reports; set `INFERGRID_QUALITY_CORPUS` to its verified local copy.
+
+`scripts/gpu_worker_fault.py` separately requires a single owned allocated CUDA
+device and a real ONNX artifact root. Its tiny validation input is safe; only the
+controlled fault request asks its CUDA allocator for more than physical memory.
+It verifies two bounded failures and a healthy subsequent real GPU job. Run only
+in a bounded owned allocation. The scalar GPU allocation probe in
+`scripts/gpu_memory_fault.py` is a separate direct-runtime negative.

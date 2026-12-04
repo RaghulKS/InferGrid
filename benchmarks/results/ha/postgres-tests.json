@@ -1,0 +1,17 @@
+{
+  "backend": "PostgreSQL 18.7",
+  "driver": "psycopg 3.3.9",
+  "passed": true,
+  "tests": [
+    "test_two_controllers_claim_once_and_never_oversubscribe",
+    "test_idempotency_race_and_immutable_models",
+    "test_restart_precision_and_stale_result_fencing",
+    "test_transaction_rollback_and_cancellation",
+    "test_reader_snapshot_does_not_block_writer",
+    "test_heartbeat_renewal_session_replacement_and_drain",
+    "test_model_lifecycle_shared_by_controllers"
+  ],
+  "test_count": 7,
+  "fixture": "unique loopback Docker container; fresh owned schema per test; exact scoped cleanup",
+  "credentials_recorded": false
+}

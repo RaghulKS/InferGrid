@@ -1,0 +1,11 @@
+{
+  "tests": "162",
+  "errors": "0",
+  "failures": "0",
+  "skipped": "0",
+  "time": "40.376",
+  "timestamp": "2026-12-07T02:16:41.609611+00:00",
+  "code_commit": "b5945dfa2038bcd5f8eb5a2c00f1f5ea66ecb37c",
+  "postgres_docker_enabled": true,
+  "limits": "Local Windows suite with real PostgreSQL container; CUDA runs retained separately. Documentation/evidence edits may remain uncommitted."
+}

@@ -27,3 +27,8 @@ Static batching sends a prebuilt group. Dynamic microbatching waits briefly to f
 a group. vLLM continuous batching schedules active tokens internally; InferGrid
 does not replace that scheduler. Compare max_size=1/wait_ms=0 against configured
 microbatching at the same workload, thread count, concurrency and warmup.
+
+Formation also stops at 16,384 combined tensor rows, preserving the next request
+for the following batch. Thus 128 valid 256-row requests become two batches while
+keeping all associations. `infergrid_batch_queue_seconds` records each request's
+full wait before execution, separately from the first request's formation window.

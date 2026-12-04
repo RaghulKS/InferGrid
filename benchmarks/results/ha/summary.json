@@ -1,0 +1,21 @@
+{
+  "scenario": "two controllers; synchronous PostgreSQL pair; fenced manual promotion",
+  "controller_failover": "automatic proxy routing",
+  "database_failover": "operator orchestrated; old primary stopped before promotion",
+  "gpu_validated": false,
+  "kubernetes_validated": false,
+  "passed": true,
+  "postgresql_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "controller_failover_seconds": 2.968,
+  "old_primary_fenced_before_promotion": true,
+  "database_failover_and_replica_rebuild_seconds": 18.617,
+  "admitted_jobs": 5,
+  "succeeded_jobs": 5,
+  "lost_durable_jobs": 0,
+  "duplicate_accepted_results": 0,
+  "duplicate_results_rejected": 5,
+  "writable_primaries": 1,
+  "synchronous_replica_restored": true,
+  "owned_resources_cleaned": true,
+  "elapsed_seconds": 63.952
+}

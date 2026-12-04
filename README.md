@@ -3,7 +3,7 @@
 Durable distributed inference with resource-aware scheduling, validated artifacts,
 dynamic tensor batching and fenced worker recovery.
 
-Python · FastAPI · gRPC · SQLite WAL · ONNX Runtime · vLLM · Kubernetes · SLURM · Prometheus/Grafana
+Python · FastAPI · gRPC · SQLite/PostgreSQL · ONNX Runtime · vLLM · Kubernetes · SLURM · Prometheus/Grafana
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,8 @@ Cross-host service binds require a 32-character bearer token plus TLS, or explic
 private-network/SSH-tunnel mode. Default local binds use loopback.
 
 ```sh
-uv run pytest -q
+uv sync --locked --extra evaluation --extra gpu --extra postgres
+INFERGRID_TEST_POSTGRES_DOCKER=1 uv run pytest -q
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src/infergrid --ignore-missing-imports --follow-imports skip --check-untyped-defs --exclude proto
@@ -93,9 +94,12 @@ counted as passing when skipped in CPU CI.
 ## Evidence and limits
 
 Validated on an allocated NVIDIA A100 40GB: ONNX FP32/FP16, tensor microbatching,
-and vLLM Qwen2.5-0.5B generation through a real gRPC worker. The final measured
-streaming run completed 72/72 requests; 86 CPU tests and live local Kubernetes
-failure/restart checks passed. These are short development experiments.
+and vLLM Qwen2.5-0.5B FP16/GPTQ generation through a real gRPC worker. New evidence
+includes 17 CPU service fault cases, real GPU allocator failure/retry/recovery,
+CPU scaling/policies/overload, a one-CPU/512-MiB container profile, and two-controller
+failover with synchronously replicated PostgreSQL. These are short development
+experiments. Multi-GPU work and the blocked Amarel GPU Kubernetes path remain in
+the [active acceptance ledger](docs/remaining-requirements.md).
 
 ![Actual vLLM GPU measurements](benchmarks/figures/gpu-vllm.svg)
 
@@ -103,8 +107,10 @@ failure/restart checks passed. These are short development experiments.
 and [capability matrix](docs/capabilities.md) distinguish CPU, Kubernetes, actual
 GPU, simulation and pending work. Raw evidence is under `benchmarks/results/`.
 
-SQLite has one owning service on local persistent disk: no horizontal control-plane
-scaling, replicated durability or automatic failover. Execution is at least once;
+SQLite has one owning service on local persistent disk. Optional
+[PostgreSQL HA](docs/decisions/002-postgresql-ha.md) supports multiple controllers;
+database promotion is operator-fenced, while the proxy handles controller failure.
+Execution is at least once;
 result publication is fenced. GPU reservations are estimates, not allocator quotas.
 Streaming cancellation closes the request but does not promise transparent recovery
 or instant server-side termination. No embedded edge-device or large-fleet deployment

@@ -16,4 +16,5 @@ artifacts/
 *.key
 graphify-out/
 benchmarks/results/**/.runtime/
+benchmarks/results/**/*.port-forward.log
 benchmarks/results/local/

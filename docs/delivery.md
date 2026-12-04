@@ -1,10 +1,34 @@
-# InferGrid v0.1.0-rc.1 delivery
+# InferGrid delivery status and original prerelease record
 
 [Repository](https://github.com/RaghulKS/InferGrid) ·
 [Prerelease and exact source tag](https://github.com/RaghulKS/InferGrid/releases/tag/v0.1.0-rc.1) ·
 [Capability matrix](capabilities.md) · [Measured report](engineering-report.md)
 
-## Implemented and validated
+## Current status
+
+The published `v0.1.0-rc.1` tag remains a historical source boundary. Subsequent
+working-tree evidence now includes real CPU scaling/policy/locality/overload and
+constrained-container runs, 17 controlled CPU service faults, actual GPTQ/FP16
+comparison, allocated GPU worker OOM recovery, optional synchronous PostgreSQL/
+two-controller failover, durable registry lifecycle and safe input metadata, live
+new metrics/dashboard queries, and all 19 rendered figure topics. See the
+[current acceptance overlay](remaining-requirements.md) and [progress](progress.md).
+
+**The project is not declared fully complete.** The owned two-GPU request is still
+queued, so physical one-versus-two GPU execution is unvalidated. GPU Kubernetes
+is blocked by the executed Amarel networking/cgroup prerequisite result; an
+administrator-supported resource is required. Current committed core/tooling passed
+162 local tests with zero skips, lint/format/type checks and a separate privacy
+review; the CPU dependency audit is clean. Kubernetes regression, remote CI/history
+scanning and release reconciliation remain active. No all-green remote CI claim
+is made before its actual run completes.
+
+Current resource ownership is tracked privately. Do not interpret the original
+seven-allocation count, GPU-hours or stopped-resource statements below as the
+live state of follow-up work. Independent recorded source snapshots and their
+limits remain intact; subsequent fixes do not upgrade old execution provenance.
+
+## Original prerelease: implemented and validated
 
 - FastAPI admission, immutable versioned registry, local-disk SQLite WAL queue,
   typed gRPC workers, transactional placement/reservations and fenced publication.
@@ -25,7 +49,7 @@
 - 86 CPU tests passed with zero skips/failures. Clean wheel installation executed
   real inference and recovery. Lint, format, mypy and reproducible proto checks passed.
 
-## Evidence
+## Original prerelease evidence
 
 - `benchmarks/results/read-concurrency/`: actual HTTP requests, latency samples,
   recovery events and real worker batch histograms; 600/600 requests succeeded.
@@ -42,7 +66,7 @@ Each source SHA/dirty marker and image digest is preserved as observed; later fi
 do not rewrite historical measurements. Scheduling fleet comparisons are labeled
 logical simulation. Short runs do not establish production SLOs or physical fleet scale.
 
-## Security and isolation
+## Original prerelease security and isolation
 
 All commits use RaghulKS exclusively as author and committer, without co-authors.
 The repository contains no authentication input, private SSH sockets or university
@@ -57,11 +81,11 @@ environments, storage and reproducibility artifacts are preserved. Local kind ca
 be resumed with `docker start infergrid-control-plane`; its kubeconfig is ignored
 under `.local/`. Other projects and shared services were not stopped or modified.
 
-## Limits and reproduction
+## Original prerelease limits and reproduction
 
-This is a development prerelease with one owning control plane and local durable
+The original delivery was a development prerelease with one owning control plane and local durable
 disk. No multi-GPU, GPU Kubernetes, quantized-vLLM, embedded-edge, long-term uptime,
-replicated control plane or multi-tenant isolation claim is made. vLLM validation
+replicated control plane or multi-tenant isolation claim was made for that tag. vLLM validation
 uses the recorded Transformers metadata-import backport. Full limits are in
 limitations.md; installation and experiment commands are in reproduction.md.
 

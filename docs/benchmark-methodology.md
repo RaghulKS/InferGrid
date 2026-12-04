@@ -23,3 +23,15 @@ Quantization compares the same architecture and disjoint training, calibration
 and held-out splits. Tiny models can get larger/slower after INT8. Failed fidelity
 gates remain failures. Scheduler virtual-fleet experiments are explicitly labeled
 simulation and never count logical descriptors as physical accelerators.
+
+New CPU service runs preserve full arrival times, measured offered/achieved rates,
+client semaphore delay, outcome categories, raw completions, complete selected
+configuration and frozen source-file digests. Repetitions are descriptive on a
+shared host, without causal speedup or production-tail claims. See
+[CPU experiments](cpu-experiments.md).
+
+The FP16/GPTQ comparison scores the same 1,685 prompt tokens from 16 fixed excerpts
+of a commit-pinned public-domain Shakespeare corpus. The preselected quality gate
+allows a perplexity ratio of at most 1.15; the observed ratio is 1.00432. This is a
+small likelihood proxy rather than general task accuracy. Published GPTQ weights
+were loaded directly; InferGrid did not perform that weight quantization.

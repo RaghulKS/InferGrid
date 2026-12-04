@@ -1,0 +1,45 @@
+{
+  "checked_at_utc": "2026-12-07T02:06:23.648591+00:00",
+  "public_files_checked": 500,
+  "public_items_including_archive_members": 618,
+  "public_source_archives": [
+    {
+      "path": "benchmarks/results/cpu-service/edge/source-snapshot.zip",
+      "members": 21,
+      "expanded_bytes": 145376
+    },
+    {
+      "path": "benchmarks/results/cpu-service/final-pipeline-smoke/source-snapshot.zip",
+      "members": 21,
+      "expanded_bytes": 165108
+    },
+    {
+      "path": "benchmarks/results/cpu-service/low-load/source-snapshot.zip",
+      "members": 21,
+      "expanded_bytes": 146238
+    },
+    {
+      "path": "benchmarks/results/cpu-service/run-1/source-snapshot.zip",
+      "members": 21,
+      "expanded_bytes": 145376
+    },
+    {
+      "path": "benchmarks/results/gpu/quantized/executed-source.zip",
+      "members": 39,
+      "expanded_bytes": 505439
+    }
+  ],
+  "pending_clean_gpu_fault_archive_members_checked": 52,
+  "privacy_findings": 0,
+  "unsafe_archive_members": 0,
+  "compiled_source_cache_members": 0,
+  "configured_cluster_identifiers_or_service_credentials_detected": false,
+  "manual_false_positive_resolution": "Three explicit project-only scope exclusions; two NVIDIA package versions resembling private IPv4 addresses.",
+  "git_author_history": {
+    "commits_checked": 33,
+    "unexpected_author_or_committer_count": 0,
+    "coauthor_trailers_present": false
+  },
+  "cleanup_review": "Owned process handles/create-times/groups; exact SLURM ID plus scheduler name; project-labeled Compose volumes; Kubernetes namespace/deployment ownership checks.",
+  "scope": "Current public working tree and embedded source archives. Exact configured private identifiers/current local secrets plus pattern checks; no claim of exhaustive secret detection."
+}

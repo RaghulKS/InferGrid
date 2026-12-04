@@ -2,7 +2,7 @@
 
 All backends implement `infer_batch(payloads) -> results` and `close()`. Each tensor
 result is `{"outputs": [[...]]}` with rows associated with the original request.
-Inputs are `{"inputs": [[feature, ...], ...]}`. Requests are bounded to 4096 rows;
+Inputs are `{"inputs": [[feature, ...], ...]}`. Public inline admission is bounded to 256 rows;
 a combined runtime batch permits at most 16384 rows and 128 requests.
 
 - `reference`: NumPy dense linear classifier with stable softmax. Real CPU math,

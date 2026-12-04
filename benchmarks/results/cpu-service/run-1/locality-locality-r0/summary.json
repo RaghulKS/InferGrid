@@ -1,0 +1,568 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T01:30:20.848949+00:00",
+    "commit": "6a2334c9596424fda695d559bfe97149018c88bd",
+    "dirty_tree": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "python": "3.13.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0",
+      "fastapi": "0.165.2",
+      "psutil": "7.2.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "scikit-learn": "1.9.1"
+    },
+    "source_files_sha256": {
+      "configs/benchmarks/cpu-edge.compose.yaml": "2621a289f77da6d1d5367cd2bc102844379a6494b74083aefcd14e9f609a5297",
+      "configs/benchmarks/cpu-edge.json": "06db54b33db4812ee4c0046f2f5913f71f147c3009aa25e2fc8411aaab8fb597",
+      "configs/benchmarks/cpu-overload-baseline.json": "c92f4907b770fa726567260752730c57a229f42d0fd8ffd03d7a45e497943494",
+      "configs/benchmarks/cpu-service.json": "028e18786b50a98273d4219faa7a66dabfa184c2a03db339b7d71bd447030470",
+      "deploy/docker/Dockerfile": "41b225d46c71eaa3dc3e089f1fccbbe80675ca75b8bb09f4bcaca87ee0c6a9c0",
+      "deploy/docker/Dockerfile.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/Dockerfile.gpu": "41ac38bcc765f9796e6f29e89120f831d2b35cc8361dbe4592d43a67dad0c395",
+      "deploy/docker/Dockerfile.gpu.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/compose.benchmarks.yaml": "7cbb9bc0b9fca2151be2617510f348a8fa9c5267a3a808ac0c3f4428fe9a7271",
+      "deploy/docker/compose.yaml": "1990f206a93b917496557dc2b2a766dc32f5086314c8f0b87841c62e3dd9db0d",
+      "deploy/ha/Dockerfile": "5aa8649f5742f0e5e1e5bcb9512812e1770b63257f5537b2ffb68d4a44ad4ecf",
+      "deploy/ha/Dockerfile.dockerignore": "80c79b85010dbf452a2beeab55761a8dc1bc0ccd8a86fc710f42bea643832f50",
+      "deploy/ha/README.md": "edbfb2a154600aec756ec22718732566eaf64470d588fa71535dee880c613e18",
+      "deploy/ha/compose.yaml": "15ab89f3c616826b36137856c6609289fc5be27a0ccd11f696a58f86a0365d35",
+      "deploy/ha/haproxy.cfg": "40b5ea1331cae26722293143e6fa4897a722e4946fe97ef73c446b702828f72d",
+      "deploy/ha/primary-init.sh": "75e2eaca8d9dc9acfb62b5874e3ecf7005bcd4610d8a23c6148ed53498046d3d",
+      "deploy/ha/standby.sh": "9610956af9bcf54b49b7cec1d6570a5f2317b6cf7342c39c86cd2f20aa64095f",
+      "deploy/kubernetes/base/control.yaml": "7635c48790aa804765bbd2e209bd7bf7a7958109abe5b797023a531818d052e2",
+      "deploy/kubernetes/base/kustomization.yaml": "067af4fec83649d7d9d1497da5aeb73ff0cc213376f223d400dac2e10312b2ed",
+      "deploy/kubernetes/base/namespace.yaml": "4a6ddd422a5a07a3ea89f5771b60d7decd729701c9e629f228c9c55af4943a8b",
+      "deploy/kubernetes/base/network-policy.yaml": "60e1ecd27db8315eab7894507d8f6ea3e19e0b24dc348e82fb016f9253702de5",
+      "deploy/kubernetes/base/storage.yaml": "d62addc5ac8e3312b7174be8d78c96afa6c687d978eebacd30bffad3c9279429",
+      "deploy/kubernetes/base/worker.yaml": "f70876ee80928cb16dfb669af1303e09e4446400aeb9e3bc3b9ffa94835b4c62",
+      "deploy/kubernetes/overlays/gpu/control.yaml": "998bd7e30af83f0aab817f0a24705c6ef40e377c08f96a142d11cab3dd7a1a4f",
+      "deploy/kubernetes/overlays/gpu/kustomization.yaml": "62b4d17488cc64391fa73a654df8506721fe940501913c2566881feef8679b71",
+      "deploy/kubernetes/overlays/gpu/worker.yaml": "a76660a4734027be55687097922767b1ce7bdc9794e5e964fa1d52dde669bc64",
+      "deploy/monitoring/alerts.yaml": "2e5d4b1254f6f76dbf6e0746ce511d017a8c93afe7eed01a43b365f42a24156e",
+      "deploy/monitoring/grafana/dashboards/artifacts.json": "1440de3d00f3795a3136c6e8f73211374faca638fc88800e516811a871f80459",
+      "deploy/monitoring/grafana/dashboards/batching.json": "f1ac3a411611282689bc3198f3c7cd36d90e0753cbc3a7913016bd7d64287b94",
+      "deploy/monitoring/grafana/dashboards/gpu.json": "0d74919c06f1a0723abbf4cfc5f69cb468d2f6a3d09c3abc1b9c7b55eb61a406",
+      "deploy/monitoring/grafana/dashboards/inference.json": "00175039495b0cff852362030ede0f5cb7c2256745f9dbd2663560018bab6d33",
+      "deploy/monitoring/grafana/dashboards/infrastructure.json": "8455b867676ab9e9e837f6ebf5a0f23c29d4f3439782b7c0ea7efea982916ee8",
+      "deploy/monitoring/grafana/dashboards/quantization.json": "ae1533ea3b8a010a5e04e330e5e3c73893798462cd42581675ab7c862a5a3889",
+      "deploy/monitoring/grafana/dashboards/recovery.json": "1262c2211767a7f4a563f01757e502c2719788e554c91fa2d2412e189cd6176f",
+      "deploy/monitoring/grafana/dashboards/scheduler.json": "ddcfa1c92c3c17ced7dd5861ff0ff028d7233ddd7858f332112418d5b7e15a3a",
+      "deploy/monitoring/grafana/dashboards/workers.json": "08266b7261c7e0c59271eca06a19385bc80c0c06cb5fa8d463c9c50fd4e0887b",
+      "deploy/monitoring/grafana/provisioning/dashboards/infergrid.yaml": "cc8fc7e86aa8bbd70c45028e53760c1477511617b8c965355f705cdc7267227d",
+      "deploy/monitoring/grafana/provisioning/datasources/prometheus.yaml": "cf8341f6c82298bd70dd17fc1c1b69e28ff0f5b49885852f0df3caa02f4c3431",
+      "deploy/monitoring/prometheus.yaml": "eb866635b0e9cbf9847e1c1dce92170abea6ae4b17bbe6a9a2dc1ec56693fa7d",
+      "deploy/monitoring/validate.py": "cdea705bbb55e5d60e20f81174667ec64c1f85ac411482ec934eca95eded13e5",
+      "proto/infergrid/proto/control.proto": "5b0016d833369a505f257c1c2c74deb884fefd5918ae6a2bd596b2d116e047bc",
+      "pyproject.toml": "80fe0dfd125d52090034947671b9074efe51cc7a33635eb0efa7abe6eb8a10b6",
+      "scripts/amarel/backport_transformers_import.py": "5b5a540b9ab8baa8f19507fc2c0b876aa1d83ceab3513ffd83d2d757e4db5b76",
+      "scripts/amarel/discover.sh": "62bbd019b64edf3de3025f0078590e5941ae155638e143778f4fa3d13a2e3ef4",
+      "scripts/amarel/submit.py": "b12ba85482c873b725c3486f17f8658d1b1cecd397d5d0809a23a8031236ac3d",
+      "scripts/amarel/watch.ps1": "177c341e0b4408f3f125f04096438acfe4b7936707ad21fe1dd23dbab255950b",
+      "scripts/amarel/watch_status.py": "098302bfc48931d26f6201c1aaa3939ff90528e6b16ae852a111bb158df51439",
+      "scripts/amarel/worker.sbatch": "671105564b8561b4c16a28c65d174fe0d8655ddf221bec3507c4ee045f5b06dc",
+      "scripts/cpu_experiments.py": "291cfb4e8503f46234b02a68cbea00e0d545a52a4138d8fe6f900aad24e977df",
+      "scripts/fault_experiments.py": "2346f007c62e65eac9f6e7dc440201ea5034b85d0f4b0188e24a199fc59fb41d",
+      "scripts/generate_proto.py": "2fe69459c69532bb4c01567991c4a2eccecc2a0683db282c5ab9dc85b4751b3f",
+      "scripts/gpu_experiment.py": "52347ffcaf5000cc228084c93a82a193e331d10287cf61a806f895ac720d9dd0",
+      "scripts/gpu_memory_fault.py": "3c7cabb03b7d57bd63f036b92f95e940e8cbad47259df463153367c30f505d10",
+      "scripts/ha_validate.py": "dd8c476356263461136e1444f1bf795c68874c2ee64fb90193b53d697dcb85bd",
+      "scripts/kubernetes/gpu_validate.py": "4a84cf920e04d8827d5193aedf0dde3b7279ad0269418f3a36bf2ea52c10de11",
+      "scripts/kubernetes/smoke.py": "5405aa0baef09864fb5a39ee8faf1509707dc6a8599c82b639fe8fcd002b6f22",
+      "scripts/llm_experiment.py": "063c9163d2d97a5b564802ffb29db4978385810b49563561042e65c2a17d0ff8",
+      "scripts/multi_gpu_experiment.py": "1decb2703a1538734552c2c95615c6aa59e8c9e91c4996fd86ababf42e47d182",
+      "scripts/prepare_models.py": "bd9a1b64e205477a65ff7efeb81537acbf365270d4ab4904dc31d06d4594ad2e",
+      "scripts/render_evidence.py": "f35101e0b132ff8bd456130399e3d16d15582047d525fef91c463b81e35216ef",
+      "scripts/scheduler_experiment.py": "40ed45e90a2e9e0caef168f6e17013a623b87a80034fd279ee2a4f8dfe33d8bc",
+      "src/infergrid/__init__.py": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef",
+      "src/infergrid/api.py": "57bfcdc6156bc65fadc18271e04328b8569ec1c29a48eedd255c2ea20fac3717",
+      "src/infergrid/artifacts.py": "c7c2b62bc854e8394412b30b44c8bf4cec90bf3d14cc26452b243f2a4a29f3ea",
+      "src/infergrid/batching.py": "a478903c50d35fb48d1498025bf9b8f87b22dea2849812fa70ad8b51cc899ed7",
+      "src/infergrid/benchmarks.py": "0536fc31fd98251a8d3bd27de6b591de30fb3bfdce1276694b1bac7cf273a770",
+      "src/infergrid/cli.py": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c",
+      "src/infergrid/compression.py": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1",
+      "src/infergrid/contracts.py": "650014e56ad37b4a98b0dc0614d84ea1e2a8ea676fc9be95e9b888d19d71680d",
+      "src/infergrid/database.py": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4",
+      "src/infergrid/inventory.py": "8968493ba8e92ecf390fc27975fc2e5a81dd6fd545f4f0727f25a54e202c3a28",
+      "src/infergrid/metrics.py": "3772d4dfcbb4fb81d87fc626354756d5a1809746c7b7074dd0b4c6cf8155a821",
+      "src/infergrid/postgres.py": "27d17e94a06b106406a13c85e0d687a4de3fa9f62e185f87b7f0ee77630529c0",
+      "src/infergrid/proto/__init__.py": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78",
+      "src/infergrid/proto/control_pb2.py": "4e33dd45c4928cf6086076e896de5d56103923881297b21b1a37732ae97f0f2d",
+      "src/infergrid/proto/control_pb2_grpc.py": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30",
+      "src/infergrid/runtime_process.py": "1c65c200b7464bb9638c353bc8d22b2c68f3eff2dba2ede860e01fd00ca6d5f3",
+      "src/infergrid/runtimes.py": "6f4af3f9a25726d5aead942b62bb68936366b30b50c4aeb86c650d6159072d23",
+      "src/infergrid/security.py": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba",
+      "src/infergrid/store.py": "6762b12de022cf446f5edfc3cb0d6a012cbc3ea16c84924d88ae4221c88f4bc4",
+      "src/infergrid/transport.py": "c5fc8a15bb15c5f1999da575ed03c5f79680348c190bf3a8bfd9461cb70d0e46",
+      "src/infergrid/worker.py": "10c360157b4f177ca94d755e45ef75a9f5e2da182571ff8b4f16cbd3406678f2",
+      "tests/test_amarel_watch.py": "389aa0cba4b35e8192747ceafe5b7449e47989fceffe5fe19b5f4aa2b8ab9c90",
+      "tests/test_api_transport.py": "ebe8cc76c29fd87c29b6296047d0304498926693a2f7c323c54871dc3baa60fc",
+      "tests/test_artifacts.py": "97b25e3561aeb0c25fb69baad470016808ded2a723fabab2aa34f431c096e30c",
+      "tests/test_batching.py": "fb0965f80c91a5c94ccfcc44fa8ddfad93d0a1248450e09960d06e8cece52f19",
+      "tests/test_benchmarks.py": "5f07e9db68db2b4ded3e960881c91dc031e7ed5d90024a673ef707dc184cca54",
+      "tests/test_compression.py": "971a460b92f25e727309df7d3d6cb08b370f7b305ebba1ca166eb3bb992cdbc9",
+      "tests/test_cpu_experiments.py": "46c545b66219957216a7ec70959f54750c9c980fe8a59b6e219205732efe236c",
+      "tests/test_database.py": "248d8f1f6c857a241d84b985b99af961afecfad5e4d69cb90fef914975c5b90d",
+      "tests/test_deployment.py": "2f8689d6abfff668f44d2efd8952cd5770c5b7a808a59d1f696f188857d4a90a",
+      "tests/test_fault_experiments.py": "84e2b1d2a0a5abe629c2fba28175e824103a012628ed0c3e1f6333cc37d8ef63",
+      "tests/test_generation_contract.py": "c2e749484d324792ee2efd58eb38cce70def878153e0c0a7ff7bd01821782d5e",
+      "tests/test_gpu_experiment.py": "b216596f54b85efba4b795eee0ce58e2eca3764dff9709a0171ce77d1d658189",
+      "tests/test_gpu_extensions.py": "3b78077d760b24bc46ae444b9ba9f74184a5ff2f18519c64f4954a42251eb83a",
+      "tests/test_gpu_health.py": "f9820af63e3aab465b9c0820a4c347956ca2f8af22a9a4150872d860a49f03c1",
+      "tests/test_gpu_kubernetes.py": "6604ed7a72c3198808ce4da80a8ed846aae4e96e87fc7e3058dae866c4b2394d",
+      "tests/test_import_backport.py": "d6b5802796e09cc626e1796350f33f793109f68dd9cdf45dd0831429f458543a",
+      "tests/test_llm_experiment.py": "76f1416d2d1155d075d34b912c52c31cdb8aa44f766fd4cf22d8a1f1daaab05a",
+      "tests/test_metrics.py": "af0115f3d6b1cc598fcc7e40650ebefcdcdae04e722b1f16ccf9fbfb553c4081",
+      "tests/test_postgres.py": "1e60401ec83d6f4e80a6be2f5fb1a3bea40b5c8aa394898e376ab89c09fa73c9",
+      "tests/test_runtime_process.py": "161cc4cb4b30237b81b4eb951e734341ef90cf42cd2695b4c46718817dbe7655",
+      "tests/test_runtime_retry.py": "876eabd08f97a8729804dc4a8c9be9014a49439a993fe0583bdbd846d799488b",
+      "tests/test_runtimes.py": "6c1e048d742414805138a97c9cf668825dd8955ec6b8b123bbd60cf8c60dc31b",
+      "tests/test_scheduler_experiment.py": "397bd7b3620d41d978b78fad3f410f79933cd89f23e0de5461ab1af4c5d47865",
+      "tests/test_security_inventory.py": "1dc62c98fc9b35bd16fb7153cf34657d9a4e5e38222bfaf08e5893e830389500",
+      "tests/test_slurm_status.py": "0b5f56f00c291db8583d47efe76156e4eaa655f6ebcbd1b31d8d19d4ca481481",
+      "tests/test_store.py": "24ed1e1d8a32f3a1eb68a0d0b815cc50c63dc5ec67f3a66fe7154aa9283c1bb4",
+      "tests/test_worker_drain.py": "89592b1d766ee4058285e607076d768f4c33bd00c765a73c73ab35159c4906c2",
+      "tests/test_worker_loading.py": "a5a23628c62840b92ef38bca96f1590e06ae7fced57f9ab4927ac425cc584a37",
+      "uv.lock": "d2312475bb0866139f9378370cffefca92f87b6fa811d6324f669c992a688608"
+    },
+    "source_sha256": "df96b56daa6f7057266cf72a17c00b58f47ba7009680998c91eb9d630cb0006f"
+  },
+  "config": {
+    "requests": 16,
+    "concurrency": 16,
+    "warmup": 4,
+    "arrival_rate": 0,
+    "jobs": [
+      {
+        "model": "iris-32",
+        "version": "1",
+        "payload": {
+          "inputs": [
+            [
+              4.400000095367432,
+              3.0,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              6.099999904632568,
+              3.0,
+              4.900000095367432,
+              1.7999999523162842
+            ],
+            [
+              4.900000095367432,
+              2.4000000953674316,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              5.0,
+              2.299999952316284,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              4.400000095367432,
+              3.200000047683716,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              6.300000190734863,
+              3.299999952316284,
+              4.699999809265137,
+              1.600000023841858
+            ],
+            [
+              4.599999904632568,
+              3.5999999046325684,
+              1.0,
+              0.20000000298023224
+            ],
+            [
+              5.400000095367432,
+              3.4000000953674316,
+              1.7000000476837158,
+              0.20000000298023224
+            ],
+            [
+              6.5,
+              3.0,
+              5.199999809265137,
+              2.0
+            ],
+            [
+              5.400000095367432,
+              3.0,
+              4.5,
+              1.5
+            ],
+            [
+              7.300000190734863,
+              2.9000000953674316,
+              6.300000190734863,
+              1.7999999523162842
+            ],
+            [
+              6.900000095367432,
+              3.0999999046325684,
+              5.099999904632568,
+              2.299999952316284
+            ],
+            [
+              6.5,
+              3.0,
+              5.800000190734863,
+              2.200000047683716
+            ],
+            [
+              6.400000095367432,
+              3.200000047683716,
+              4.5,
+              1.5
+            ],
+            [
+              5.0,
+              3.4000000953674316,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              5.0,
+              3.299999952316284,
+              1.399999976158142,
+              0.20000000298023224
+            ],
+            [
+              5.800000190734863,
+              4.0,
+              1.2000000476837158,
+              0.20000000298023224
+            ],
+            [
+              5.599999904632568,
+              2.5,
+              3.9000000953674316,
+              1.100000023841858
+            ],
+            [
+              6.099999904632568,
+              2.9000000953674316,
+              4.699999809265137,
+              1.399999976158142
+            ],
+            [
+              6.0,
+              3.0,
+              4.800000190734863,
+              1.7999999523162842
+            ],
+            [
+              5.400000095367432,
+              3.700000047683716,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              6.699999809265137,
+              3.0999999046325684,
+              5.599999904632568,
+              2.4000000953674316
+            ],
+            [
+              6.599999904632568,
+              2.9000000953674316,
+              4.599999904632568,
+              1.2999999523162842
+            ],
+            [
+              6.099999904632568,
+              2.5999999046325684,
+              5.599999904632568,
+              1.399999976158142
+            ],
+            [
+              6.400000095367432,
+              2.799999952316284,
+              5.599999904632568,
+              2.200000047683716
+            ],
+            [
+              6.699999809265137,
+              3.0,
+              5.0,
+              1.7000000476837158
+            ],
+            [
+              6.599999904632568,
+              3.0,
+              4.400000095367432,
+              1.399999976158142
+            ],
+            [
+              5.699999809265137,
+              3.799999952316284,
+              1.7000000476837158,
+              0.30000001192092896
+            ],
+            [
+              6.5,
+              3.0,
+              5.5,
+              1.7999999523162842
+            ],
+            [
+              5.199999809265137,
+              3.4000000953674316,
+              1.399999976158142,
+              0.20000000298023224
+            ]
+          ]
+        },
+        "timeout_s": 90
+      },
+      {
+        "model": "iris-64",
+        "version": "1",
+        "payload": {
+          "inputs": [
+            [
+              4.400000095367432,
+              3.0,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              6.099999904632568,
+              3.0,
+              4.900000095367432,
+              1.7999999523162842
+            ],
+            [
+              4.900000095367432,
+              2.4000000953674316,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              5.0,
+              2.299999952316284,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              4.400000095367432,
+              3.200000047683716,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              6.300000190734863,
+              3.299999952316284,
+              4.699999809265137,
+              1.600000023841858
+            ],
+            [
+              4.599999904632568,
+              3.5999999046325684,
+              1.0,
+              0.20000000298023224
+            ],
+            [
+              5.400000095367432,
+              3.4000000953674316,
+              1.7000000476837158,
+              0.20000000298023224
+            ],
+            [
+              6.5,
+              3.0,
+              5.199999809265137,
+              2.0
+            ],
+            [
+              5.400000095367432,
+              3.0,
+              4.5,
+              1.5
+            ],
+            [
+              7.300000190734863,
+              2.9000000953674316,
+              6.300000190734863,
+              1.7999999523162842
+            ],
+            [
+              6.900000095367432,
+              3.0999999046325684,
+              5.099999904632568,
+              2.299999952316284
+            ],
+            [
+              6.5,
+              3.0,
+              5.800000190734863,
+              2.200000047683716
+            ],
+            [
+              6.400000095367432,
+              3.200000047683716,
+              4.5,
+              1.5
+            ],
+            [
+              5.0,
+              3.4000000953674316,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              5.0,
+              3.299999952316284,
+              1.399999976158142,
+              0.20000000298023224
+            ],
+            [
+              5.800000190734863,
+              4.0,
+              1.2000000476837158,
+              0.20000000298023224
+            ],
+            [
+              5.599999904632568,
+              2.5,
+              3.9000000953674316,
+              1.100000023841858
+            ],
+            [
+              6.099999904632568,
+              2.9000000953674316,
+              4.699999809265137,
+              1.399999976158142
+            ],
+            [
+              6.0,
+              3.0,
+              4.800000190734863,
+              1.7999999523162842
+            ],
+            [
+              5.400000095367432,
+              3.700000047683716,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              6.699999809265137,
+              3.0999999046325684,
+              5.599999904632568,
+              2.4000000953674316
+            ],
+            [
+              6.599999904632568,
+              2.9000000953674316,
+              4.599999904632568,
+              1.2999999523162842
+            ],
+            [
+              6.099999904632568,
+              2.5999999046325684,
+              5.599999904632568,
+              1.399999976158142
+            ],
+            [
+              6.400000095367432,
+              2.799999952316284,
+              5.599999904632568,
+              2.200000047683716
+            ],
+            [
+              6.699999809265137,
+              3.0,
+              5.0,
+              1.7000000476837158
+            ],
+            [
+              6.599999904632568,
+              3.0,
+              4.400000095367432,
+              1.399999976158142
+            ],
+            [
+              5.699999809265137,
+              3.799999952316284,
+              1.7000000476837158,
+              0.30000001192092896
+            ],
+            [
+              6.5,
+              3.0,
+              5.5,
+              1.7999999523162842
+            ],
+            [
+              5.199999809265137,
+              3.4000000953674316,
+              1.399999976158142,
+              0.20000000298023224
+            ]
+          ]
+        },
+        "timeout_s": 90
+      }
+    ],
+    "worker_count": 2,
+    "policy": "locality",
+    "runtime": "onnx",
+    "provider": "CPUExecutionProvider",
+    "ort_threads": 1,
+    "dataset": {
+      "name": "sklearn.datasets.load_iris",
+      "content_sha256": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+      "test_sha256": "22e0a7d349c0d1f73e1cc5e18a6fdb58cf03c679a32587cc07ca49fb348234b4",
+      "seed": 42,
+      "train_samples": 120,
+      "test_samples": 30,
+      "license": "CC-BY-4.0"
+    },
+    "manifests_sha256": [
+      "8e25467e10afb76758bf8c8862fb8cded7d6e6b2df067d9c78b10bfd03710ef1",
+      "2f0c89299ab76c3ef97dcf2104672338bf581bdeb8f9af977fd40b5bbf73ffcd"
+    ],
+    "batch_size": 1,
+    "batch_wait_ms": 0,
+    "queue_limit": 1000
+  },
+  "summary": {
+    "requests": 16,
+    "succeeded": 16,
+    "failed": 0,
+    "timed_out": 0,
+    "rejected": 0,
+    "error_rate": 0.0,
+    "timeout_rate": 0.0,
+    "rejection_rate": 0.0,
+    "elapsed_s": 30.0985785999801,
+    "throughput_rps": 0.5315865646894893,
+    "achieved_request_rate": 0.5315865646894893,
+    "offered_request_rate": 259318.78013584905,
+    "latency_s": {
+      "50": 13.916886050021276,
+      "90": 26.73587720002979,
+      "95": 28.772722074994817,
+      "99": 29.787797454977408
+    },
+    "mean_latency_s": 15.373362531259772,
+    "max_latency_s": 30.041566299973056,
+    "tail_estimate_warning": true
+  },
+  "limitations": [
+    "Open-loop offers use a client semaphore; client_queue_s measures its delay.",
+    "Short-run tail percentiles are uncertain; raw observations are retained."
+  ]
+}

@@ -12,16 +12,22 @@ jobs:
         with:
           version: "0.12.13"
           enable-cache: true
-      - run: uv sync --locked --python 3.12 --extra evaluation --extra gpu
+      - run: uv sync --locked --python 3.12 --extra evaluation --extra gpu --extra postgres
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src/infergrid --ignore-missing-imports --follow-imports skip --check-untyped-defs --exclude proto
       - run: uv run pytest -q
+        env:
+          INFERGRID_TEST_POSTGRES_DOCKER: "1"
+      - run: uv run python scripts/validate_docs.py
+      - name: Validate alerts against retained measured-source fixtures
+        run: |
+          docker run --rm --network none --name infergrid-promtool-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT --entrypoint /bin/promtool -v "$PWD/benchmarks/results/observability/current:/fixtures:ro" -w /fixtures prom/prometheus:v3.8.0 test rules alert-tests.json
       - run: uv run python scripts/generate_proto.py && git diff --exit-code -- src/infergrid/proto
       - run: uv run pip-audit --skip-editable
       - run: kubectl kustomize deploy/kubernetes/base > /tmp/infergrid-cpu.yaml
       - run: kubectl kustomize deploy/kubernetes/overlays/gpu > /tmp/infergrid-gpu.yaml
-      - run: docker build -f deploy/docker/Dockerfile -t infergrid:local .
+      - run: docker build --build-arg VCS_REF=$GITHUB_SHA -f deploy/docker/Dockerfile -t infergrid:local .
       - run: docker compose -f deploy/docker/compose.yaml config --no-interpolate --no-path-resolution
       - name: Create isolated CPU Kubernetes cluster
         uses: helm/kind-action@v1.15.1

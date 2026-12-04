@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-07T01:43:53.585554+00:00",
+  "matched_owned_processes": 0,
+  "scope": "Only exact frozen InferGrid CPU-source PYTHONPATH identities; unrelated processes untouched",
+  "main_scenarios": 21,
+  "main_measured_offers": 624,
+  "main_successful_verified": 556,
+  "main_expected_admission_rejections": 68,
+  "main_timeouts": 0,
+  "edge_measured_successes": 32,
+  "low_load_measured_successes": 16,
+  "final_pipeline_smoke_measured_successes": 32,
+  "focused_tests_passed": 23,
+  "limitations": [
+    "CPU-focused validation only; GPU and HA validation are separate.",
+    "Shared host contention; short tail samples."
+  ]
+}

@@ -29,3 +29,10 @@ control plane and separate CPU/GPU worker profiles; SLURM is a separate adapter.
 Inference uses a numerical reference runtime, actual ONNX Runtime tensor inference,
 and a vLLM server adapter. Tensor microbatching belongs to InferGrid; continuous
 token batching and KV-cache management belong to vLLM.
+
+An optional PostgreSQL mode serializes shared queue mutations with a
+transaction-scoped advisory lock while serving independent read snapshots.
+Multiple controllers can admit/claim/publish through a proxy. The
+[HA decision](decisions/002-postgresql-ha.md) and retained failure experiment
+separate automatic controller routing from safely fenced operator database
+promotion. SQLite remains the single-controller local development deployment.

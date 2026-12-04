@@ -54,6 +54,75 @@ errors, tail latency, repeated lease expiration, GPU memory pressure and repeate
 model load failure. These thresholds are diagnostic defaults, not production SLOs.
 GPU metrics are only meaningful when collected from allocation-visible devices.
 
+The current exporter adds these bounded series:
+
+| Area | Measurements |
+| --- | --- |
+| Admission | `infergrid_http_request_seconds` by operation/status family |
+| Durable outcomes | `infergrid_job_completions_total` by succeeded/failed/expired/cancelled |
+| Scheduling | `infergrid_scheduling_seconds`, decisions by bounded outcome/reason |
+| Loading | `infergrid_model_load_seconds`, load failures, cached-model count |
+| Reservations | Active jobs and reserved memory bytes |
+| Batching | Per-request queue, batch formation and actual execution histograms |
+| Recovery | Worker loss/recovery/health transitions and reschedule delay |
+| Resources | Host CPU sample, worker-supervisor RSS, allocation-aware available RAM, temporary disk free |
+| Generation | Completed output tokens, generation duration, streaming TTFT and mean ITL estimate |
+| Allocated GPU | Used/free bytes, utilization, temperature and power when available |
+
+The error-rate alert uses durable failed/expired completion counters. Admission
+does not emit an invented `outcome="failed"` counter. Success latency histograms
+remain distinct from failure/expiry rates. Model loading measures construction;
+supervisor RSS excludes separately supervised runtime/vLLM memory. CPU samples
+are host observations, not inference-process attribution.
+
+`benchmarks/results/observability/current/validation.json` records an actual
+owned CPU service/worker/Prometheus run: 139 accepted IDs, 18 successful results,
+8 expected load failures, 1 expiry and 112 deliberate cancellations. No accepted
+ID was lost. It observed the 101-job queue, 64 MiB active reservation, real tensor
+batches, 13 lost leases, stale publication rejection, and lost/recovered worker
+transitions. Raw `.prom` files and real Prometheus query results accompany it.
+The workers and controller were stopped through their exact owned handles; the
+real Prometheus `up` series captured those scrape failures.
+
+`promtool.txt` records rule syntax and fixture success. The seven CPU alert
+categories use real observed source-series values, held over **synthetic virtual
+minutes** to test thresholds and `for` durations. This is not evidence that alerts
+fired after those durations in the real experiment. GPU absence is an explicit
+negative control unless a separately retained actual one-device trace is supplied
+with `--gpu-source`; such a trace remains separate from the CPU run's hardware.
+
+The final run executed **55 PromQL panel queries across all nine dashboards**
+against its actual Prometheus history. Every query was accepted. Missing GPU or
+generation series on that CPU host remain absent; accepting a query does not
+mean every panel had observations, or that the Grafana UI was visually reviewed.
+
+The same report separately validates the retained actual A100 worker/adapter
+snapshot at `benchmarks/results/gpu/worker-oom/gptq-metrics.prom`, with its source
+and metadata digests: 15.57 GB used, 32 C, 47.476 W, 33 generated tokens and one
+TTFT/ITL observation. This snapshot is not re-emitted as live CPU-host telemetry.
+Its actual trace also supplies the GPU alert's non-firing fixture: the measured
+memory ratio is below 90 percent. Positive sustained GPU-pressure alert firing
+was not observed. A controlled oversized-allocation OOM and GPU-worker recovery
+are separate evidence in the source experiment, not proof of that alert condition.
+
+Repeat the live validation with native Prometheus 3.8.0 binaries and the project's
+evaluation dependencies:
+
+```sh
+uv run --extra evaluation python scripts/metrics_validate.py \
+  --runtime-root /tmp/infergrid-metrics-UNIQUE_RUN \
+  --prometheus-bin /path/to/prometheus --promtool-bin /path/to/promtool
+```
+
+The script starts its own loopback-only Prometheus and CPU services, saves
+snapshots, checks actual queries and stops its owned processes. Tokens, logs and
+TSDB storage remain in the private scratch directory. Updated dashboard panels
+query the new series; GPU panels filter absent-device default zeros rather than
+presenting them as measured hardware. Generation-only panels require an actual
+generation run. [Flow index](flows.md) and the offline
+`scripts/validate_docs.py` check cover relative links, code fences, diagram topics
+and public contract limits; external URLs are not fetched by that check.
+
 Executed local validation is recorded in
 `benchmarks/results/observability/validation.json` with a raw metrics snapshot.
 It completed 20 reference CPU jobs, observed both scrape targets healthy, found all

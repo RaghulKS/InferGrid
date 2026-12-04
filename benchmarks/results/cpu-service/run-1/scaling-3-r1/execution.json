@@ -1,0 +1,2515 @@
+{
+  "jobs": [
+    {
+      "id": "b8ecf88a3402450cbc8feacd2287f13c",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.0607371,
+      "started": 1796607101.3263476,
+      "completed": 1796607101.3752694,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 16,
+          "at": 1796607101.0653641,
+          "job_id": "b8ecf88a3402450cbc8feacd2287f13c",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 17,
+          "at": 1796607101.1402462,
+          "job_id": "b8ecf88a3402450cbc8feacd2287f13c",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {},
+            "policy": "least-loaded",
+            "queue_wait_s": 0.06277728080749512
+          }
+        },
+        {
+          "seq": 25,
+          "at": 1796607101.375406,
+          "job_id": "b8ecf88a3402450cbc8feacd2287f13c",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.3146634101867676
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2fdec4e51604dcea6ed3a82a86cddcc",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-1",
+      "attempts": 1,
+      "created": 1796607101.1343925,
+      "started": 1796607101.2749774,
+      "completed": 1796607107.571342,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 18,
+          "at": 1796607101.1600845,
+          "job_id": "d2fdec4e51604dcea6ed3a82a86cddcc",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 21,
+          "at": 1796607101.2281938,
+          "job_id": "d2fdec4e51604dcea6ed3a82a86cddcc",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-1",
+            "eligible": [
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {
+              "cpu-0": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.07438969612121582
+          }
+        },
+        {
+          "seq": 143,
+          "at": 1796607107.5714316,
+          "job_id": "d2fdec4e51604dcea6ed3a82a86cddcc",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 6.437036991119385
+          }
+        }
+      ]
+    },
+    {
+      "id": "321ed2b631c94862ae24957bc3538eef",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-2",
+      "attempts": 1,
+      "created": 1796607101.144345,
+      "started": 1796607101.3572457,
+      "completed": 1796607106.9327707,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 19,
+          "at": 1796607101.1783862,
+          "job_id": "321ed2b631c94862ae24957bc3538eef",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 24,
+          "at": 1796607101.2870636,
+          "job_id": "321ed2b631c94862ae24957bc3538eef",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-2",
+            "eligible": [
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-0": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.11663293838500977
+          }
+        },
+        {
+          "seq": 130,
+          "at": 1796607106.9329524,
+          "job_id": "321ed2b631c94862ae24957bc3538eef",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 5.788601636886597
+          }
+        }
+      ]
+    },
+    {
+      "id": "c50cdb9a88d44f4fb837cd19403c4278",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.1551988,
+      "started": 1796607101.6863258,
+      "completed": 1796607101.7369778,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 22,
+          "at": 1796607101.2421985,
+          "job_id": "c50cdb9a88d44f4fb837cd19403c4278",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 36,
+          "at": 1796607101.6050751,
+          "job_id": "c50cdb9a88d44f4fb837cd19403c4278",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.30756235122680664
+          }
+        },
+        {
+          "seq": 38,
+          "at": 1796607101.7371602,
+          "job_id": "c50cdb9a88d44f4fb837cd19403c4278",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.5819578170776367
+          }
+        }
+      ]
+    },
+    {
+      "id": "8c7cd03bee0b4060a6842c8cd19706fb",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.1880121,
+      "started": 1796607101.804438,
+      "completed": 1796607101.861784,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 20,
+          "at": 1796607101.207593,
+          "job_id": "8c7cd03bee0b4060a6842c8cd19706fb",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 39,
+          "at": 1796607101.7706244,
+          "job_id": "8c7cd03bee0b4060a6842c8cd19706fb",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.5621252059936523
+          }
+        },
+        {
+          "seq": 41,
+          "at": 1796607101.8619163,
+          "job_id": "8c7cd03bee0b4060a6842c8cd19706fb",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.6738996505737305
+          }
+        }
+      ]
+    },
+    {
+      "id": "d0af4cfeb5ea477b9de1e540f1a0abdf",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.206559,
+      "started": 1796607101.9413137,
+      "completed": 1796607102.005431,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 23,
+          "at": 1796607101.258001,
+          "job_id": "d0af4cfeb5ea477b9de1e540f1a0abdf",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 42,
+          "at": 1796607101.9073434,
+          "job_id": "d0af4cfeb5ea477b9de1e540f1a0abdf",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.6653416156768799
+          }
+        },
+        {
+          "seq": 44,
+          "at": 1796607102.0060742,
+          "job_id": "d0af4cfeb5ea477b9de1e540f1a0abdf",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.7995073795318604
+          }
+        }
+      ]
+    },
+    {
+      "id": "d5e91a275f40406b9135b3ec6f6d9d9e",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.3682618,
+      "started": 1796607102.1139662,
+      "completed": 1796607102.1530206,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 26,
+          "at": 1796607101.397121,
+          "job_id": "d5e91a275f40406b9135b3ec6f6d9d9e",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 45,
+          "at": 1796607102.0655255,
+          "job_id": "d5e91a275f40406b9135b3ec6f6d9d9e",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.6757781505584717
+          }
+        },
+        {
+          "seq": 46,
+          "at": 1796607102.1540704,
+          "job_id": "d5e91a275f40406b9135b3ec6f6d9d9e",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.7858028411865234
+          }
+        }
+      ]
+    },
+    {
+      "id": "d27185d490bb47528cc17795b3c597a0",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.3738556,
+      "started": 1796607102.2653341,
+      "completed": 1796607102.3416939,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 27,
+          "at": 1796607101.425714,
+          "job_id": "d27185d490bb47528cc17795b3c597a0",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 47,
+          "at": 1796607102.2171826,
+          "job_id": "d27185d490bb47528cc17795b3c597a0",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.8032748699188232
+          }
+        },
+        {
+          "seq": 50,
+          "at": 1796607102.342998,
+          "job_id": "d27185d490bb47528cc17795b3c597a0",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 0.9691348075866699
+          }
+        }
+      ]
+    },
+    {
+      "id": "38bc91fcdd7f4463a7561b6e84a728eb",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.3950646,
+      "started": 1796607102.442404,
+      "completed": 1796607102.466534,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 34,
+          "at": 1796607101.5595498,
+          "job_id": "38bc91fcdd7f4463a7561b6e84a728eb",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 51,
+          "at": 1796607102.4041483,
+          "job_id": "38bc91fcdd7f4463a7561b6e84a728eb",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 0.9684631824493408
+          }
+        },
+        {
+          "seq": 53,
+          "at": 1796607102.4667447,
+          "job_id": "38bc91fcdd7f4463a7561b6e84a728eb",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.0716753005981445
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7778b9687b0482ca1a28645b8a1cc0a",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.423365,
+      "started": 1796607102.5768998,
+      "completed": 1796607102.6150692,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 30,
+          "at": 1796607101.4927962,
+          "job_id": "c7778b9687b0482ca1a28645b8a1cc0a",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 54,
+          "at": 1796607102.5072732,
+          "job_id": "c7778b9687b0482ca1a28645b8a1cc0a",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.0620012283325195
+          }
+        },
+        {
+          "seq": 56,
+          "at": 1796607102.6156468,
+          "job_id": "c7778b9687b0482ca1a28645b8a1cc0a",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.192274808883667
+          }
+        }
+      ]
+    },
+    {
+      "id": "9eb545124fa640b4b685d5a7bd312905",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.4305928,
+      "started": 1796607102.7042994,
+      "completed": 1796607102.741899,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 28,
+          "at": 1796607101.4548395,
+          "job_id": "9eb545124fa640b4b685d5a7bd312905",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 57,
+          "at": 1796607102.6632724,
+          "job_id": "9eb545124fa640b4b685d5a7bd312905",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.1994762420654297
+          }
+        },
+        {
+          "seq": 58,
+          "at": 1796607102.7423198,
+          "job_id": "9eb545124fa640b4b685d5a7bd312905",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.311722755432129
+          }
+        }
+      ]
+    },
+    {
+      "id": "21874d78073e433286621767494d1c0d",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.4367337,
+      "started": 1796607102.874888,
+      "completed": 1796607102.931848,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 35,
+          "at": 1796607101.5764947,
+          "job_id": "21874d78073e433286621767494d1c0d",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 60,
+          "at": 1796607102.8092918,
+          "job_id": "21874d78073e433286621767494d1c0d",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.3157954216003418
+          }
+        },
+        {
+          "seq": 62,
+          "at": 1796607102.932035,
+          "job_id": "21874d78073e433286621767494d1c0d",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.4952967166900635
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2a90ee936954bdd9def0ea8693a740b",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.4530406,
+      "started": 1796607103.2042594,
+      "completed": 1796607103.2710364,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 32,
+          "at": 1796607101.5271516,
+          "job_id": "d2a90ee936954bdd9def0ea8693a740b",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 65,
+          "at": 1796607103.1406598,
+          "job_id": "d2a90ee936954bdd9def0ea8693a740b",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.6404602527618408
+          }
+        },
+        {
+          "seq": 68,
+          "at": 1796607103.2713976,
+          "job_id": "d2a90ee936954bdd9def0ea8693a740b",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.8183493614196777
+          }
+        }
+      ]
+    },
+    {
+      "id": "9f83ec0bd93b40ed8e2403a87a2012dd",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.4526093,
+      "started": 1796607103.0201235,
+      "completed": 1796607103.0744185,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 33,
+          "at": 1796607101.5443275,
+          "job_id": "9f83ec0bd93b40ed8e2403a87a2012dd",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 63,
+          "at": 1796607102.9833744,
+          "job_id": "9f83ec0bd93b40ed8e2403a87a2012dd",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.49885892868042
+          }
+        },
+        {
+          "seq": 64,
+          "at": 1796607103.0751157,
+          "job_id": "9f83ec0bd93b40ed8e2403a87a2012dd",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.6225001811981201
+          }
+        }
+      ]
+    },
+    {
+      "id": "3b055e16f1a74993a934190d972c7378",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.464186,
+      "started": 1796607103.3981016,
+      "completed": 1796607103.4243772,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 31,
+          "at": 1796607101.5121434,
+          "job_id": "3b055e16f1a74993a934190d972c7378",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 69,
+          "at": 1796607103.350176,
+          "job_id": "3b055e16f1a74993a934190d972c7378",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.866565465927124
+          }
+        },
+        {
+          "seq": 70,
+          "at": 1796607103.425535,
+          "job_id": "3b055e16f1a74993a934190d972c7378",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.961341142654419
+          }
+        }
+      ]
+    },
+    {
+      "id": "ce0a653f3c164a5bb7bcae1ce1f2c1c7",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.4709299,
+      "started": 1796607103.5263069,
+      "completed": 1796607103.5906193,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 29,
+          "at": 1796607101.4858477,
+          "job_id": "ce0a653f3c164a5bb7bcae1ce1f2c1c7",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 71,
+          "at": 1796607103.46814,
+          "job_id": "ce0a653f3c164a5bb7bcae1ce1f2c1c7",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.9728386402130127
+          }
+        },
+        {
+          "seq": 74,
+          "at": 1796607103.5910046,
+          "job_id": "ce0a653f3c164a5bb7bcae1ce1f2c1c7",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.1200685501098633
+          }
+        }
+      ]
+    },
+    {
+      "id": "59457020c8a3497198cca2c51062abe0",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.5091586,
+      "started": 1796607103.6937244,
+      "completed": 1796607103.7353323,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 37,
+          "at": 1796607101.6317508,
+          "job_id": "59457020c8a3497198cca2c51062abe0",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 75,
+          "at": 1796607103.6526268,
+          "job_id": "59457020c8a3497198cca2c51062abe0",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.10115909576416
+          }
+        },
+        {
+          "seq": 77,
+          "at": 1796607103.7361863,
+          "job_id": "59457020c8a3497198cca2c51062abe0",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.227020502090454
+          }
+        }
+      ]
+    },
+    {
+      "id": "42b4297fa0ab4bffb8ae1c6f0a022748",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.8173409,
+      "started": 1796607103.8119533,
+      "completed": 1796607103.8455293,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 40,
+          "at": 1796607101.8437455,
+          "job_id": "42b4297fa0ab4bffb8ae1c6f0a022748",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 78,
+          "at": 1796607103.7861521,
+          "job_id": "42b4297fa0ab4bffb8ae1c6f0a022748",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.9326233863830566
+          }
+        },
+        {
+          "seq": 79,
+          "at": 1796607103.8480277,
+          "job_id": "42b4297fa0ab4bffb8ae1c6f0a022748",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.0306832790374756
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e5df748786e4575a37acda5324f32e8",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607101.9195051,
+      "started": 1796607103.9308684,
+      "completed": 1796607103.973621,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 43,
+          "at": 1796607101.958288,
+          "job_id": "3e5df748786e4575a37acda5324f32e8",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 80,
+          "at": 1796607103.8758333,
+          "job_id": "3e5df748786e4575a37acda5324f32e8",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.9363963603973389
+          }
+        },
+        {
+          "seq": 81,
+          "at": 1796607103.9742117,
+          "job_id": "3e5df748786e4575a37acda5324f32e8",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.0547008514404297
+          }
+        }
+      ]
+    },
+    {
+      "id": "1db99b3678e1439494466350535807ab",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.2579238,
+      "started": 1796607104.2153957,
+      "completed": 1796607104.3491123,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 49,
+          "at": 1796607102.2949126,
+          "job_id": "1db99b3678e1439494466350535807ab",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 84,
+          "at": 1796607104.1173239,
+          "job_id": "1db99b3678e1439494466350535807ab",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.724942684173584
+          }
+        },
+        {
+          "seq": 85,
+          "at": 1796607104.3492243,
+          "job_id": "1db99b3678e1439494466350535807ab",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.091296672821045
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b2c26e413454f579249fdbb4176410b",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.2639942,
+      "started": 1796607104.4752092,
+      "completed": 1796607104.503421,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 48,
+          "at": 1796607102.2778509,
+          "job_id": "2b2c26e413454f579249fdbb4176410b",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 86,
+          "at": 1796607104.3918338,
+          "job_id": "2b2c26e413454f579249fdbb4176410b",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.1044962406158447
+          }
+        },
+        {
+          "seq": 89,
+          "at": 1796607104.5041258,
+          "job_id": "2b2c26e413454f579249fdbb4176410b",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.2401280403137207
+          }
+        }
+      ]
+    },
+    {
+      "id": "09ea915ee05246e9a6bc6ba36b42ebf3",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.399527,
+      "started": 1796607104.60235,
+      "completed": 1796607104.6780946,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 52,
+          "at": 1796607102.430893,
+          "job_id": "09ea915ee05246e9a6bc6ba36b42ebf3",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 90,
+          "at": 1796607104.5554755,
+          "job_id": "09ea915ee05246e9a6bc6ba36b42ebf3",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.1387016773223877
+          }
+        },
+        {
+          "seq": 92,
+          "at": 1796607104.6783135,
+          "job_id": "09ea915ee05246e9a6bc6ba36b42ebf3",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.278782844543457
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2eeed51e3fb4a47b757299e0ff38cba",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.517251,
+      "started": 1796607104.7911334,
+      "completed": 1796607104.8241026,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 55,
+          "at": 1796607102.5569239,
+          "job_id": "e2eeed51e3fb4a47b757299e0ff38cba",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 93,
+          "at": 1796607104.7345665,
+          "job_id": "e2eeed51e3fb4a47b757299e0ff38cba",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.1840550899505615
+          }
+        },
+        {
+          "seq": 94,
+          "at": 1796607104.8244119,
+          "job_id": "e2eeed51e3fb4a47b757299e0ff38cba",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.307154417037964
+          }
+        }
+      ]
+    },
+    {
+      "id": "f409ac272da54070a1342d5f291059b7",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.7038307,
+      "started": 1796607104.9805353,
+      "completed": 1796607105.0249252,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 59,
+          "at": 1796607102.7540834,
+          "job_id": "f409ac272da54070a1342d5f291059b7",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 97,
+          "at": 1796607104.9290338,
+          "job_id": "f409ac272da54070a1342d5f291059b7",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.1742963790893555
+          }
+        },
+        {
+          "seq": 98,
+          "at": 1796607105.0251036,
+          "job_id": "f409ac272da54070a1342d5f291059b7",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.32126784324646
+          }
+        }
+      ]
+    },
+    {
+      "id": "b787410057ea4127bd4c815aa323b20f",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607102.805959,
+      "started": 1796607105.097403,
+      "completed": 1796607105.1375885,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 61,
+          "at": 1796607102.8276637,
+          "job_id": "b787410057ea4127bd4c815aa323b20f",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 99,
+          "at": 1796607105.0591245,
+          "job_id": "b787410057ea4127bd4c815aa323b20f",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.233046293258667
+          }
+        },
+        {
+          "seq": 100,
+          "at": 1796607105.1379073,
+          "job_id": "b787410057ea4127bd4c815aa323b20f",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.331944227218628
+          }
+        }
+      ]
+    },
+    {
+      "id": "6327a78ecdc44f82945d8dd2bee3c53f",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.1230173,
+      "started": 1796607105.2020335,
+      "completed": 1796607105.2261062,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 66,
+          "at": 1796607103.1757205,
+          "job_id": "6327a78ecdc44f82945d8dd2bee3c53f",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 102,
+          "at": 1796607105.1790142,
+          "job_id": "6327a78ecdc44f82945d8dd2bee3c53f",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.0327625274658203
+          }
+        },
+        {
+          "seq": 103,
+          "at": 1796607105.226187,
+          "job_id": "6327a78ecdc44f82945d8dd2bee3c53f",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.103166341781616
+          }
+        }
+      ]
+    },
+    {
+      "id": "c43800b8937a4a8ebf389ed34fa79988",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.1639743,
+      "started": 1796607105.4142096,
+      "completed": 1796607105.4813302,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 67,
+          "at": 1796607103.2249243,
+          "job_id": "c43800b8937a4a8ebf389ed34fa79988",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 104,
+          "at": 1796607105.291322,
+          "job_id": "c43800b8937a4a8ebf389ed34fa79988",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.099637508392334
+          }
+        },
+        {
+          "seq": 107,
+          "at": 1796607105.4858913,
+          "job_id": "c43800b8937a4a8ebf389ed34fa79988",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.3219106197357178
+          }
+        }
+      ]
+    },
+    {
+      "id": "65289347b1634c1ebce01ee95fb7d202",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.5418627,
+      "started": 1796607105.9036374,
+      "completed": 1796607105.9849145,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 72,
+          "at": 1796607103.5563622,
+          "job_id": "65289347b1634c1ebce01ee95fb7d202",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 110,
+          "at": 1796607105.8092003,
+          "job_id": "65289347b1634c1ebce01ee95fb7d202",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.236010789871216
+          }
+        },
+        {
+          "seq": 113,
+          "at": 1796607105.9852648,
+          "job_id": "65289347b1634c1ebce01ee95fb7d202",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.443394184112549
+          }
+        }
+      ]
+    },
+    {
+      "id": "7685b0499edb43b482db9edc692aa2bd",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.5399406,
+      "started": 1796607105.615432,
+      "completed": 1796607105.7293174,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 73,
+          "at": 1796607103.5746832,
+          "job_id": "7685b0499edb43b482db9edc692aa2bd",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 108,
+          "at": 1796607105.5662577,
+          "job_id": "7685b0499edb43b482db9edc692aa2bd",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.0011484622955322
+          }
+        },
+        {
+          "seq": 109,
+          "at": 1796607105.7298963,
+          "job_id": "7685b0499edb43b482db9edc692aa2bd",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.189950704574585
+          }
+        }
+      ]
+    },
+    {
+      "id": "0dadfa5d818b4cac9d358ccffadf6120",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.6486084,
+      "started": 1796607106.0903506,
+      "completed": 1796607106.1441896,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 76,
+          "at": 1796607103.6672084,
+          "job_id": "0dadfa5d818b4cac9d358ccffadf6120",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 114,
+          "at": 1796607106.0344286,
+          "job_id": "0dadfa5d818b4cac9d358ccffadf6120",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.356502056121826
+          }
+        },
+        {
+          "seq": 116,
+          "at": 1796607106.144614,
+          "job_id": "0dadfa5d818b4cac9d358ccffadf6120",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.4959969520568848
+          }
+        }
+      ]
+    },
+    {
+      "id": "fe1ab24f6322493285d3ea2c47188f48",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.9660077,
+      "started": 1796607106.2741566,
+      "completed": 1796607106.3607557,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 82,
+          "at": 1796607103.9934394,
+          "job_id": "fe1ab24f6322493285d3ea2c47188f48",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 117,
+          "at": 1796607106.2083478,
+          "job_id": "fe1ab24f6322493285d3ea2c47188f48",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.2119834423065186
+          }
+        },
+        {
+          "seq": 119,
+          "at": 1796607106.3612933,
+          "job_id": "fe1ab24f6322493285d3ea2c47188f48",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.3952784538269043
+          }
+        }
+      ]
+    },
+    {
+      "id": "fa597a5cdfe8484db364cf32b25cf230",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607103.9774008,
+      "started": 1796607106.4746487,
+      "completed": 1796607106.5024948,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 83,
+          "at": 1796607104.0421426,
+          "job_id": "fa597a5cdfe8484db364cf32b25cf230",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 120,
+          "at": 1796607106.4089546,
+          "job_id": "fa597a5cdfe8484db364cf32b25cf230",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.409266233444214
+          }
+        },
+        {
+          "seq": 122,
+          "at": 1796607106.5026584,
+          "job_id": "fa597a5cdfe8484db364cf32b25cf230",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.5252537727355957
+          }
+        }
+      ]
+    },
+    {
+      "id": "556940526d2b4011a729b19fb641cadd",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607104.4201028,
+      "started": 1796607106.6384766,
+      "completed": 1796607106.6823976,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 88,
+          "at": 1796607104.4599555,
+          "job_id": "556940526d2b4011a729b19fb641cadd",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 123,
+          "at": 1796607106.593958,
+          "job_id": "556940526d2b4011a729b19fb641cadd",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.148451566696167
+          }
+        },
+        {
+          "seq": 124,
+          "at": 1796607106.6830237,
+          "job_id": "556940526d2b4011a729b19fb641cadd",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.2629122734069824
+          }
+        }
+      ]
+    },
+    {
+      "id": "dec33ecdbdbf4c90a3628d8417b4d625",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607104.4290023,
+      "started": 1796607106.8269627,
+      "completed": 1796607106.866546,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 87,
+          "at": 1796607104.4451754,
+          "job_id": "dec33ecdbdbf4c90a3628d8417b4d625",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 125,
+          "at": 1796607106.7627068,
+          "job_id": "dec33ecdbdbf4c90a3628d8417b4d625",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.296483278274536
+          }
+        },
+        {
+          "seq": 128,
+          "at": 1796607106.866689,
+          "job_id": "dec33ecdbdbf4c90a3628d8417b4d625",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.437682867050171
+          }
+        }
+      ]
+    },
+    {
+      "id": "6f7a3a9170364856b72a0803966b1d0c",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607104.5493822,
+      "started": 1796607106.9711437,
+      "completed": 1796607107.0452428,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 91,
+          "at": 1796607104.5646515,
+          "job_id": "6f7a3a9170364856b72a0803966b1d0c",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 129,
+          "at": 1796607106.9038467,
+          "job_id": "6f7a3a9170364856b72a0803966b1d0c",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.3347954750061035
+          }
+        },
+        {
+          "seq": 132,
+          "at": 1796607107.0453756,
+          "job_id": "6f7a3a9170364856b72a0803966b1d0c",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.495985269546509
+          }
+        }
+      ]
+    },
+    {
+      "id": "e69774202d6048498663c06e41f103df",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-2",
+      "attempts": 1,
+      "created": 1796607104.8678882,
+      "started": 1796607107.0252914,
+      "completed": 1796607107.0845547,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 95,
+          "at": 1796607104.8826678,
+          "job_id": "e69774202d6048498663c06e41f103df",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 131,
+          "at": 1796607106.9956439,
+          "job_id": "e69774202d6048498663c06e41f103df",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-2",
+            "eligible": [
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-0": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.0986673831939697
+          }
+        },
+        {
+          "seq": 134,
+          "at": 1796607107.084949,
+          "job_id": "e69774202d6048498663c06e41f103df",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.217052936553955
+          }
+        }
+      ]
+    },
+    {
+      "id": "c104e2a194a34daa83e70a89faec8a58",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607104.8741765,
+      "started": 1796607107.179457,
+      "completed": 1796607107.2355962,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 96,
+          "at": 1796607104.8908083,
+          "job_id": "c104e2a194a34daa83e70a89faec8a58",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 135,
+          "at": 1796607107.1262012,
+          "job_id": "c104e2a194a34daa83e70a89faec8a58",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.1971917152404785
+          }
+        },
+        {
+          "seq": 137,
+          "at": 1796607107.2357445,
+          "job_id": "c104e2a194a34daa83e70a89faec8a58",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.361562967300415
+          }
+        }
+      ]
+    },
+    {
+      "id": "7579d6ed66d84c3396d040aaa0b07536",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-2",
+      "attempts": 1,
+      "created": 1796607105.1412337,
+      "started": 1796607107.193569,
+      "completed": 1796607107.3427966,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 101,
+          "at": 1796607105.1627471,
+          "job_id": "7579d6ed66d84c3396d040aaa0b07536",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 136,
+          "at": 1796607107.1558175,
+          "job_id": "7579d6ed66d84c3396d040aaa0b07536",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-2",
+            "eligible": [
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-0": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.9658634662628174
+          }
+        },
+        {
+          "seq": 139,
+          "at": 1796607107.3432546,
+          "job_id": "7579d6ed66d84c3396d040aaa0b07536",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.2020130157470703
+          }
+        }
+      ]
+    },
+    {
+      "id": "724798418ed04fe0b2ef9a2c0ed14e2c",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-2",
+      "attempts": 1,
+      "created": 1796607105.3498497,
+      "started": 1796607107.5234172,
+      "completed": 1796607107.6084921,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 105,
+          "at": 1796607105.3595164,
+          "job_id": "724798418ed04fe0b2ef9a2c0ed14e2c",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 140,
+          "at": 1796607107.4584787,
+          "job_id": "724798418ed04fe0b2ef9a2c0ed14e2c",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-2",
+            "eligible": [
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-0": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 2.080031633377075
+          }
+        },
+        {
+          "seq": 144,
+          "at": 1796607107.608636,
+          "job_id": "724798418ed04fe0b2ef9a2c0ed14e2c",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.2587804794311523
+          }
+        }
+      ]
+    },
+    {
+      "id": "58d35ed250d3459c8fe97f2d724d510f",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607105.347067,
+      "started": 1796607107.4315972,
+      "completed": 1796607107.4730039,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 106,
+          "at": 1796607105.3761442,
+          "job_id": "58d35ed250d3459c8fe97f2d724d510f",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 138,
+          "at": 1796607107.301329,
+          "job_id": "58d35ed250d3459c8fe97f2d724d510f",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.922316074371338
+          }
+        },
+        {
+          "seq": 141,
+          "at": 1796607107.4741473,
+          "job_id": "58d35ed250d3459c8fe97f2d724d510f",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 2.127072334289551
+          }
+        }
+      ]
+    },
+    {
+      "id": "38b75055008e4fd481378fe9f0329f50",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607105.8074899,
+      "started": 1796607107.5924218,
+      "completed": 1796607107.6588776,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 111,
+          "at": 1796607105.8554535,
+          "job_id": "38b75055008e4fd481378fe9f0329f50",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 142,
+          "at": 1796607107.518841,
+          "job_id": "38b75055008e4fd481378fe9f0329f50",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0"
+            ],
+            "rejected": {
+              "cpu-2": "capacity",
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.6794137954711914
+          }
+        },
+        {
+          "seq": 146,
+          "at": 1796607107.6610954,
+          "job_id": "38b75055008e4fd481378fe9f0329f50",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.8535974025726318
+          }
+        }
+      ]
+    },
+    {
+      "id": "61c8d870986c46b3b10ed64f6e737fec",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-1",
+      "attempts": 1,
+      "created": 1796607105.8282192,
+      "started": 1796607107.7154088,
+      "completed": 1796607107.824825,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 112,
+          "at": 1796607105.878491,
+          "job_id": "61c8d870986c46b3b10ed64f6e737fec",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 145,
+          "at": 1796607107.626604,
+          "job_id": "61c8d870986c46b3b10ed64f6e737fec",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-1",
+            "eligible": [
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {
+              "cpu-0": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.7555372714996338
+          }
+        },
+        {
+          "seq": 148,
+          "at": 1796607107.8249393,
+          "job_id": "61c8d870986c46b3b10ed64f6e737fec",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.996715784072876
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f49139559a94dd094358b7c4a9728e3",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607106.0400522,
+      "started": 1796607107.8436196,
+      "completed": 1796607107.8891244,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 115,
+          "at": 1796607106.082915,
+          "job_id": "5f49139559a94dd094358b7c4a9728e3",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 147,
+          "at": 1796607107.7696307,
+          "job_id": "5f49139559a94dd094358b7c4a9728e3",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.7189903259277344
+          }
+        },
+        {
+          "seq": 149,
+          "at": 1796607107.8892012,
+          "job_id": "5f49139559a94dd094358b7c4a9728e3",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.8491456508636475
+          }
+        }
+      ]
+    },
+    {
+      "id": "7496400c29744bde850419cf29350b51",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607106.3123,
+      "started": 1796607107.9964275,
+      "completed": 1796607108.0500057,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 118,
+          "at": 1796607106.3210938,
+          "job_id": "7496400c29744bde850419cf29350b51",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 150,
+          "at": 1796607107.9528599,
+          "job_id": "7496400c29744bde850419cf29350b51",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {},
+            "policy": "least-loaded",
+            "queue_wait_s": 1.6061341762542725
+          }
+        },
+        {
+          "seq": 152,
+          "at": 1796607108.050118,
+          "job_id": "7496400c29744bde850419cf29350b51",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.7378137111663818
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1a99b8d40354c07a66f9163c46e9031",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-1",
+      "attempts": 1,
+      "created": 1796607106.3994188,
+      "started": 1796607108.1246085,
+      "completed": 1796607108.1968827,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 121,
+          "at": 1796607106.42808,
+          "job_id": "b1a99b8d40354c07a66f9163c46e9031",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 151,
+          "at": 1796607108.035174,
+          "job_id": "b1a99b8d40354c07a66f9163c46e9031",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-1",
+            "eligible": [
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {
+              "cpu-0": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.617769718170166
+          }
+        },
+        {
+          "seq": 154,
+          "at": 1796607108.1970422,
+          "job_id": "b1a99b8d40354c07a66f9163c46e9031",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.7976186275482178
+          }
+        }
+      ]
+    },
+    {
+      "id": "14901ff9d88041b6a43c6a107829ab6e",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607106.743783,
+      "started": 1796607108.14367,
+      "completed": 1796607108.2087657,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 126,
+          "at": 1796607106.7763903,
+          "job_id": "14901ff9d88041b6a43c6a107829ab6e",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 153,
+          "at": 1796607108.113017,
+          "job_id": "14901ff9d88041b6a43c6a107829ab6e",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2"
+            ],
+            "rejected": {
+              "cpu-1": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.3520917892456055
+          }
+        },
+        {
+          "seq": 155,
+          "at": 1796607108.2096503,
+          "job_id": "14901ff9d88041b6a43c6a107829ab6e",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.4658582210540771
+          }
+        }
+      ]
+    },
+    {
+      "id": "abda8f0406d34ea0a3c48a61def0dbfa",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-0",
+      "attempts": 1,
+      "created": 1796607106.7547598,
+      "started": 1796607108.3081796,
+      "completed": 1796607108.3547347,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 127,
+          "at": 1796607106.7936084,
+          "job_id": "abda8f0406d34ea0a3c48a61def0dbfa",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 156,
+          "at": 1796607108.244666,
+          "job_id": "abda8f0406d34ea0a3c48a61def0dbfa",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-0",
+            "eligible": [
+              "cpu-0",
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {},
+            "policy": "least-loaded",
+            "queue_wait_s": 1.4699745178222656
+          }
+        },
+        {
+          "seq": 158,
+          "at": 1796607108.3548803,
+          "job_id": "abda8f0406d34ea0a3c48a61def0dbfa",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.6001160144805908
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed6635233c624aca8126d2318890c111",
+      "state": "succeeded",
+      "model": "iris-32",
+      "worker": "cpu-1",
+      "attempts": 1,
+      "created": 1796607106.914234,
+      "started": 1796607108.3347485,
+      "completed": 1796607108.3751042,
+      "output_verified": true,
+      "events": [
+        {
+          "seq": 133,
+          "at": 1796607107.0603874,
+          "job_id": "ed6635233c624aca8126d2318890c111",
+          "kind": "submitted",
+          "detail": {
+            "model": "iris-32",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 157,
+          "at": 1796607108.2852705,
+          "job_id": "ed6635233c624aca8126d2318890c111",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "cpu-1",
+            "eligible": [
+              "cpu-2",
+              "cpu-1"
+            ],
+            "rejected": {
+              "cpu-0": "capacity"
+            },
+            "policy": "least-loaded",
+            "queue_wait_s": 1.349623441696167
+          }
+        },
+        {
+          "seq": 159,
+          "at": 1796607108.3752353,
+          "job_id": "ed6635233c624aca8126d2318890c111",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 1.4609959125518799
+          }
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "cpu-0": 40,
+    "cpu-1": 4,
+    "cpu-2": 4
+  },
+  "queue_wait_s": {
+    "50": 1.894440770149231,
+    "95": 2.3213862061500548,
+    "99": 2.3844670701026915
+  },
+  "worker_inventory": [
+    {
+      "id": "cpu-0",
+      "runtimes": [
+        "reference",
+        "onnx"
+      ],
+      "capacity": 1,
+      "memory_mb": 896,
+      "accelerator": "cpu",
+      "precisions": [
+        "fp32",
+        "int8",
+        "fp16"
+      ],
+      "inventory": {
+        "os": "Windows",
+        "cpu_count": 12,
+        "ram_available_bytes": 1175654400,
+        "gpu_uuids": [],
+        "telemetry": {
+          "os": "Windows",
+          "cpu_count": 12,
+          "ram_available_bytes": 725094400,
+          "gpu_uuids": []
+        }
+      },
+      "loaded_models": [
+        "iris-32:1"
+      ],
+      "heartbeat": 1796607111.375668,
+      "state": "ready",
+      "active_jobs": 0,
+      "reserved_memory_mb": 0
+    },
+    {
+      "id": "cpu-2",
+      "runtimes": [
+        "reference",
+        "onnx"
+      ],
+      "capacity": 1,
+      "memory_mb": 894,
+      "accelerator": "cpu",
+      "precisions": [
+        "fp32",
+        "int8",
+        "fp16"
+      ],
+      "inventory": {
+        "os": "Windows",
+        "cpu_count": 12,
+        "ram_available_bytes": 1172021248,
+        "gpu_uuids": [],
+        "telemetry": {
+          "os": "Windows",
+          "cpu_count": 12,
+          "ram_available_bytes": 716427264,
+          "gpu_uuids": []
+        }
+      },
+      "loaded_models": [
+        "iris-32:1"
+      ],
+      "heartbeat": 1796607111.7884352,
+      "state": "ready",
+      "active_jobs": 0,
+      "reserved_memory_mb": 0
+    },
+    {
+      "id": "cpu-1",
+      "runtimes": [
+        "reference",
+        "onnx"
+      ],
+      "capacity": 1,
+      "memory_mb": 894,
+      "accelerator": "cpu",
+      "precisions": [
+        "fp32",
+        "int8",
+        "fp16"
+      ],
+      "inventory": {
+        "os": "Windows",
+        "cpu_count": 12,
+        "ram_available_bytes": 1171968000,
+        "gpu_uuids": [],
+        "telemetry": {
+          "os": "Windows",
+          "cpu_count": 12,
+          "ram_available_bytes": 703229952,
+          "gpu_uuids": []
+        }
+      },
+      "loaded_models": [
+        "iris-32:1"
+      ],
+      "heartbeat": 1796607111.948111,
+      "state": "ready",
+      "active_jobs": 0,
+      "reserved_memory_mb": 0
+    }
+  ]
+}

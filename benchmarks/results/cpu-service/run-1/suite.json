@@ -1,0 +1,949 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T01:20:28.076860+00:00",
+    "commit": "6a2334c9596424fda695d559bfe97149018c88bd",
+    "dirty_tree": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 12,
+    "python": "3.13.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0",
+      "fastapi": "0.165.2",
+      "psutil": "7.2.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "scikit-learn": "1.9.1"
+    },
+    "source_files_sha256": {
+      "configs/benchmarks/cpu-edge.compose.yaml": "5888192606095cbd877d8dcc7547d8fbf878a520bb387f7071b04bddb96c59c5",
+      "configs/benchmarks/cpu-edge.json": "06db54b33db4812ee4c0046f2f5913f71f147c3009aa25e2fc8411aaab8fb597",
+      "configs/benchmarks/cpu-service.json": "028e18786b50a98273d4219faa7a66dabfa184c2a03db339b7d71bd447030470",
+      "deploy/docker/Dockerfile": "41b225d46c71eaa3dc3e089f1fccbbe80675ca75b8bb09f4bcaca87ee0c6a9c0",
+      "deploy/docker/Dockerfile.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/Dockerfile.gpu": "41ac38bcc765f9796e6f29e89120f831d2b35cc8361dbe4592d43a67dad0c395",
+      "deploy/docker/Dockerfile.gpu.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/compose.benchmarks.yaml": "7cbb9bc0b9fca2151be2617510f348a8fa9c5267a3a808ac0c3f4428fe9a7271",
+      "deploy/docker/compose.yaml": "1990f206a93b917496557dc2b2a766dc32f5086314c8f0b87841c62e3dd9db0d",
+      "deploy/ha/Dockerfile": "92620c9158b2fcaf2f9257283ecd8c004ce2ba5111202b3f4dafb552a474fb76",
+      "deploy/ha/Dockerfile.dockerignore": "80c79b85010dbf452a2beeab55761a8dc1bc0ccd8a86fc710f42bea643832f50",
+      "deploy/ha/compose.yaml": "7972895b42bf4ac8c7a88f41a12f9805e0f8ae750d591d10912a9c976fca41ac",
+      "deploy/ha/haproxy.cfg": "f4f65b8c2835ff6020f07aa11055f64a334ea627f6d0bb9ea895e6f6bbd34a5e",
+      "deploy/ha/primary-init.sh": "75e2eaca8d9dc9acfb62b5874e3ecf7005bcd4610d8a23c6148ed53498046d3d",
+      "deploy/ha/standby.sh": "9610956af9bcf54b49b7cec1d6570a5f2317b6cf7342c39c86cd2f20aa64095f",
+      "deploy/kubernetes/base/control.yaml": "7635c48790aa804765bbd2e209bd7bf7a7958109abe5b797023a531818d052e2",
+      "deploy/kubernetes/base/kustomization.yaml": "067af4fec83649d7d9d1497da5aeb73ff0cc213376f223d400dac2e10312b2ed",
+      "deploy/kubernetes/base/namespace.yaml": "4a6ddd422a5a07a3ea89f5771b60d7decd729701c9e629f228c9c55af4943a8b",
+      "deploy/kubernetes/base/network-policy.yaml": "60e1ecd27db8315eab7894507d8f6ea3e19e0b24dc348e82fb016f9253702de5",
+      "deploy/kubernetes/base/storage.yaml": "d62addc5ac8e3312b7174be8d78c96afa6c687d978eebacd30bffad3c9279429",
+      "deploy/kubernetes/base/worker.yaml": "f70876ee80928cb16dfb669af1303e09e4446400aeb9e3bc3b9ffa94835b4c62",
+      "deploy/kubernetes/overlays/gpu/control.yaml": "998bd7e30af83f0aab817f0a24705c6ef40e377c08f96a142d11cab3dd7a1a4f",
+      "deploy/kubernetes/overlays/gpu/kustomization.yaml": "62b4d17488cc64391fa73a654df8506721fe940501913c2566881feef8679b71",
+      "deploy/kubernetes/overlays/gpu/worker.yaml": "a76660a4734027be55687097922767b1ce7bdc9794e5e964fa1d52dde669bc64",
+      "deploy/monitoring/alerts.yaml": "2e5d4b1254f6f76dbf6e0746ce511d017a8c93afe7eed01a43b365f42a24156e",
+      "deploy/monitoring/grafana/dashboards/artifacts.json": "1440de3d00f3795a3136c6e8f73211374faca638fc88800e516811a871f80459",
+      "deploy/monitoring/grafana/dashboards/batching.json": "f1ac3a411611282689bc3198f3c7cd36d90e0753cbc3a7913016bd7d64287b94",
+      "deploy/monitoring/grafana/dashboards/gpu.json": "0d74919c06f1a0723abbf4cfc5f69cb468d2f6a3d09c3abc1b9c7b55eb61a406",
+      "deploy/monitoring/grafana/dashboards/inference.json": "00175039495b0cff852362030ede0f5cb7c2256745f9dbd2663560018bab6d33",
+      "deploy/monitoring/grafana/dashboards/infrastructure.json": "8455b867676ab9e9e837f6ebf5a0f23c29d4f3439782b7c0ea7efea982916ee8",
+      "deploy/monitoring/grafana/dashboards/quantization.json": "ae1533ea3b8a010a5e04e330e5e3c73893798462cd42581675ab7c862a5a3889",
+      "deploy/monitoring/grafana/dashboards/recovery.json": "1262c2211767a7f4a563f01757e502c2719788e554c91fa2d2412e189cd6176f",
+      "deploy/monitoring/grafana/dashboards/scheduler.json": "ddcfa1c92c3c17ced7dd5861ff0ff028d7233ddd7858f332112418d5b7e15a3a",
+      "deploy/monitoring/grafana/dashboards/workers.json": "08266b7261c7e0c59271eca06a19385bc80c0c06cb5fa8d463c9c50fd4e0887b",
+      "deploy/monitoring/grafana/provisioning/dashboards/infergrid.yaml": "cc8fc7e86aa8bbd70c45028e53760c1477511617b8c965355f705cdc7267227d",
+      "deploy/monitoring/grafana/provisioning/datasources/prometheus.yaml": "cf8341f6c82298bd70dd17fc1c1b69e28ff0f5b49885852f0df3caa02f4c3431",
+      "deploy/monitoring/prometheus.yaml": "eb866635b0e9cbf9847e1c1dce92170abea6ae4b17bbe6a9a2dc1ec56693fa7d",
+      "deploy/monitoring/validate.py": "cdea705bbb55e5d60e20f81174667ec64c1f85ac411482ec934eca95eded13e5",
+      "proto/infergrid/proto/control.proto": "5b0016d833369a505f257c1c2c74deb884fefd5918ae6a2bd596b2d116e047bc",
+      "pyproject.toml": "80fe0dfd125d52090034947671b9074efe51cc7a33635eb0efa7abe6eb8a10b6",
+      "scripts/amarel/backport_transformers_import.py": "5b5a540b9ab8baa8f19507fc2c0b876aa1d83ceab3513ffd83d2d757e4db5b76",
+      "scripts/amarel/discover.sh": "62bbd019b64edf3de3025f0078590e5941ae155638e143778f4fa3d13a2e3ef4",
+      "scripts/amarel/submit.py": "b12ba85482c873b725c3486f17f8658d1b1cecd397d5d0809a23a8031236ac3d",
+      "scripts/amarel/watch.ps1": "177c341e0b4408f3f125f04096438acfe4b7936707ad21fe1dd23dbab255950b",
+      "scripts/amarel/watch_status.py": "098302bfc48931d26f6201c1aaa3939ff90528e6b16ae852a111bb158df51439",
+      "scripts/amarel/worker.sbatch": "671105564b8561b4c16a28c65d174fe0d8655ddf221bec3507c4ee045f5b06dc",
+      "scripts/cpu_experiments.py": "3d899379466d7108ed1d31c4b9ca332e5d4ea793987acf998dd9912259ebb0c5",
+      "scripts/fault_experiments.py": "c9c7aed2007ecfbf8f286643835f64458c0ee3b5ee09261dd7e26fd74adf3c44",
+      "scripts/generate_proto.py": "2fe69459c69532bb4c01567991c4a2eccecc2a0683db282c5ab9dc85b4751b3f",
+      "scripts/gpu_experiment.py": "52347ffcaf5000cc228084c93a82a193e331d10287cf61a806f895ac720d9dd0",
+      "scripts/ha_validate.py": "f05e57a5970a95ea8d73e26abafda6e4f961ab6a0594ad1c7af7cd2dea975763",
+      "scripts/kubernetes/gpu_validate.py": "4a84cf920e04d8827d5193aedf0dde3b7279ad0269418f3a36bf2ea52c10de11",
+      "scripts/kubernetes/smoke.py": "5405aa0baef09864fb5a39ee8faf1509707dc6a8599c82b639fe8fcd002b6f22",
+      "scripts/llm_experiment.py": "270431cb5e59805b8ac17069d8066571d444c151ce82bdeaef87a7bc41fa3a07",
+      "scripts/prepare_models.py": "bd9a1b64e205477a65ff7efeb81537acbf365270d4ab4904dc31d06d4594ad2e",
+      "scripts/render_evidence.py": "f35101e0b132ff8bd456130399e3d16d15582047d525fef91c463b81e35216ef",
+      "scripts/scheduler_experiment.py": "40ed45e90a2e9e0caef168f6e17013a623b87a80034fd279ee2a4f8dfe33d8bc",
+      "src/infergrid/__init__.py": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef",
+      "src/infergrid/api.py": "57bfcdc6156bc65fadc18271e04328b8569ec1c29a48eedd255c2ea20fac3717",
+      "src/infergrid/artifacts.py": "c7c2b62bc854e8394412b30b44c8bf4cec90bf3d14cc26452b243f2a4a29f3ea",
+      "src/infergrid/batching.py": "a478903c50d35fb48d1498025bf9b8f87b22dea2849812fa70ad8b51cc899ed7",
+      "src/infergrid/benchmarks.py": "d2663feda0415b4b500b6f076580997a91877d1736ee7ba029a553f2f65512e6",
+      "src/infergrid/cli.py": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c",
+      "src/infergrid/compression.py": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1",
+      "src/infergrid/contracts.py": "650014e56ad37b4a98b0dc0614d84ea1e2a8ea676fc9be95e9b888d19d71680d",
+      "src/infergrid/database.py": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4",
+      "src/infergrid/inventory.py": "8968493ba8e92ecf390fc27975fc2e5a81dd6fd545f4f0727f25a54e202c3a28",
+      "src/infergrid/metrics.py": "3772d4dfcbb4fb81d87fc626354756d5a1809746c7b7074dd0b4c6cf8155a821",
+      "src/infergrid/postgres.py": "bd772d9853ef12caac2ad9ac4016d119a1980e5ad71c3ba464ac5aac6f4f505d",
+      "src/infergrid/proto/__init__.py": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78",
+      "src/infergrid/proto/control_pb2.py": "4e33dd45c4928cf6086076e896de5d56103923881297b21b1a37732ae97f0f2d",
+      "src/infergrid/proto/control_pb2_grpc.py": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30",
+      "src/infergrid/runtime_process.py": "e7f4bde101e94d8c25c9cd2bafd0255af0eed769a536098d448f165603f3e606",
+      "src/infergrid/runtimes.py": "6f4af3f9a25726d5aead942b62bb68936366b30b50c4aeb86c650d6159072d23",
+      "src/infergrid/security.py": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba",
+      "src/infergrid/store.py": "6762b12de022cf446f5edfc3cb0d6a012cbc3ea16c84924d88ae4221c88f4bc4",
+      "src/infergrid/transport.py": "c5fc8a15bb15c5f1999da575ed03c5f79680348c190bf3a8bfd9461cb70d0e46",
+      "src/infergrid/worker.py": "10c360157b4f177ca94d755e45ef75a9f5e2da182571ff8b4f16cbd3406678f2",
+      "tests/test_amarel_watch.py": "389aa0cba4b35e8192747ceafe5b7449e47989fceffe5fe19b5f4aa2b8ab9c90",
+      "tests/test_api_transport.py": "ebe8cc76c29fd87c29b6296047d0304498926693a2f7c323c54871dc3baa60fc",
+      "tests/test_artifacts.py": "97b25e3561aeb0c25fb69baad470016808ded2a723fabab2aa34f431c096e30c",
+      "tests/test_batching.py": "fb0965f80c91a5c94ccfcc44fa8ddfad93d0a1248450e09960d06e8cece52f19",
+      "tests/test_benchmarks.py": "247a35c2e02d5a629c1cd0eaca6dd3b513014482e127bd425242d203f8a660eb",
+      "tests/test_compression.py": "971a460b92f25e727309df7d3d6cb08b370f7b305ebba1ca166eb3bb992cdbc9",
+      "tests/test_cpu_experiments.py": "46c545b66219957216a7ec70959f54750c9c980fe8a59b6e219205732efe236c",
+      "tests/test_database.py": "248d8f1f6c857a241d84b985b99af961afecfad5e4d69cb90fef914975c5b90d",
+      "tests/test_deployment.py": "2f8689d6abfff668f44d2efd8952cd5770c5b7a808a59d1f696f188857d4a90a",
+      "tests/test_generation_contract.py": "c2e749484d324792ee2efd58eb38cce70def878153e0c0a7ff7bd01821782d5e",
+      "tests/test_gpu_experiment.py": "b216596f54b85efba4b795eee0ce58e2eca3764dff9709a0171ce77d1d658189",
+      "tests/test_gpu_health.py": "f9820af63e3aab465b9c0820a4c347956ca2f8af22a9a4150872d860a49f03c1",
+      "tests/test_gpu_kubernetes.py": "6604ed7a72c3198808ce4da80a8ed846aae4e96e87fc7e3058dae866c4b2394d",
+      "tests/test_import_backport.py": "d6b5802796e09cc626e1796350f33f793109f68dd9cdf45dd0831429f458543a",
+      "tests/test_llm_experiment.py": "76f1416d2d1155d075d34b912c52c31cdb8aa44f766fd4cf22d8a1f1daaab05a",
+      "tests/test_metrics.py": "af0115f3d6b1cc598fcc7e40650ebefcdcdae04e722b1f16ccf9fbfb553c4081",
+      "tests/test_postgres.py": "1e60401ec83d6f4e80a6be2f5fb1a3bea40b5c8aa394898e376ab89c09fa73c9",
+      "tests/test_runtime_process.py": "1d6711a8a7bda4cda30536dd9f5947cd5a5fee0d5ddcf0f0f92224793c04620f",
+      "tests/test_runtime_retry.py": "876eabd08f97a8729804dc4a8c9be9014a49439a993fe0583bdbd846d799488b",
+      "tests/test_runtimes.py": "6c1e048d742414805138a97c9cf668825dd8955ec6b8b123bbd60cf8c60dc31b",
+      "tests/test_scheduler_experiment.py": "397bd7b3620d41d978b78fad3f410f79933cd89f23e0de5461ab1af4c5d47865",
+      "tests/test_security_inventory.py": "1dc62c98fc9b35bd16fb7153cf34657d9a4e5e38222bfaf08e5893e830389500",
+      "tests/test_slurm_status.py": "0b5f56f00c291db8583d47efe76156e4eaa655f6ebcbd1b31d8d19d4ca481481",
+      "tests/test_store.py": "24ed1e1d8a32f3a1eb68a0d0b815cc50c63dc5ec67f3a66fe7154aa9283c1bb4",
+      "tests/test_worker_drain.py": "89592b1d766ee4058285e607076d768f4c33bd00c765a73c73ab35159c4906c2",
+      "tests/test_worker_loading.py": "a5a23628c62840b92ef38bca96f1590e06ae7fced57f9ab4927ac425cc584a37",
+      "uv.lock": "d2312475bb0866139f9378370cffefca92f87b6fa811d6324f669c992a688608"
+    },
+    "source_sha256": "22b0e8e4868551b34e2eb955ea484d1f27dff0407406a5c1638d7d96d693aadb"
+  },
+  "config": {
+    "requests": 48,
+    "repetitions": 2,
+    "concurrency": 16,
+    "workers": [
+      1,
+      2,
+      3
+    ],
+    "policies": [
+      "fifo",
+      "least-loaded",
+      "best-fit",
+      "locality"
+    ],
+    "arrival_rates": [
+      5.0,
+      50.0,
+      300.0
+    ],
+    "seed": 42,
+    "ort_threads": 1,
+    "edge_only": false
+  },
+  "dataset": {
+    "name": "sklearn.datasets.load_iris",
+    "content_sha256": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+    "test_sha256": "22e0a7d349c0d1f73e1cc5e18a6fdb58cf03c679a32587cc07ca49fb348234b4",
+    "seed": 42,
+    "train_samples": 120,
+    "test_samples": 30,
+    "license": "CC-BY-4.0"
+  },
+  "constraints_after_run": {
+    "ort_threads": "1",
+    "cpu_count": 12
+  },
+  "experiments": [
+    {
+      "name": "scaling-1-r0",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 13.475442899856716,
+        "throughput_rps": 3.5620350556722986,
+        "achieved_request_rate": 3.5620350556722986,
+        "offered_request_rate": 111498.28322272298,
+        "latency_s": {
+          "50": 3.7882552000228316,
+          "90": 5.34776861993596,
+          "95": 5.631918199954089,
+          "99": 6.771870002937503
+        },
+        "mean_latency_s": 3.978314681255142,
+        "max_latency_s": 7.0364212999120355,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 2.790702223777771,
+        "95": 4.747742283344269,
+        "99": 4.953973073959351
+      },
+      "placement": {
+        "cpu-0": 48
+      },
+      "workers": 1,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "scaling-2-r0",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 9.685177800012752,
+        "throughput_rps": 4.956026723632973,
+        "achieved_request_rate": 4.956026723632973,
+        "offered_request_rate": 143626.57795228853,
+        "latency_s": {
+          "50": 2.80655675008893,
+          "90": 4.372580949985423,
+          "95": 4.644625955075026,
+          "99": 6.163223525101786
+        },
+        "mean_latency_s": 2.777963052106012,
+        "max_latency_s": 6.737531800055876,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 0.5024049282073975,
+        "95": 1.7515154719352721,
+        "99": 1.9105187630653382
+      },
+      "placement": {
+        "cpu-0": 40,
+        "cpu-1": 8
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "scaling-3-r0",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 16.555253299884498,
+        "throughput_rps": 2.8993817932302424,
+        "achieved_request_rate": 2.8993817932302424,
+        "offered_request_rate": 174039.15590704334,
+        "latency_s": {
+          "50": 4.122114200028591,
+          "90": 7.83950228998438,
+          "95": 9.013327969994862,
+          "99": 11.345905362090564
+        },
+        "mean_latency_s": 4.720580685432651,
+        "max_latency_s": 12.35506370011717,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 0.27322566509246826,
+        "95": 2.0929845452308653,
+        "99": 2.3750788044929507
+      },
+      "placement": {
+        "cpu-0": 41,
+        "cpu-1": 5,
+        "cpu-2": 2
+      },
+      "workers": 3,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "policy-fifo-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 25.541014600079507,
+        "throughput_rps": 0.6264433990006878,
+        "achieved_request_rate": 0.6264433990006878,
+        "offered_request_rate": 9273.211473878344,
+        "latency_s": {
+          "50": 11.995988700073212,
+          "90": 21.245813800022006,
+          "95": 22.373251874989364,
+          "99": 24.617063655157107
+        },
+        "mean_latency_s": 13.105541412558523,
+        "max_latency_s": 25.178016600199044,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 10.233835101127625,
+        "95": 15.739737629890442,
+        "99": 18.947417855262753
+      },
+      "placement": {
+        "cpu-0": 9,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "fifo"
+    },
+    {
+      "name": "policy-least-loaded-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 26.05420250003226,
+        "throughput_rps": 0.6141043848868599,
+        "achieved_request_rate": 0.6141043848868599,
+        "offered_request_rate": 143112.80368697376,
+        "latency_s": {
+          "50": 13.169455450028181,
+          "90": 23.066292500006966,
+          "95": 24.200525250053033,
+          "99": 25.565030970005317
+        },
+        "mean_latency_s": 13.667755537491757,
+        "max_latency_s": 25.90615739999339,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 12.151306509971619,
+        "95": 19.069262623786926,
+        "99": 21.37525599002838
+      },
+      "placement": {
+        "cpu-0": 10,
+        "cpu-1": 6
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "policy-best-fit-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 34.37795659992844,
+        "throughput_rps": 0.4654145150684525,
+        "achieved_request_rate": 0.4654145150684525,
+        "offered_request_rate": 145719.61639315757,
+        "latency_s": {
+          "50": 21.66233514994383,
+          "90": 31.51504460000433,
+          "95": 33.89932109997608,
+          "99": 34.11665381998755
+        },
+        "mean_latency_s": 21.109002612516633,
+        "max_latency_s": 34.17098699999042,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 17.516817212104797,
+        "95": 28.024743378162384,
+        "99": 28.19811636209488
+      },
+      "placement": {
+        "cpu-0": 7,
+        "cpu-1": 9
+      },
+      "workers": 2,
+      "policy": "best-fit"
+    },
+    {
+      "name": "policy-locality-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 53.11266140011139,
+        "throughput_rps": 0.30124643688004765,
+        "achieved_request_rate": 0.30124643688004765,
+        "offered_request_rate": 181405.47213034262,
+        "latency_s": {
+          "50": 28.0935626499122,
+          "90": 46.63473425002303,
+          "95": 48.21322465012781,
+          "99": 51.93952741003595
+        },
+        "mean_latency_s": 28.599150231239037,
+        "max_latency_s": 52.87110310001299,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 22.082964062690735,
+        "95": 40.245409429073334,
+        "99": 44.82708920240402
+      },
+      "placement": {
+        "cpu-0": 9,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "locality"
+    },
+    {
+      "name": "locality-least-loaded-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 28.472541499882936,
+        "throughput_rps": 0.5619449180560782,
+        "achieved_request_rate": 0.5619449180560782,
+        "offered_request_rate": 174482.22851455383,
+        "latency_s": {
+          "50": 21.176706649945118,
+          "90": 28.10931414994411,
+          "95": 28.15084734989796,
+          "99": 28.244581869919784
+        },
+        "mean_latency_s": 18.468524062482174,
+        "max_latency_s": 28.26801549992524,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 15.92574942111969,
+        "95": 24.219749867916107,
+        "99": 26.958429610729215
+      },
+      "placement": {
+        "cpu-0": 9,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "locality-locality-r0",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 30.0985785999801,
+        "throughput_rps": 0.5315865646894893,
+        "achieved_request_rate": 0.5315865646894893,
+        "offered_request_rate": 259318.78013584905,
+        "latency_s": {
+          "50": 13.916886050021276,
+          "90": 26.73587720002979,
+          "95": 28.772722074994817,
+          "99": 29.787797454977408
+        },
+        "mean_latency_s": 15.373362531259772,
+        "max_latency_s": 30.041566299973056,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 10.448232412338257,
+        "95": 23.41388911008835,
+        "99": 24.423868978023528
+      },
+      "placement": {
+        "cpu-0": 9,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "locality"
+    },
+    {
+      "name": "scaling-1-r1",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 6.868976099882275,
+        "throughput_rps": 6.987941041288913,
+        "achieved_request_rate": 6.987941041288913,
+        "offered_request_rate": 201511.3763578125,
+        "latency_s": {
+          "50": 2.1752198500325903,
+          "90": 2.5506978900171817,
+          "95": 2.6109594650682992,
+          "99": 2.6891640389361418
+        },
+        "mean_latency_s": 2.017404400006247,
+        "max_latency_s": 2.717648999998346,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 1.9584839344024658,
+        "95": 2.423315000534058,
+        "99": 2.4450089430809023
+      },
+      "placement": {
+        "cpu-0": 48
+      },
+      "workers": 1,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "scaling-2-r1",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 7.085996000096202,
+        "throughput_rps": 6.773924230178557,
+        "achieved_request_rate": 6.773924230178557,
+        "offered_request_rate": 215343.02559254775,
+        "latency_s": {
+          "50": 2.077153499936685,
+          "90": 2.8688114600954586,
+          "95": 3.1130451049190015,
+          "99": 4.607378502963114
+        },
+        "mean_latency_s": 2.1286818541557295,
+        "max_latency_s": 5.814148199977353,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 1.8276952505111694,
+        "95": 2.508847749233246,
+        "99": 2.6417921805381774
+      },
+      "placement": {
+        "cpu-0": 41,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "scaling-3-r1",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 7.475976899964735,
+        "throughput_rps": 6.420565585244976,
+        "achieved_request_rate": 6.420565585244976,
+        "offered_request_rate": 218978.06294711283,
+        "latency_s": {
+          "50": 2.285673899925314,
+          "90": 2.6069906198652464,
+          "95": 2.7420538748963734,
+          "99": 6.45849205900915
+        },
+        "mean_latency_s": 2.2690692291459222,
+        "max_latency_s": 6.673691099975258,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 1.894440770149231,
+        "95": 2.3213862061500548,
+        "99": 2.3844670701026915
+      },
+      "placement": {
+        "cpu-0": 40,
+        "cpu-1": 4,
+        "cpu-2": 4
+      },
+      "workers": 3,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "policy-fifo-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 29.878905800171196,
+        "throughput_rps": 0.5354948439881733,
+        "achieved_request_rate": 0.5354948439881733,
+        "offered_request_rate": 153403.67380487313,
+        "latency_s": {
+          "50": 13.802536550094374,
+          "90": 24.004535650019534,
+          "95": 25.448274674999993,
+          "99": 28.884382454899605
+        },
+        "mean_latency_s": 14.304860849966644,
+        "max_latency_s": 29.74340939987451,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 13.198837399482727,
+        "95": 19.260697066783905,
+        "99": 22.677038133144375
+      },
+      "placement": {
+        "cpu-0": 9,
+        "cpu-1": 7
+      },
+      "workers": 2,
+      "policy": "fifo"
+    },
+    {
+      "name": "policy-least-loaded-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 50.996589799877256,
+        "throughput_rps": 0.31374646937741923,
+        "achieved_request_rate": 0.31374646937741923,
+        "offered_request_rate": 159999.89926821375,
+        "latency_s": {
+          "50": 29.965671950019896,
+          "90": 47.42045774997678,
+          "95": 50.71124952490209,
+          "99": 50.881953664903996
+        },
+        "mean_latency_s": 27.174615081225056,
+        "max_latency_s": 50.92462969990447,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 19.29238724708557,
+        "95": 43.52505052089691,
+        "99": 43.65560672283173
+      },
+      "placement": {
+        "cpu-0": 8,
+        "cpu-1": 8
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "policy-best-fit-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 22.936643700115383,
+        "throughput_rps": 0.6975737256588902,
+        "achieved_request_rate": 0.6975737256588902,
+        "offered_request_rate": 182232.40838190602,
+        "latency_s": {
+          "50": 7.950697949971072,
+          "90": 22.259280450060032,
+          "95": 22.438837400171906,
+          "99": 22.79901452017948
+        },
+        "mean_latency_s": 11.88135391252581,
+        "max_latency_s": 22.889058800181374,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 7.213995099067688,
+        "95": 21.47089433670044,
+        "99": 21.567593479156493
+      },
+      "placement": {
+        "cpu-1": 9,
+        "cpu-0": 7
+      },
+      "workers": 2,
+      "policy": "best-fit"
+    },
+    {
+      "name": "policy-locality-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 31.706498499959707,
+        "throughput_rps": 0.5046284123748428,
+        "achieved_request_rate": 0.5046284123748428,
+        "offered_request_rate": 127490.13342040525,
+        "latency_s": {
+          "50": 19.99965815001633,
+          "90": 29.42078130005393,
+          "95": 31.59818620007718,
+          "99": 31.64542924008565
+        },
+        "mean_latency_s": 19.40450821875129,
+        "max_latency_s": 31.657240000087768,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 15.292208313941956,
+        "95": 26.35725200176239,
+        "99": 26.382002425193786
+      },
+      "placement": {
+        "cpu-0": 8,
+        "cpu-1": 8
+      },
+      "workers": 2,
+      "policy": "locality"
+    },
+    {
+      "name": "locality-least-loaded-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 34.0090477000922,
+        "throughput_rps": 0.47046304092650687,
+        "achieved_request_rate": 0.47046304092650687,
+        "offered_request_rate": 178770.75113423518,
+        "latency_s": {
+          "50": 21.385206300066784,
+          "90": 33.770638550049625,
+          "95": 33.937565474945586,
+          "99": 33.94268749490148
+        },
+        "mean_latency_s": 19.111975156265544,
+        "max_latency_s": 33.94396799989045,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 15.665419101715088,
+        "95": 27.844785034656525,
+        "99": 32.03244673013687
+      },
+      "placement": {
+        "cpu-0": 8,
+        "cpu-1": 8
+      },
+      "workers": 2,
+      "policy": "least-loaded"
+    },
+    {
+      "name": "locality-locality-r1",
+      "summary": {
+        "requests": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 29.60757079999894,
+        "throughput_rps": 0.5404023216926859,
+        "achieved_request_rate": 0.5404023216926859,
+        "offered_request_rate": 170212.73468457646,
+        "latency_s": {
+          "50": 11.85381470003631,
+          "90": 25.565012100036256,
+          "95": 26.865264675056096,
+          "99": 29.019363254948985
+        },
+        "mean_latency_s": 14.016976475017145,
+        "max_latency_s": 29.557887899922207,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 8.796810269355774,
+        "95": 24.63142168521881,
+        "99": 24.66784107685089
+      },
+      "placement": {
+        "cpu-0": 10,
+        "cpu-1": 6
+      },
+      "workers": 2,
+      "policy": "locality"
+    },
+    {
+      "name": "overload-5",
+      "summary": {
+        "requests": 48,
+        "succeeded": 48,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 9.81656359997578,
+        "throughput_rps": 4.889694801154085,
+        "achieved_request_rate": 4.889694801154085,
+        "offered_request_rate": 5.072512731917584,
+        "latency_s": {
+          "50": 0.1874630000675097,
+          "90": 0.2648608800955117,
+          "95": 0.3251369900652206,
+          "99": 0.37965370997553693
+        },
+        "mean_latency_s": 0.20628494166885503,
+        "max_latency_s": 0.3934609000571072,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 0.04755258560180664,
+        "95": 0.1279249310493469,
+        "99": 0.18326846122741708
+      },
+      "placement": {
+        "cpu-0": 48
+      },
+      "workers": 1,
+      "policy": "fifo"
+    },
+    {
+      "name": "overload-50",
+      "summary": {
+        "requests": 48,
+        "succeeded": 13,
+        "failed": 35,
+        "timed_out": 0,
+        "rejected": 35,
+        "error_rate": 0.7291666666666666,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.7291666666666666,
+        "elapsed_s": 1.8780073998495936,
+        "throughput_rps": 6.922230445439751,
+        "achieved_request_rate": 25.559004721623694,
+        "offered_request_rate": 42.53180493226278,
+        "latency_s": {
+          "50": 0.6083299999590963,
+          "90": 0.9498775199986995,
+          "95": 1.0694440400693563,
+          "99": 1.1764404081273823
+        },
+        "mean_latency_s": 0.6696061538353276,
+        "max_latency_s": 1.2031895001418889,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 0.17998600006103516,
+        "95": 0.20768766403198238,
+        "99": 0.22422586441040035
+      },
+      "placement": {
+        "cpu-0": 13
+      },
+      "workers": 1,
+      "policy": "fifo"
+    },
+    {
+      "name": "overload-300",
+      "summary": {
+        "requests": 48,
+        "succeeded": 15,
+        "failed": 33,
+        "timed_out": 0,
+        "rejected": 33,
+        "error_rate": 0.6875,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.6875,
+        "elapsed_s": 2.0308695000130683,
+        "throughput_rps": 7.385998952617821,
+        "achieved_request_rate": 23.635196648377025,
+        "offered_request_rate": 62.54741548971125,
+        "latency_s": {
+          "50": 0.7980151001829654,
+          "90": 1.2131587200332432,
+          "95": 1.3374718300066886,
+          "99": 1.4373938059993088
+        },
+        "mean_latency_s": 0.809857606717075,
+        "max_latency_s": 1.4623742999974638,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 0.1309349536895752,
+        "95": 0.2203147411346435,
+        "99": 0.2455235958099365
+      },
+      "placement": {
+        "cpu-0": 15
+      },
+      "workers": 1,
+      "policy": "fifo"
+    }
+  ],
+  "physical_gpus": 0,
+  "limitations": [
+    "Shared CPU host and tiny Iris models; actual service overhead, no GPU measurements.",
+    "Short runs and small tails; no production SLO or scaling speedup is presumed.",
+    "Capacity one, no batching; model switches include actual process initialization.",
+    "CPU/memory samples include child processes; RSS can double-count shared pages.",
+    "No simulated inference delays. Offered load is bounded by client concurrency."
+  ]
+}

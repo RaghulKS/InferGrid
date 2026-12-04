@@ -1,0 +1,2136 @@
+{
+  "scenario": "model_load_failure",
+  "passed": true,
+  "provenance": {
+    "timestamp_utc": "2026-12-07T01:30:12.052611+00:00",
+    "commit": "6a2334c9596424fda695d559bfe97149018c88bd",
+    "dirty_tree": true,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_count": 12,
+    "python": "3.12.15",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0",
+      "fastapi": "0.165.2",
+      "psutil": "7.2.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "scikit-learn": "1.9.1"
+    },
+    "source_files_sha256": {
+      "configs/benchmarks/cpu-edge.compose.yaml": "2621a289f77da6d1d5367cd2bc102844379a6494b74083aefcd14e9f609a5297",
+      "configs/benchmarks/cpu-edge.json": "06db54b33db4812ee4c0046f2f5913f71f147c3009aa25e2fc8411aaab8fb597",
+      "configs/benchmarks/cpu-overload-baseline.json": "c92f4907b770fa726567260752730c57a229f42d0fd8ffd03d7a45e497943494",
+      "configs/benchmarks/cpu-service.json": "028e18786b50a98273d4219faa7a66dabfa184c2a03db339b7d71bd447030470",
+      "deploy/docker/Dockerfile": "41b225d46c71eaa3dc3e089f1fccbbe80675ca75b8bb09f4bcaca87ee0c6a9c0",
+      "deploy/docker/Dockerfile.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/Dockerfile.gpu": "41ac38bcc765f9796e6f29e89120f831d2b35cc8361dbe4592d43a67dad0c395",
+      "deploy/docker/Dockerfile.gpu.dockerignore": "3e39f3ccb30ba43ebf6432f75103ad3805647d37ebe2886b8ad94ff44aaa6772",
+      "deploy/docker/compose.benchmarks.yaml": "7cbb9bc0b9fca2151be2617510f348a8fa9c5267a3a808ac0c3f4428fe9a7271",
+      "deploy/docker/compose.yaml": "1990f206a93b917496557dc2b2a766dc32f5086314c8f0b87841c62e3dd9db0d",
+      "deploy/ha/Dockerfile": "5aa8649f5742f0e5e1e5bcb9512812e1770b63257f5537b2ffb68d4a44ad4ecf",
+      "deploy/ha/Dockerfile.dockerignore": "80c79b85010dbf452a2beeab55761a8dc1bc0ccd8a86fc710f42bea643832f50",
+      "deploy/ha/README.md": "edbfb2a154600aec756ec22718732566eaf64470d588fa71535dee880c613e18",
+      "deploy/ha/compose.yaml": "15ab89f3c616826b36137856c6609289fc5be27a0ccd11f696a58f86a0365d35",
+      "deploy/ha/haproxy.cfg": "40b5ea1331cae26722293143e6fa4897a722e4946fe97ef73c446b702828f72d",
+      "deploy/ha/primary-init.sh": "75e2eaca8d9dc9acfb62b5874e3ecf7005bcd4610d8a23c6148ed53498046d3d",
+      "deploy/ha/standby.sh": "9610956af9bcf54b49b7cec1d6570a5f2317b6cf7342c39c86cd2f20aa64095f",
+      "deploy/kubernetes/base/control.yaml": "7635c48790aa804765bbd2e209bd7bf7a7958109abe5b797023a531818d052e2",
+      "deploy/kubernetes/base/kustomization.yaml": "067af4fec83649d7d9d1497da5aeb73ff0cc213376f223d400dac2e10312b2ed",
+      "deploy/kubernetes/base/namespace.yaml": "4a6ddd422a5a07a3ea89f5771b60d7decd729701c9e629f228c9c55af4943a8b",
+      "deploy/kubernetes/base/network-policy.yaml": "60e1ecd27db8315eab7894507d8f6ea3e19e0b24dc348e82fb016f9253702de5",
+      "deploy/kubernetes/base/storage.yaml": "d62addc5ac8e3312b7174be8d78c96afa6c687d978eebacd30bffad3c9279429",
+      "deploy/kubernetes/base/worker.yaml": "f70876ee80928cb16dfb669af1303e09e4446400aeb9e3bc3b9ffa94835b4c62",
+      "deploy/kubernetes/overlays/gpu/control.yaml": "998bd7e30af83f0aab817f0a24705c6ef40e377c08f96a142d11cab3dd7a1a4f",
+      "deploy/kubernetes/overlays/gpu/kustomization.yaml": "62b4d17488cc64391fa73a654df8506721fe940501913c2566881feef8679b71",
+      "deploy/kubernetes/overlays/gpu/worker.yaml": "a76660a4734027be55687097922767b1ce7bdc9794e5e964fa1d52dde669bc64",
+      "deploy/monitoring/alerts.yaml": "2e5d4b1254f6f76dbf6e0746ce511d017a8c93afe7eed01a43b365f42a24156e",
+      "deploy/monitoring/grafana/dashboards/artifacts.json": "1440de3d00f3795a3136c6e8f73211374faca638fc88800e516811a871f80459",
+      "deploy/monitoring/grafana/dashboards/batching.json": "f1ac3a411611282689bc3198f3c7cd36d90e0753cbc3a7913016bd7d64287b94",
+      "deploy/monitoring/grafana/dashboards/gpu.json": "0d74919c06f1a0723abbf4cfc5f69cb468d2f6a3d09c3abc1b9c7b55eb61a406",
+      "deploy/monitoring/grafana/dashboards/inference.json": "00175039495b0cff852362030ede0f5cb7c2256745f9dbd2663560018bab6d33",
+      "deploy/monitoring/grafana/dashboards/infrastructure.json": "8455b867676ab9e9e837f6ebf5a0f23c29d4f3439782b7c0ea7efea982916ee8",
+      "deploy/monitoring/grafana/dashboards/quantization.json": "ae1533ea3b8a010a5e04e330e5e3c73893798462cd42581675ab7c862a5a3889",
+      "deploy/monitoring/grafana/dashboards/recovery.json": "1262c2211767a7f4a563f01757e502c2719788e554c91fa2d2412e189cd6176f",
+      "deploy/monitoring/grafana/dashboards/scheduler.json": "ddcfa1c92c3c17ced7dd5861ff0ff028d7233ddd7858f332112418d5b7e15a3a",
+      "deploy/monitoring/grafana/dashboards/workers.json": "08266b7261c7e0c59271eca06a19385bc80c0c06cb5fa8d463c9c50fd4e0887b",
+      "deploy/monitoring/grafana/provisioning/dashboards/infergrid.yaml": "cc8fc7e86aa8bbd70c45028e53760c1477511617b8c965355f705cdc7267227d",
+      "deploy/monitoring/grafana/provisioning/datasources/prometheus.yaml": "cf8341f6c82298bd70dd17fc1c1b69e28ff0f5b49885852f0df3caa02f4c3431",
+      "deploy/monitoring/prometheus.yaml": "eb866635b0e9cbf9847e1c1dce92170abea6ae4b17bbe6a9a2dc1ec56693fa7d",
+      "deploy/monitoring/validate.py": "cdea705bbb55e5d60e20f81174667ec64c1f85ac411482ec934eca95eded13e5",
+      "proto/infergrid/proto/control.proto": "5b0016d833369a505f257c1c2c74deb884fefd5918ae6a2bd596b2d116e047bc",
+      "pyproject.toml": "80fe0dfd125d52090034947671b9074efe51cc7a33635eb0efa7abe6eb8a10b6",
+      "scripts/amarel/backport_transformers_import.py": "5b5a540b9ab8baa8f19507fc2c0b876aa1d83ceab3513ffd83d2d757e4db5b76",
+      "scripts/amarel/discover.sh": "62bbd019b64edf3de3025f0078590e5941ae155638e143778f4fa3d13a2e3ef4",
+      "scripts/amarel/submit.py": "b12ba85482c873b725c3486f17f8658d1b1cecd397d5d0809a23a8031236ac3d",
+      "scripts/amarel/watch.ps1": "177c341e0b4408f3f125f04096438acfe4b7936707ad21fe1dd23dbab255950b",
+      "scripts/amarel/watch_status.py": "098302bfc48931d26f6201c1aaa3939ff90528e6b16ae852a111bb158df51439",
+      "scripts/amarel/worker.sbatch": "671105564b8561b4c16a28c65d174fe0d8655ddf221bec3507c4ee045f5b06dc",
+      "scripts/cpu_experiments.py": "291cfb4e8503f46234b02a68cbea00e0d545a52a4138d8fe6f900aad24e977df",
+      "scripts/fault_experiments.py": "2346f007c62e65eac9f6e7dc440201ea5034b85d0f4b0188e24a199fc59fb41d",
+      "scripts/generate_proto.py": "2fe69459c69532bb4c01567991c4a2eccecc2a0683db282c5ab9dc85b4751b3f",
+      "scripts/gpu_experiment.py": "52347ffcaf5000cc228084c93a82a193e331d10287cf61a806f895ac720d9dd0",
+      "scripts/gpu_memory_fault.py": "3c7cabb03b7d57bd63f036b92f95e940e8cbad47259df463153367c30f505d10",
+      "scripts/ha_validate.py": "dd8c476356263461136e1444f1bf795c68874c2ee64fb90193b53d697dcb85bd",
+      "scripts/kubernetes/gpu_validate.py": "4a84cf920e04d8827d5193aedf0dde3b7279ad0269418f3a36bf2ea52c10de11",
+      "scripts/kubernetes/smoke.py": "5405aa0baef09864fb5a39ee8faf1509707dc6a8599c82b639fe8fcd002b6f22",
+      "scripts/llm_experiment.py": "063c9163d2d97a5b564802ffb29db4978385810b49563561042e65c2a17d0ff8",
+      "scripts/multi_gpu_experiment.py": "1decb2703a1538734552c2c95615c6aa59e8c9e91c4996fd86ababf42e47d182",
+      "scripts/prepare_models.py": "bd9a1b64e205477a65ff7efeb81537acbf365270d4ab4904dc31d06d4594ad2e",
+      "scripts/render_evidence.py": "f35101e0b132ff8bd456130399e3d16d15582047d525fef91c463b81e35216ef",
+      "scripts/scheduler_experiment.py": "40ed45e90a2e9e0caef168f6e17013a623b87a80034fd279ee2a4f8dfe33d8bc",
+      "src/infergrid/__init__.py": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef",
+      "src/infergrid/api.py": "57bfcdc6156bc65fadc18271e04328b8569ec1c29a48eedd255c2ea20fac3717",
+      "src/infergrid/artifacts.py": "c7c2b62bc854e8394412b30b44c8bf4cec90bf3d14cc26452b243f2a4a29f3ea",
+      "src/infergrid/batching.py": "a478903c50d35fb48d1498025bf9b8f87b22dea2849812fa70ad8b51cc899ed7",
+      "src/infergrid/benchmarks.py": "0536fc31fd98251a8d3bd27de6b591de30fb3bfdce1276694b1bac7cf273a770",
+      "src/infergrid/cli.py": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c",
+      "src/infergrid/compression.py": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1",
+      "src/infergrid/contracts.py": "650014e56ad37b4a98b0dc0614d84ea1e2a8ea676fc9be95e9b888d19d71680d",
+      "src/infergrid/database.py": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4",
+      "src/infergrid/inventory.py": "8968493ba8e92ecf390fc27975fc2e5a81dd6fd545f4f0727f25a54e202c3a28",
+      "src/infergrid/metrics.py": "3772d4dfcbb4fb81d87fc626354756d5a1809746c7b7074dd0b4c6cf8155a821",
+      "src/infergrid/postgres.py": "27d17e94a06b106406a13c85e0d687a4de3fa9f62e185f87b7f0ee77630529c0",
+      "src/infergrid/proto/__init__.py": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78",
+      "src/infergrid/proto/control_pb2.py": "4e33dd45c4928cf6086076e896de5d56103923881297b21b1a37732ae97f0f2d",
+      "src/infergrid/proto/control_pb2_grpc.py": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30",
+      "src/infergrid/runtime_process.py": "1c65c200b7464bb9638c353bc8d22b2c68f3eff2dba2ede860e01fd00ca6d5f3",
+      "src/infergrid/runtimes.py": "6f4af3f9a25726d5aead942b62bb68936366b30b50c4aeb86c650d6159072d23",
+      "src/infergrid/security.py": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba",
+      "src/infergrid/store.py": "6762b12de022cf446f5edfc3cb0d6a012cbc3ea16c84924d88ae4221c88f4bc4",
+      "src/infergrid/transport.py": "c5fc8a15bb15c5f1999da575ed03c5f79680348c190bf3a8bfd9461cb70d0e46",
+      "src/infergrid/worker.py": "10c360157b4f177ca94d755e45ef75a9f5e2da182571ff8b4f16cbd3406678f2",
+      "tests/test_amarel_watch.py": "389aa0cba4b35e8192747ceafe5b7449e47989fceffe5fe19b5f4aa2b8ab9c90",
+      "tests/test_api_transport.py": "ebe8cc76c29fd87c29b6296047d0304498926693a2f7c323c54871dc3baa60fc",
+      "tests/test_artifacts.py": "97b25e3561aeb0c25fb69baad470016808ded2a723fabab2aa34f431c096e30c",
+      "tests/test_batching.py": "fb0965f80c91a5c94ccfcc44fa8ddfad93d0a1248450e09960d06e8cece52f19",
+      "tests/test_benchmarks.py": "5f07e9db68db2b4ded3e960881c91dc031e7ed5d90024a673ef707dc184cca54",
+      "tests/test_compression.py": "971a460b92f25e727309df7d3d6cb08b370f7b305ebba1ca166eb3bb992cdbc9",
+      "tests/test_cpu_experiments.py": "46c545b66219957216a7ec70959f54750c9c980fe8a59b6e219205732efe236c",
+      "tests/test_database.py": "248d8f1f6c857a241d84b985b99af961afecfad5e4d69cb90fef914975c5b90d",
+      "tests/test_deployment.py": "2f8689d6abfff668f44d2efd8952cd5770c5b7a808a59d1f696f188857d4a90a",
+      "tests/test_fault_experiments.py": "84e2b1d2a0a5abe629c2fba28175e824103a012628ed0c3e1f6333cc37d8ef63",
+      "tests/test_generation_contract.py": "c2e749484d324792ee2efd58eb38cce70def878153e0c0a7ff7bd01821782d5e",
+      "tests/test_gpu_experiment.py": "b216596f54b85efba4b795eee0ce58e2eca3764dff9709a0171ce77d1d658189",
+      "tests/test_gpu_extensions.py": "3b78077d760b24bc46ae444b9ba9f74184a5ff2f18519c64f4954a42251eb83a",
+      "tests/test_gpu_health.py": "f9820af63e3aab465b9c0820a4c347956ca2f8af22a9a4150872d860a49f03c1",
+      "tests/test_gpu_kubernetes.py": "6604ed7a72c3198808ce4da80a8ed846aae4e96e87fc7e3058dae866c4b2394d",
+      "tests/test_import_backport.py": "d6b5802796e09cc626e1796350f33f793109f68dd9cdf45dd0831429f458543a",
+      "tests/test_llm_experiment.py": "76f1416d2d1155d075d34b912c52c31cdb8aa44f766fd4cf22d8a1f1daaab05a",
+      "tests/test_metrics.py": "af0115f3d6b1cc598fcc7e40650ebefcdcdae04e722b1f16ccf9fbfb553c4081",
+      "tests/test_postgres.py": "1e60401ec83d6f4e80a6be2f5fb1a3bea40b5c8aa394898e376ab89c09fa73c9",
+      "tests/test_runtime_process.py": "161cc4cb4b30237b81b4eb951e734341ef90cf42cd2695b4c46718817dbe7655",
+      "tests/test_runtime_retry.py": "876eabd08f97a8729804dc4a8c9be9014a49439a993fe0583bdbd846d799488b",
+      "tests/test_runtimes.py": "6c1e048d742414805138a97c9cf668825dd8955ec6b8b123bbd60cf8c60dc31b",
+      "tests/test_scheduler_experiment.py": "397bd7b3620d41d978b78fad3f410f79933cd89f23e0de5461ab1af4c5d47865",
+      "tests/test_security_inventory.py": "1dc62c98fc9b35bd16fb7153cf34657d9a4e5e38222bfaf08e5893e830389500",
+      "tests/test_slurm_status.py": "0b5f56f00c291db8583d47efe76156e4eaa655f6ebcbd1b31d8d19d4ca481481",
+      "tests/test_store.py": "24ed1e1d8a32f3a1eb68a0d0b815cc50c63dc5ec67f3a66fe7154aa9283c1bb4",
+      "tests/test_worker_drain.py": "89592b1d766ee4058285e607076d768f4c33bd00c765a73c73ab35159c4906c2",
+      "tests/test_worker_loading.py": "a5a23628c62840b92ef38bca96f1590e06ae7fced57f9ab4927ac425cc584a37",
+      "uv.lock": "d2312475bb0866139f9378370cffefca92f87b6fa811d6324f669c992a688608"
+    },
+    "source_sha256": "df96b56daa6f7057266cf72a17c00b58f47ba7009680998c91eb9d630cb0006f",
+    "executed_service_snapshot_sha256": "d8ddb7f6772d0c67661f3b717ef907f70b3486c1147dea54728ccb5348f05b70",
+    "executed_service_snapshot_files": {
+      "fault_experiments.py": "2346f007c62e65eac9f6e7dc440201ea5034b85d0f4b0188e24a199fc59fb41d",
+      "src/infergrid/__init__.py": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef",
+      "src/infergrid/api.py": "57bfcdc6156bc65fadc18271e04328b8569ec1c29a48eedd255c2ea20fac3717",
+      "src/infergrid/artifacts.py": "c7c2b62bc854e8394412b30b44c8bf4cec90bf3d14cc26452b243f2a4a29f3ea",
+      "src/infergrid/batching.py": "a478903c50d35fb48d1498025bf9b8f87b22dea2849812fa70ad8b51cc899ed7",
+      "src/infergrid/benchmarks.py": "0536fc31fd98251a8d3bd27de6b591de30fb3bfdce1276694b1bac7cf273a770",
+      "src/infergrid/cli.py": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c",
+      "src/infergrid/compression.py": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1",
+      "src/infergrid/contracts.py": "650014e56ad37b4a98b0dc0614d84ea1e2a8ea676fc9be95e9b888d19d71680d",
+      "src/infergrid/database.py": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4",
+      "src/infergrid/inventory.py": "8968493ba8e92ecf390fc27975fc2e5a81dd6fd545f4f0727f25a54e202c3a28",
+      "src/infergrid/metrics.py": "3772d4dfcbb4fb81d87fc626354756d5a1809746c7b7074dd0b4c6cf8155a821",
+      "src/infergrid/postgres.py": "27d17e94a06b106406a13c85e0d687a4de3fa9f62e185f87b7f0ee77630529c0",
+      "src/infergrid/proto/__init__.py": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78",
+      "src/infergrid/proto/control_pb2.py": "4e33dd45c4928cf6086076e896de5d56103923881297b21b1a37732ae97f0f2d",
+      "src/infergrid/proto/control_pb2_grpc.py": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30",
+      "src/infergrid/runtime_process.py": "1c65c200b7464bb9638c353bc8d22b2c68f3eff2dba2ede860e01fd00ca6d5f3",
+      "src/infergrid/runtimes.py": "6f4af3f9a25726d5aead942b62bb68936366b30b50c4aeb86c650d6159072d23",
+      "src/infergrid/security.py": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba",
+      "src/infergrid/store.py": "6762b12de022cf446f5edfc3cb0d6a012cbc3ea16c84924d88ae4221c88f4bc4",
+      "src/infergrid/transport.py": "c5fc8a15bb15c5f1999da575ed03c5f79680348c190bf3a8bfd9461cb70d0e46",
+      "src/infergrid/worker.py": "10c360157b4f177ca94d755e45ef75a9f5e2da182571ff8b4f16cbd3406678f2"
+    }
+  },
+  "physical_gpus": 0,
+  "worker_provider": "CPUExecutionProvider",
+  "manifests": [
+    {
+      "id": "reference",
+      "version": "1",
+      "runtime": "reference",
+      "path": "reference.npz",
+      "sha256": "abbab63d863bede6d5fd25ef6922888ca07c8f890c5748d9890e1a3e8c9f06cb",
+      "size_bytes": 528,
+      "precision": "fp32",
+      "input_width": 4,
+      "output_width": 3,
+      "memory_mb": 16,
+      "accelerator": "cpu",
+      "license": "MIT",
+      "provenance": "Generated linear softmax development model; numpy seed=42",
+      "numerical_gate": null
+    },
+    {
+      "id": "fault-matmul",
+      "version": "v1",
+      "runtime": "onnx",
+      "path": "matmul.onnx",
+      "sha256": "c1cc61ed5d3a4e4c3f3a98001f3204323579586d0fdcb1b948886e8274156a53",
+      "size_bytes": 287670,
+      "precision": "fp32",
+      "input_width": 256,
+      "output_width": 256,
+      "memory_mb": 512,
+      "accelerator": "cpu",
+      "license": "MIT",
+      "provenance": "Generated identity MatMul chain; width=256, layers=1024"
+    }
+  ],
+  "configuration": {
+    "heartbeat_s": 1.2,
+    "lease_s": 1,
+    "capacity": 1,
+    "batch_size": 1,
+    "batch_wait_ms": 0,
+    "ort_threads": 1
+  },
+  "details": {
+    "outcome": {
+      "id": "993682cbfdda4defaeca74089f0104de",
+      "request": {
+        "accelerator": "cpu",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "reference",
+        "payload": {
+          "inputs": [
+            [
+              5.1,
+              3.5,
+              1.4,
+              0.2
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 60.0,
+        "version": "1"
+      },
+      "idempotency_key": null,
+      "state": "failed",
+      "created": 1796607175.2404182,
+      "deadline": 1796607235.2404182,
+      "ready_at": 1796607181.0566282,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "missing-model",
+      "lease_until": null,
+      "started": 1796607175.3177798,
+      "completed": 1796607179.0566325,
+      "result": null,
+      "error": "ValueError: artifact cannot be accessed: [Errno 2] No such file or directory: '/tmp/infergrid-fault-suite-20261206/model_load_failure-1796607166123558182/worker-artifacts/reference.npz'",
+      "memory_mb": 16
+    }
+  },
+  "jobs": [
+    {
+      "id": "993682cbfdda4defaeca74089f0104de",
+      "idempotency_key": null,
+      "state": "failed",
+      "created": 1796607175.2404182,
+      "deadline": 1796607235.2404182,
+      "ready_at": 1796607181.0566282,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "missing-model",
+      "lease_until": null,
+      "started": 1796607175.3177798,
+      "completed": 1796607179.0566325,
+      "error": "ValueError: artifact cannot be accessed: [Errno 2] No such file or directory: '/tmp/infergrid-fault-suite-20261206/model_load_failure-1796607166123558182/worker-artifacts/reference.npz'",
+      "memory_mb": 16,
+      "result": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "result_shape": null,
+      "events": [
+        {
+          "seq": 2,
+          "at": 1796607175.2434516,
+          "job_id": "993682cbfdda4defaeca74089f0104de",
+          "kind": "submitted",
+          "detail": {
+            "model": "reference",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 3,
+          "at": 1796607175.3118465,
+          "job_id": "993682cbfdda4defaeca74089f0104de",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "missing-model",
+            "eligible": [
+              "missing-model"
+            ],
+            "rejected": {},
+            "policy": "locality",
+            "queue_wait_s": 0.06841421127319336
+          }
+        },
+        {
+          "seq": 4,
+          "at": 1796607179.0567477,
+          "job_id": "993682cbfdda4defaeca74089f0104de",
+          "kind": "failed",
+          "detail": {
+            "attempts": 1,
+            "error": "ValueError: artifact cannot be accessed: [Errno 2] No such file or directory: '/tmp/infergrid-fault-suite-20261206/model_load_failure-1796607166123558182/worker-artifacts/reference.npz'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f276ca2007db4b53b634f4ed42e0c244",
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796607185.2463596,
+      "deadline": 1796607245.2463596,
+      "ready_at": 1796607185.2463596,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "healthy",
+      "lease_until": null,
+      "started": 1796607185.3206625,
+      "completed": 1796607188.637713,
+      "error": null,
+      "memory_mb": 16,
+      "result": {
+        "outputs": [
+          [
+            0.9957335591316223,
+            3.198244158397756e-08,
+            0.004266475327312946
+          ]
+        ]
+      },
+      "result_sha256": "fa2a8bfdc13eb6afbb78198cbebaed2c4608e60c2ed3d2a96bfb52c6356cc85a",
+      "result_shape": [
+        1,
+        3
+      ],
+      "events": [
+        {
+          "seq": 6,
+          "at": 1796607185.249813,
+          "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+          "kind": "submitted",
+          "detail": {
+            "model": "reference",
+            "version": "1"
+          }
+        },
+        {
+          "seq": 7,
+          "at": 1796607185.3121626,
+          "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+          "kind": "scheduled",
+          "detail": {
+            "worker": "healthy",
+            "eligible": [
+              "healthy"
+            ],
+            "rejected": {},
+            "policy": "locality",
+            "queue_wait_s": 0.0512542724609375
+          }
+        },
+        {
+          "seq": 8,
+          "at": 1796607188.6377764,
+          "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+          "kind": "succeeded",
+          "detail": {
+            "duration_s": 3.3914103507995605
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "accepted_ids": [
+      "993682cbfdda4defaeca74089f0104de",
+      "f276ca2007db4b53b634f4ed42e0c244"
+    ],
+    "unique_accepted": 2,
+    "succeeded": 1,
+    "terminal": 2,
+    "lost_jobs": 0,
+    "unfinished_jobs": [],
+    "execution_attempts": 2,
+    "accepted_result_publications": 1,
+    "duplicate_valid_publications": 0,
+    "extra_lease_attempts": 0,
+    "duplicate_kernel_executions": null,
+    "duplicate_kernel_execution_note": "Lease attempts do not prove kernels began/completed.",
+    "ready_probe_successes": 236,
+    "ready_probe_attempts": 236,
+    "observed_readiness_availability": 1.0,
+    "availability_denominator": "successful / attempted independent HTTP readyz probes over the full scenario, including injection and recovery"
+  },
+  "timeline": [
+    {
+      "at": 1796607166.1716235,
+      "event": "spawn",
+      "role": "control",
+      "pid": 9746
+    },
+    {
+      "at": 1796607171.6103127,
+      "event": "spawn",
+      "role": "missing-model",
+      "pid": 9780
+    },
+    {
+      "at": 1796607175.2559407,
+      "event": "admission",
+      "status": 202,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "response": null
+    },
+    {
+      "at": 1796607179.159714,
+      "event": "spawn",
+      "role": "healthy",
+      "pid": 9802
+    },
+    {
+      "at": 1796607185.2603378,
+      "event": "admission",
+      "status": 202,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "response": null
+    }
+  ],
+  "independent_readiness_probes": [
+    {
+      "at": 1796607171.6601155,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607171.7166471,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607171.7740872,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607171.840767,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607171.9055717,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607171.9809887,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.037704,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.1024666,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.1588411,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.2296007,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.2874827,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.3434796,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.4003713,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.461881,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.5284057,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.59074,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.652278,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.715514,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.7708235,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.8406925,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.8976536,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607172.9539452,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.0121403,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.0693412,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.1294723,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.1857371,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.2611208,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.3328695,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.399553,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.4634614,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.521126,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.5822146,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.660124,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.7169852,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.7774267,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.8370378,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607173.9037943,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.0053055,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.0828838,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.1548986,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.2105703,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.2870724,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.3431108,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.4104903,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.4672883,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.535395,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.6813486,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.7952287,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.8649213,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.926086,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607174.9874907,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.0660183,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.124146,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.1838748,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.2437866,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.3249462,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.39575,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.5238564,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.5875187,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.6556633,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.7437172,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.805176,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.904748,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607175.9816697,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.0446522,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.1243312,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.2113698,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.289332,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.383485,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.46311,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.562025,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.6271765,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.690194,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.7523744,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.8328342,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607176.9171255,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.012778,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.0907605,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.154395,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.2175932,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.316663,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.39005,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.4643147,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.5547845,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.6428459,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.7121558,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.7790186,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.8684728,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607177.9681575,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.0314207,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.11509,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.1885087,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.2786758,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.3531337,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.4358041,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.5120263,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.5818532,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.6485646,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.7556632,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.8193178,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.8973908,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607178.9810078,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.0701365,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.157761,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.2216675,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.2847757,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.3404381,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.4142327,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.484799,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.5583942,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.616939,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.6934962,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.7547147,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.8322914,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607179.9410625,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.0097156,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.0695593,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.1250834,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.1977613,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.2983186,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.3654013,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.4280612,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.487642,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.544981,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.605419,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.6624682,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.719551,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.775369,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.8423734,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.898865,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607180.9684005,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.047444,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.1034062,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.1633961,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.2286277,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.2969728,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.3721316,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.4287596,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.4928498,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.5654078,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.6262126,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.6850095,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.7467675,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.8031976,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.8594453,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.9192557,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607181.983646,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.0400414,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.0988543,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.1604803,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.2194881,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.278256,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.3345437,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.390361,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.4462423,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.5026608,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.5668933,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.6285264,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.6885262,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.765902,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.849007,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.9199774,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607182.9936347,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.0496588,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.1196065,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.2137132,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.2952266,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.363051,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.4190404,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.4747534,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.5312576,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.607209,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.6625664,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.725902,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.7823608,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.8402503,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.8983593,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607183.9602966,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.0216305,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.0849967,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.1405196,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.1968846,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.26752,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.344331,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.4025607,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.4666555,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.5383527,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.5936098,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.6564107,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.7119093,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.7694612,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.8412595,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.91179,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607184.9692197,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.0253253,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.084699,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.1441598,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.217045,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.286149,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.3676069,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.452072,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.5449402,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.6263275,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.73861,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.8267918,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.915084,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607185.9964144,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.0773578,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.1534534,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.2741375,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.3803718,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.4635139,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.5474143,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.649668,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.778426,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.844081,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607186.9422195,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.0674415,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.1546884,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.260854,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.3370833,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.4037783,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.477637,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.549408,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.638086,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.7270825,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.8490646,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607187.9408305,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.0396018,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.1166904,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.2172358,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.2817805,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.3756318,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.4776096,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.5554028,
+      "ok": true,
+      "status": 200
+    },
+    {
+      "at": 1796607188.6517737,
+      "ok": true,
+      "status": 200
+    }
+  ],
+  "independent_job_observations": [
+    {
+      "at": 1796607175.2745903,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "queued"
+    },
+    {
+      "at": 1796607175.3452978,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.4263477,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.5373588,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.6043627,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.6935296,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.754975,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.830609,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.9309645,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607175.9944174,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.073699,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.1610734,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.2391837,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.3332605,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.4128911,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.5118036,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.5769286,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.6392572,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.7021728,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.7774217,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.8664691,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607176.9625726,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.040476,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.1041,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.16726,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.266345,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.3360791,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.4141161,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.4943228,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.5926132,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.6619172,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.728852,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.818264,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.9179692,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607177.9810572,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.0517094,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.138271,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.228406,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.2976868,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.385623,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.461792,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.5316532,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.5954616,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.7054627,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.7690914,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.8471496,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607178.9165823,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607179.0161247,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607179.1075745,
+      "job_id": "993682cbfdda4defaeca74089f0104de",
+      "status": 200,
+      "state": "failed"
+    },
+    {
+      "at": 1796607185.3102164,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "queued"
+    },
+    {
+      "at": 1796607185.4019046,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.494721,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.5700693,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.6872559,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.7765205,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.8648753,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607185.946148,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.0271342,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.0990264,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.2163901,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.3298397,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.4133337,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.4971788,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.5943847,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.7281737,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.7938619,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607186.89205,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.0172272,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.1041913,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.2105854,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.2868326,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.3534646,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.4274724,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.4991927,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.5878046,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.6768122,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.7987473,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.881518,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607187.9892647,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.0636432,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.1669173,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.231457,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.3254035,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.427341,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.505286,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.601388,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "running"
+    },
+    {
+      "at": 1796607188.7040877,
+      "job_id": "f276ca2007db4b53b634f4ed42e0c244",
+      "status": 200,
+      "state": "succeeded"
+    }
+  ],
+  "proxy_calls": [],
+  "cleanup": {
+    "owned_parents_stopped": true,
+    "surviving_children_requiring_exact_pid_cleanup": []
+  }
+}

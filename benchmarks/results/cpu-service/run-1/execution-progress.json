@@ -1,0 +1,25 @@
+{
+  "completed": [
+    "scaling-1-r0",
+    "scaling-2-r0",
+    "scaling-3-r0",
+    "policy-fifo-r0",
+    "policy-least-loaded-r0",
+    "policy-best-fit-r0",
+    "policy-locality-r0",
+    "locality-least-loaded-r0",
+    "locality-locality-r0",
+    "scaling-1-r1",
+    "scaling-2-r1",
+    "scaling-3-r1",
+    "policy-fifo-r1",
+    "policy-least-loaded-r1",
+    "policy-best-fit-r1",
+    "policy-locality-r1",
+    "locality-least-loaded-r1",
+    "locality-locality-r1",
+    "overload-5",
+    "overload-50",
+    "overload-300"
+  ]
+}

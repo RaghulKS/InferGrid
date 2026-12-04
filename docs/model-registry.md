@@ -19,3 +19,15 @@ unhashed companions. An artifact replaced after registration fails its digest.
 
 Compiler-produced ONNX files can use this same validation path. There is no custom
 compiler, TensorRT engine adapter, upload server or remote-code execution feature.
+
+`GET /v1/model-registry` adds durable approval/deprecation state, creation and
+validation timestamps and the derived artifact format (`npz`, `onnx`, or
+`snapshot-json`). Legacy versions have explicitly unknown timestamps.
+`GET /v1/model-validations` returns durable successful and rejected validation
+events, with digest and bounded reason; rejected bytes never become deployable.
+
+`POST /v1/models/{name}/{version}/state` accepts `{"state":"deprecated"}` or
+`{"state":"approved"}`. Approval through the API revalidates bytes. Deprecation
+rejects new admission, fails queued work, and prevents expired in-flight leases
+from being placed again. An already valid running lease may finish. Re-registering
+identical bytes preserves deprecation; it cannot silently reactivate a version.

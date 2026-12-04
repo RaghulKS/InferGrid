@@ -1,0 +1,24 @@
+{
+  "requests": 48,
+  "repetitions": 2,
+  "concurrency": 16,
+  "workers": [
+    1,
+    2,
+    3
+  ],
+  "policies": [
+    "fifo",
+    "least-loaded",
+    "best-fit",
+    "locality"
+  ],
+  "arrival_rates": [
+    5.0,
+    50.0,
+    300.0
+  ],
+  "seed": 42,
+  "ort_threads": 1,
+  "edge_only": false
+}

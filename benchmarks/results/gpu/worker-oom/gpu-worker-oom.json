@@ -1,0 +1,139 @@
+{
+  "fault_state": "failed",
+  "attempts": 2,
+  "error": "RuntimeError: Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running ConstantOfShape node. Name:'fault-allocation' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:360 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 515396075520\n",
+  "cuda_oom_observed": true,
+  "healthy_next_job_state": "succeeded",
+  "healthy_output": {
+    "outputs": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "fault_events": [
+    {
+      "seq": 3,
+      "at": 1796608494.7893414,
+      "job_id": "27da8d49056c4ad1b0840e1cf8e846c0",
+      "kind": "submitted",
+      "detail": {
+        "model": "controlled-oom",
+        "version": "1",
+        "correlation_id": "27da8d49056c4ad1b0840e1cf8e846c0"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 1796608494.87668,
+      "job_id": "27da8d49056c4ad1b0840e1cf8e846c0",
+      "kind": "scheduled",
+      "detail": {
+        "worker": "gpu-fault-worker",
+        "eligible": [
+          "gpu-fault-worker"
+        ],
+        "rejected": {},
+        "policy": "locality",
+        "queue_wait_s": 0.08700037002563477,
+        "reschedule_delay_s": null,
+        "correlation_id": "27da8d49056c4ad1b0840e1cf8e846c0"
+      }
+    },
+    {
+      "seq": 6,
+      "at": 1796608496.161306,
+      "job_id": "27da8d49056c4ad1b0840e1cf8e846c0",
+      "kind": "retrying",
+      "detail": {
+        "attempts": 1,
+        "error": "RuntimeError: Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running ConstantOfShape node. Name:'fault-allocation' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:360 void* onnxruntime::BFCArena::Allocate",
+        "correlation_id": "27da8d49056c4ad1b0840e1cf8e846c0"
+      }
+    },
+    {
+      "seq": 7,
+      "at": 1796608498.1657927,
+      "job_id": "27da8d49056c4ad1b0840e1cf8e846c0",
+      "kind": "scheduled",
+      "detail": {
+        "worker": "gpu-fault-worker",
+        "eligible": [
+          "gpu-fault-worker"
+        ],
+        "rejected": {},
+        "policy": "locality",
+        "queue_wait_s": 3.3765127658843994,
+        "reschedule_delay_s": 2.00405216217041,
+        "correlation_id": "27da8d49056c4ad1b0840e1cf8e846c0"
+      }
+    },
+    {
+      "seq": 8,
+      "at": 1796608498.170652,
+      "job_id": "27da8d49056c4ad1b0840e1cf8e846c0",
+      "kind": "failed",
+      "detail": {
+        "attempts": 2,
+        "error": "RuntimeError: Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running ConstantOfShape node. Name:'fault-allocation' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:360 void* onnxruntime::BFCArena::Allocate",
+        "correlation_id": "27da8d49056c4ad1b0840e1cf8e846c0"
+      }
+    }
+  ],
+  "healthy_events": [
+    {
+      "seq": 9,
+      "at": 1796608498.2360113,
+      "job_id": "8621b206ddfd4305ba95d395b782755d",
+      "kind": "submitted",
+      "detail": {
+        "model": "iris",
+        "version": "fp32",
+        "correlation_id": "8621b206ddfd4305ba95d395b782755d"
+      }
+    },
+    {
+      "seq": 10,
+      "at": 1796608498.273832,
+      "job_id": "8621b206ddfd4305ba95d395b782755d",
+      "kind": "scheduled",
+      "detail": {
+        "worker": "gpu-fault-worker",
+        "eligible": [
+          "gpu-fault-worker"
+        ],
+        "rejected": {},
+        "policy": "locality",
+        "queue_wait_s": 0.03770613670349121,
+        "reschedule_delay_s": null,
+        "correlation_id": "8621b206ddfd4305ba95d395b782755d"
+      }
+    },
+    {
+      "seq": 11,
+      "at": 1796608502.304492,
+      "job_id": "8621b206ddfd4305ba95d395b782755d",
+      "kind": "succeeded",
+      "detail": {
+        "duration_s": 4.068885564804077,
+        "correlation_id": "8621b206ddfd4305ba95d395b782755d"
+      }
+    }
+  ],
+  "lost_jobs": 0,
+  "passed": true,
+  "source_archive_sha256": "7c92114d60c9677e96f5471049386fe6c742b05b7aeb902f623a005d2e863d7b",
+  "commit": "6a2334c9596424fda695d559bfe97149018c88bd-dirty",
+  "allocation_kernel_cuda": true,
+  "gpu_model": "NVIDIA A100-PCIE-40GB",
+  "kernel_profile": {
+    "kernel_events_by_provider": {
+      "CUDAExecutionProvider": 4,
+      "CPUExecutionProvider": 4
+    },
+    "gpu_kernel_observed": true,
+    "raw_profile_file": "infergrid-cuda-profile_2026-12-06_20-54-49_679.json"
+  }
+}

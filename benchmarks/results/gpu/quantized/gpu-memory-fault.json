@@ -1,0 +1,9 @@
+{
+  "fault": "oversized CUDA allocation",
+  "expected_oom_observed": true,
+  "device_healthy_after_fault": true,
+  "total_bytes": 42404806656,
+  "free_bytes_before": 41959292928,
+  "scope": "Runtime OOM then CUDA health check; no worker recovery claim",
+  "passed": true
+}

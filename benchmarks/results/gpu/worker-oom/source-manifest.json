@@ -1,0 +1,178 @@
+{
+  "executed_archive_sha256": "7c92114d60c9677e96f5471049386fe6c742b05b7aeb902f623a005d2e863d7b",
+  "clean_source_zip_sha256": "b612c29f02390d05045f5ab8c4cb7820b6a463d62715c480fbdd8296c28372ad",
+  "files": [
+    {
+      "path": "pyproject.toml",
+      "sha256": "80fe0dfd125d52090034947671b9074efe51cc7a33635eb0efa7abe6eb8a10b6"
+    },
+    {
+      "path": "scripts/amarel/backport_transformers_import.py",
+      "sha256": "5b5a540b9ab8baa8f19507fc2c0b876aa1d83ceab3513ffd83d2d757e4db5b76"
+    },
+    {
+      "path": "scripts/amarel/submit.py",
+      "sha256": "6ee7b44885721934daad094a2a16dfae4943aa88dc931674bee88e731a208e18"
+    },
+    {
+      "path": "scripts/amarel/watch_status.py",
+      "sha256": "098302bfc48931d26f6201c1aaa3939ff90528e6b16ae852a111bb158df51439"
+    },
+    {
+      "path": "scripts/cpu_experiments.py",
+      "sha256": "a235ace8fcc475271c53ea7855855ca1d6b8d5ca627cc36f466ae19f6e5706a6"
+    },
+    {
+      "path": "scripts/fault_experiments.py",
+      "sha256": "e80ad70fa0c21b2b80fb973d77d01ac904adf10689157bfe1a263488710be032"
+    },
+    {
+      "path": "scripts/generate_proto.py",
+      "sha256": "2fe69459c69532bb4c01567991c4a2eccecc2a0683db282c5ab9dc85b4751b3f"
+    },
+    {
+      "path": "scripts/gpu_experiment.py",
+      "sha256": "52347ffcaf5000cc228084c93a82a193e331d10287cf61a806f895ac720d9dd0"
+    },
+    {
+      "path": "scripts/gpu_memory_fault.py",
+      "sha256": "e94dba531f8594a331d145a146cb8c2e4ea3f21a3073e47ea9ba751a4401b01d"
+    },
+    {
+      "path": "scripts/gpu_worker_fault.py",
+      "sha256": "a4df8dd22b683c0e9fbce41ebff4f96d91713176f1a84b70ed47254d7c35b592"
+    },
+    {
+      "path": "scripts/ha_validate.py",
+      "sha256": "c843a11073da85e4dc7ab46278e82707ac73719df28a2bdbcb082eff196e02ae"
+    },
+    {
+      "path": "scripts/kubernetes/gpu_validate.py",
+      "sha256": "4a84cf920e04d8827d5193aedf0dde3b7279ad0269418f3a36bf2ea52c10de11"
+    },
+    {
+      "path": "scripts/kubernetes/smoke.py",
+      "sha256": "5405aa0baef09864fb5a39ee8faf1509707dc6a8599c82b639fe8fcd002b6f22"
+    },
+    {
+      "path": "scripts/llm_experiment.py",
+      "sha256": "d97e967abf104867c3b7bc8cea3e5bb08a53dafb58c06cac83300da3cbf2b9c4"
+    },
+    {
+      "path": "scripts/metrics_validate.py",
+      "sha256": "8b6f94d9041bc2f230ebc9d8400fe280802f6287d649ddb2131d850edbd9f3e2"
+    },
+    {
+      "path": "scripts/multi_gpu_experiment.py",
+      "sha256": "1decb2703a1538734552c2c95615c6aa59e8c9e91c4996fd86ababf42e47d182"
+    },
+    {
+      "path": "scripts/prepare_models.py",
+      "sha256": "bd9a1b64e205477a65ff7efeb81537acbf365270d4ab4904dc31d06d4594ad2e"
+    },
+    {
+      "path": "scripts/render_evidence.py",
+      "sha256": "f35101e0b132ff8bd456130399e3d16d15582047d525fef91c463b81e35216ef"
+    },
+    {
+      "path": "scripts/render_results.py",
+      "sha256": "069ac739a27a46b854350a4ca852f4d3544114ddc5efc9522edfcb11ec77e2cf"
+    },
+    {
+      "path": "scripts/scheduler_experiment.py",
+      "sha256": "b3061f89d2e0e5e8fa0c88be62132093138ca21d441c6c240e3eef82104f15ad"
+    },
+    {
+      "path": "scripts/validate_docs.py",
+      "sha256": "e98a14150f67108a1df474074e1d1446ccae8062ca1ef08b1fd96f2f91efea96"
+    },
+    {
+      "path": "src/infergrid/__init__.py",
+      "sha256": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef"
+    },
+    {
+      "path": "src/infergrid/api.py",
+      "sha256": "62d50faba13dcbbfaa4c51f299b47ffde046944fffd1c1fce02315598e6aa15c"
+    },
+    {
+      "path": "src/infergrid/artifacts.py",
+      "sha256": "c04eb45af7c99fdb6267e4754e184f41e11ef1a7b4663d73f9c0d9be54ab21ba"
+    },
+    {
+      "path": "src/infergrid/batching.py",
+      "sha256": "e44a65bd4ad1aa33de6b8eab917b454c9b93a74dbdedd200bb5de6013d0ac99b"
+    },
+    {
+      "path": "src/infergrid/benchmarks.py",
+      "sha256": "4df2ceddac4052dd726ade5ae6d30b66250b985cc40d1a7573b21081c23868f9"
+    },
+    {
+      "path": "src/infergrid/cli.py",
+      "sha256": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c"
+    },
+    {
+      "path": "src/infergrid/compression.py",
+      "sha256": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1"
+    },
+    {
+      "path": "src/infergrid/contracts.py",
+      "sha256": "e3d9a436dbb85b27f3d1557674b760d5c08d81dcdc367a31b63d3494affae90d"
+    },
+    {
+      "path": "src/infergrid/database.py",
+      "sha256": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4"
+    },
+    {
+      "path": "src/infergrid/inventory.py",
+      "sha256": "7ac8730d159d34733387751a3c542e2c58d5a24c391b0fa550613104c5db56e8"
+    },
+    {
+      "path": "src/infergrid/metrics.py",
+      "sha256": "7dd4c03be45c912bd9ea0b10daec308cb940d6dedd9a67c5db085158dcd1dabb"
+    },
+    {
+      "path": "src/infergrid/postgres.py",
+      "sha256": "27d17e94a06b106406a13c85e0d687a4de3fa9f62e185f87b7f0ee77630529c0"
+    },
+    {
+      "path": "src/infergrid/proto/__init__.py",
+      "sha256": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78"
+    },
+    {
+      "path": "src/infergrid/proto/control_pb2.py",
+      "sha256": "a3120ded11ddfbdc43df87e87d95948e80b849303e28d1837c484014567dfd53"
+    },
+    {
+      "path": "src/infergrid/proto/control_pb2_grpc.py",
+      "sha256": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30"
+    },
+    {
+      "path": "src/infergrid/runtime_process.py",
+      "sha256": "517fff7fcdb4c000edb4df7db4a76a28c48821131afb9f61bdd1a0089261b9a7"
+    },
+    {
+      "path": "src/infergrid/runtimes.py",
+      "sha256": "566c6a8a6e672e7d916a5a1ee9d9a2c6805daf2703a66da35b3a71e1f9264157"
+    },
+    {
+      "path": "src/infergrid/security.py",
+      "sha256": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba"
+    },
+    {
+      "path": "src/infergrid/store.py",
+      "sha256": "709146da4ebdef96ccc313f2d0f73685f719316f623bf7b1237caeb83d09d36d"
+    },
+    {
+      "path": "src/infergrid/transport.py",
+      "sha256": "7e59c30397ecd9f915641b32331999af528fee86ef71d5eea3ab3be72e571a71"
+    },
+    {
+      "path": "src/infergrid/worker.py",
+      "sha256": "66eea997e08356975e32f759908209bedb07b3f079ec4bef4aabcdf58a29cd2c"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "ed1082c6ee640c6621ab545972b419b69d3c6b2dddd7e85a9822d64a34f47dba"
+    }
+  ]
+}

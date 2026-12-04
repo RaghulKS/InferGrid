@@ -1,0 +1,6 @@
+{
+  "recorded_at": "2026-12-07T01:25:47.353839+00:00",
+  "status": "aborted",
+  "reason": "Restricted Windows process/loopback sandbox prevented service readiness; partial model evaluation retained. Real service measurements are in run-1 and constrained edge.",
+  "service_experiments_completed": 0
+}

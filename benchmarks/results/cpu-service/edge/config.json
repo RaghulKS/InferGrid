@@ -1,0 +1,17 @@
+{
+  "requests": 32,
+  "repetitions": 1,
+  "concurrency": 4,
+  "workers": [
+    1
+  ],
+  "policies": [
+    "locality"
+  ],
+  "arrival_rates": [
+    5.0
+  ],
+  "seed": 42,
+  "ort_threads": 1,
+  "edge_only": true
+}

@@ -1,0 +1,224 @@
+{
+  "rule_files": [
+    "alerts.yaml"
+  ],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "name": "real CPU values and optional external GPU trace on synthetic virtual time",
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"infergrid-control\"}",
+          "values": "0+0x10"
+        },
+        {
+          "series": "infergrid_workers{state=\"unavailable\"}",
+          "values": "1.0+0x10"
+        },
+        {
+          "series": "infergrid_jobs{state=\"queued\"}",
+          "values": "101.0+0x10"
+        },
+        {
+          "series": "infergrid_job_completions_total{outcome=\"succeeded\"}",
+          "values": "0 18.0+0x9"
+        },
+        {
+          "series": "infergrid_job_completions_total{outcome=\"failed\"}",
+          "values": "0 8.0+0x9"
+        },
+        {
+          "series": "infergrid_job_completions_total{outcome=\"expired\"}",
+          "values": "0 1.0+0x9"
+        },
+        {
+          "series": "infergrid_job_completions_total{outcome=\"cancelled\"}",
+          "values": "0 112.0+0x9"
+        },
+        {
+          "series": "infergrid_lease_expirations_total",
+          "values": "0 13.0+0x9"
+        },
+        {
+          "series": "infergrid_model_load_failures_total",
+          "values": "0 8.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"+Inf\"}",
+          "values": "0 18.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.005\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.01\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.025\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.05\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.075\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.1\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.25\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.5\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"0.75\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"1.0\"}",
+          "values": "0 0.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"10.0\"}",
+          "values": "0 17.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"2.5\"}",
+          "values": "0 16.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"5.0\"}",
+          "values": "0 16.0+0x9"
+        },
+        {
+          "series": "infergrid_job_duration_seconds_bucket{le=\"7.5\"}",
+          "values": "0 16.0+0x9"
+        },
+        {
+          "series": "infergrid_gpu_memory_used_bytes",
+          "values": "15569780736.0+0x10"
+        },
+        {
+          "series": "infergrid_gpu_memory_free_bytes",
+          "values": "27379892224.0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridControlUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "critical",
+                "job": "infergrid-control"
+              },
+              "exp_annotations": {
+                "summary": "InferGrid control plane cannot be scraped"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridWorkersUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "One or more workers stopped heartbeating"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridQueuePressure",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Development queue has over 100 waiting jobs"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridErrorRate",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Request failure rate exceeds development threshold"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridTailLatency",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "P99 job duration exceeds five seconds"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridRecoveryPressure",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Repeated leases are expiring"
+              }
+            }
+          ]
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridGpuMemoryPressure",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "3m",
+          "alertname": "InferGridModelLoadFailures",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Repeated runtime model loading failures"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 # Limits and unverified scope
 
-- Single control plane, SQLite/local disk, no automatic leader failover or replicated store.
-  State survives process/pod restart with its volume, not loss of that volume.
+- SQLite/local-disk mode remains a single controller and volume. Optional PostgreSQL
+  mode has two-controller/synchronous-replica failure evidence; database promotion
+  requires fencing and operator action. It has no automatic database election or SLO.
 - No multi-tenant isolation, per-client authorization, user billing or public upload service.
   Control-plane participants share one administrative trust domain.
 - Small, conservative GPU memory estimates and one cached tensor model per worker.
@@ -21,7 +22,11 @@
 - GPU SLURM and CPU Kubernetes evidence are separate unless an actual tunnel-integrated run
   is recorded. GPU Kubernetes profiles alone do not validate GPU pods.
 - Short controlled experiments do not establish long-term availability, SLOs or scaling gains.
-  No hardware embedded-edge, multi-GPU, pruning or quantized-vLLM result is claimed absent evidence.
+  A CPU-constrained container is not embedded hardware. Multi-GPU remains pending;
+  pruning and large physical fleets remain unvalidated. GPTQ has a small pinned
+  public-corpus likelihood comparison; it does not establish general task quality.
+- Amarel's executed container-network prerequisite check was explicitly denied by
+  administrator policy. GPU Kubernetes remains open; see amarel-kubernetes.md.
 - CLI focuses on supported operations; it does not implement every illustrative command in
   the initial brief. See `infergrid --help` for actual syntax.
 - The tested vLLM environment needs a pinned upstream metadata-import backport to

@@ -1,0 +1,9 @@
+{
+  "name": "sklearn.datasets.load_iris",
+  "content_sha256": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+  "test_sha256": "22e0a7d349c0d1f73e1cc5e18a6fdb58cf03c679a32587cc07ca49fb348234b4",
+  "seed": 42,
+  "train_samples": 120,
+  "test_samples": 30,
+  "license": "CC-BY-4.0"
+}

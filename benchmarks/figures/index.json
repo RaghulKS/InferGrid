@@ -1,0 +1,217 @@
+{
+  "rendered_at": "2026-12-07T02:05:30.746179+00:00",
+  "topics": [
+    {
+      "id": 1,
+      "title": "Throughput versus concurrency",
+      "figures": [
+        "cpu-throughput-tail.svg",
+        "gpu-vllm.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 2,
+      "title": "P50/P95/P99 versus observed offered load",
+      "figures": [
+        "../results/cpu-service/figures/cpu-offered-load.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 3,
+      "title": "Dynamic batching throughput",
+      "figures": [
+        "gpu-dynamic-batching.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 4,
+      "title": "Dynamic batching tail latency",
+      "figures": [
+        "gpu-dynamic-batching.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 5,
+      "title": "Queue wait versus arrival rate",
+      "figures": [
+        "../results/cpu-service/figures/cpu-overload-queue.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 6,
+      "title": "Scheduling policies",
+      "figures": [
+        "../results/cpu-service/figures/cpu-policies.svg",
+        "logical-fleet-scheduler.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 7,
+      "title": "Actual CPU-worker scaling",
+      "figures": [
+        "../results/cpu-service/figures/cpu-worker-scaling.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 8,
+      "title": "Actual GPU utilization",
+      "figures": [
+        "gpu-telemetry.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 9,
+      "title": "Actual GPU device memory",
+      "figures": [
+        "gpu-telemetry.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 10,
+      "title": "Quantized versus unquantized performance",
+      "figures": [
+        "cpu-quantization.svg",
+        "vllm-quantization.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 11,
+      "title": "ONNX artifact sizes",
+      "figures": [
+        "cpu-quantization.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 12,
+      "title": "Compression numerical/task quality",
+      "figures": [
+        "cpu-quantization.svg",
+        "vllm-quantization-quality-memory.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 13,
+      "title": "Cold versus warm runtime",
+      "figures": [
+        "../results/cpu-service/figures/cpu-cold-warm.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 14,
+      "title": "Time to first content",
+      "figures": [
+        "gpu-vllm.svg",
+        "vllm-quantization.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 15,
+      "title": "Output tokens per second",
+      "figures": [
+        "gpu-vllm.svg",
+        "vllm-quantization.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 16,
+      "title": "Failure detection and recovery",
+      "figures": [
+        "fault-recovery-times.svg",
+        "ha-failover.svg",
+        "gpu-worker-oom.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 17,
+      "title": "Job success during faults",
+      "figures": [
+        "fault-job-outcomes.svg",
+        "gpu-worker-oom.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 18,
+      "title": "Overload outcomes",
+      "figures": [
+        "../results/cpu-service/figures/cpu-offered-load.svg"
+      ],
+      "available": true
+    },
+    {
+      "id": 19,
+      "title": "Heterogeneous logical resources (SIMULATED)",
+      "figures": [
+        "logical-fleet-resources.svg",
+        "logical-fleet-heterogeneity.svg"
+      ],
+      "available": true
+    }
+  ],
+  "input_sha256": {
+    "cpu/evaluation.json": "7c6067259231c08536a9be7e7b15fbf16889d15e04203a963e4102f01881ef47",
+    "gpu/vllm.json": "50510b165df2158ac07104417722b91e6427182efda22a3937eb156f3749446d",
+    "gpu/onnx.json": "263773b09419a0550371ce93f1c2fbcd6903bdc11c5e82262bd2f4c899cda12d",
+    "read-concurrency/batch-1-concurrency-1/summary.json": "fd27a937ddfc2b0b2fcaa5c6691040368df9f7ce8a25ab0d0ba59d3ba0204233",
+    "read-concurrency/batch-1-concurrency-16/summary.json": "95990b38678aa6c7301eeda85b09a691e0f31820d4efc840abd59677ff13bde9",
+    "read-concurrency/batch-1-concurrency-8/summary.json": "d7e4b8e8756bef7a62a79c69621ce4c252678687213c37c0063f530a9bf897b7",
+    "read-concurrency/batch-8-concurrency-1/summary.json": "8099dffd8b27dd9783498f231bdb79058c389a3e0c1cb970db0b102093cfd1a0",
+    "read-concurrency/batch-8-concurrency-16/summary.json": "09b263681647097f8b6a702dcdf7b5a7ad52be3e7c2ad7b538438aeec97052a1",
+    "read-concurrency/batch-8-concurrency-8/summary.json": "5faf465edc95ad79f42fd0072eafa878c92cf422ef7e9c1b7680d59406cf1f35",
+    "cpu-service/edge/analysis.json": "a997ef0fddf9b4b47bbc6c1b77b56055ec3d67eb8d52992eef9d01a99515e881",
+    "cpu-service/final-pipeline-smoke/analysis.json": "74fcbc940c99865321f1868798f01590abfefd3e59beff271f2169dbc56078b4",
+    "cpu-service/low-load/analysis.json": "687c6999b29579b36c72a15d29c1fdc71dba737eaf1aa703b509dfa138743596",
+    "cpu-service/run-1/analysis.json": "98e314da92de62b1a5f75d2ed175e4260d7584c569360613935fdf8df16c9a89",
+    "gpu/quantized/comparison.json": "9c05d0baa4f3f0269545bc28e808d8be5420b8a2f51af7461a95038be23973fa",
+    "gpu/quantized/fp16.json": "e805bd5f5d345c55200cdd9ebdf813e1f3a06e71f06933101220f6302f209483",
+    "gpu/quantized/gptq.json": "4f52ea6ac913df93807ae1ea6a87bcf9b30dc10a1ecb7050c6ca02d245045d13",
+    "faults/bounded_cpu_memory_pressure.json": "80aa625fa3d1bf97ced593088a63ab3a9c0a4857658b731bc758a2e73c598402",
+    "faults/busy_drain.json": "5a34e111aed9ad2da18ad2b80ee88aabd7b551db78fc1732ab1cda483fdd2da9",
+    "faults/control_restart.json": "b51036a39061ae3dafc2a2b1c4be9d789550729fd7867e1746354ccf452c4c32",
+    "faults/corrupt_artifact.json": "3e865f9558e3444ce72424bb8c2b4ed829232a2f6d8536d499b18335fd4dd059",
+    "faults/duplicate_idempotency.json": "fb66f9efe93ae7b1796009d62d0749b45516c91f8851a20aabc0fc38680e7d9e",
+    "faults/environment.json": "c32c423a5d092f6268ce1d32fac4e8f77609dbf4a5f62d13c2267144acf1750e",
+    "faults/execution_timeout.json": "6b4f7fbfae1e3c31eeafae0147654e2914b93c7ec9d29984d8d0098c5190c09c",
+    "faults/fleet_loss.json": "ba421ce838fb596dd934f85a65cb93863a42e62213204466c211dd1e11bca9ee",
+    "faults/heartbeat_loss.json": "3df36b9cfb25dbba90a92b1ce8c3b65dfda2294fe32fd8192ca601f51129e949",
+    "faults/malformed_request.json": "67238feafcc1ecef44e34cf83e47185211add7afcdd86bf09f46b270fc2196fe",
+    "faults/model_load_failure.json": "fa9600d3623dd8fab149c9bb9529f0caedd72c0e82616d0dce8f1b878550bcbd",
+    "faults/partition_rejoin.json": "b7d692a478c77a98dbdd418d5b48ee086f1457a7218d1361a52e27ed248b3933",
+    "faults/queue_overload.json": "3dffd36c4be7f301b06aa7d4e238e18ddf189dc1242a15d75eec81722e06111e",
+    "faults/runtime_failure.json": "bbf9e74d6688eb72df394d8f9c5529e864b36ee594337d50fa604c93fcfec2db",
+    "faults/stale_publication.json": "24aeeb6e58e81d0a57550938edd3823b1102f582d1b84f1c7faa88abb64f4502",
+    "faults/store_write_lock.json": "f1eff956119f8e1813386d375d1fd12deabac4b8c983290fd5300075030066e3",
+    "faults/summary.json": "955d75b2c445df83e27b0c3afc5d3ddabc39376d386935fbbdebccf488b39a9f",
+    "faults/unavailable_provider.json": "29ba785dd7eb922ea30172a5d079830004d5ddb1039a39819aa779b0188af5d2",
+    "faults/worker_death.json": "6f59e40f852f28db8ebbd3bcf0627a005b5d6ea34cdf5b42bb1be67564aeef36",
+    "ha/summary.json": "6ddded3b8355aa527eb427308cfe22138df831e091c48fb1868126f33144b585",
+    "gpu/worker-oom/gpu-worker-oom.json": "92349f887e4f15d2aee0545bffa5d1b0e778f9038e2a76d4f78f6dd7ce28d196",
+    "logical-fleet/suite.json": "00eacaff26880c29a200577e36fba8c312271c499869635f2fecd797e82b50e9"
+  },
+  "renderer_sha256": "586c409c63671ecba3559cdd9b92fe3646b3ca5e07ea713376b340afca6a38db",
+  "tool_versions": {
+    "python": "3.13.15",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "limits": [
+    "Missing result files produce no placeholder data.",
+    "Simulation is labeled separately from observed hardware execution."
+  ]
+}

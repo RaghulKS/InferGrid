@@ -1,0 +1,18 @@
+{
+  "execution": "Owned CPU Slurm allocation on Amarel; installed Apptainer only",
+  "apptainer_version": "1.5.5-1.el9",
+  "user_namespace_probe_exit": 0,
+  "fakeroot_probe_exit": 255,
+  "network_probe_exit": 255,
+  "network_error": "network requires root or a suid installation with /etc/subuid --fakeroot; non-root users can only use --network=none unless permitted by the administrator",
+  "fakeroot_image_error": "Alpine could not load the host fakeroot helper shared libraries; this image-specific issue does not explain or remove the separate network policy denial.",
+  "subuid_and_subgid_configured": false,
+  "cgroup_layout": "hybrid v1/v2; no delegated writable user hierarchy observed",
+  "gpu_kubernetes_executed": false,
+  "shared_host_configuration_changed": false,
+  "status": "blocked on administrator-supported Kubernetes/container networking resources",
+  "limits": [
+    "This proves the tested supported paths are unavailable to this account; it is not a proof about every possible custom runtime.",
+    "No root installation, host cgroup changes, CNI changes or privilege workarounds attempted."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-07T01:21:55.856915+00:00",
+    "commit": "unavailable",
+    "dirty_tree": null,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "cpu_count": 12,
+    "python": "3.12.16",
+    "versions": {
+      "numpy": "2.5.5",
+      "httpx": "0.29.0",
+      "grpcio": "1.86.0",
+      "fastapi": "0.165.2",
+      "psutil": "7.2.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "scikit-learn": "1.9.1"
+    },
+    "source_files_sha256": {},
+    "source_sha256": null
+  },
+  "config": {
+    "requests": 32,
+    "repetitions": 1,
+    "concurrency": 4,
+    "workers": [
+      1
+    ],
+    "policies": [
+      "locality"
+    ],
+    "arrival_rates": [
+      5.0
+    ],
+    "seed": 42,
+    "ort_threads": 1,
+    "edge_only": true
+  },
+  "dataset": {
+    "name": "sklearn.datasets.load_iris",
+    "content_sha256": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+    "test_sha256": "22e0a7d349c0d1f73e1cc5e18a6fdb58cf03c679a32587cc07ca49fb348234b4",
+    "seed": 42,
+    "train_samples": 120,
+    "test_samples": 30,
+    "license": "CC-BY-4.0"
+  },
+  "constraints_after_run": {
+    "ort_threads": "1",
+    "cpu_count": 12,
+    "memory.max": "536870912",
+    "memory.current": "346275840",
+    "memory.peak": "536875008",
+    "cpu.max": "100000 100000"
+  },
+  "experiments": [
+    {
+      "name": "edge-service",
+      "summary": {
+        "requests": 32,
+        "succeeded": 32,
+        "failed": 0,
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 52.59050352200029,
+        "throughput_rps": 0.6084748739211705,
+        "achieved_request_rate": 0.6084748739211705,
+        "offered_request_rate": 107793.1044049978,
+        "latency_s": {
+          "50": 6.278811463498641,
+          "90": 8.248401943100362,
+          "95": 8.717722650998985,
+          "99": 9.677284403219911
+        },
+        "mean_latency_s": 6.3667882575621775,
+        "max_latency_s": 10.04726182000013,
+        "tail_estimate_warning": true
+      },
+      "queue_wait_s": {
+        "50": 4.551318526268005,
+        "95": 6.745463252067566,
+        "99": 7.4172141122818
+      },
+      "placement": {
+        "cpu-0": 32
+      },
+      "workers": 1,
+      "policy": "locality"
+    }
+  ],
+  "physical_gpus": 0,
+  "limitations": [
+    "Shared CPU host and tiny Iris models; actual service overhead, no GPU measurements.",
+    "Short runs and small tails; no production SLO or scaling speedup is presumed.",
+    "Capacity one, no batching; model switches include actual process initialization.",
+    "CPU/memory samples include child processes; RSS can double-count shared pages.",
+    "No simulated inference delays. Offered load is bounded by client concurrency."
+  ]
+}

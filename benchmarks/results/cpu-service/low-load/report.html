@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>InferGrid measured evidence</title>
+    <style>body{font:16px system-ui;max-width:1200px;margin:40px auto;color:#17252a}
+    table{border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ccc}
+    svg{max-width:100%;overflow:visible}code{background:#eee}</style>
+    <h1>InferGrid measured evidence</h1><p>Raw request samples accompany every summary.
+    Results below are actual CPU/service experiments. Short-run P99 estimates are uncertain;
+    no physical GPU, production availability, or performance improvement is inferred.</p>
+    <h2>Successful throughput (requests/second)</h2>
+    <svg role="img" aria-label="Measured request throughput by configuration" width="1100"
+    height="50"><text x="0" y="20">overload-1\summary.json</text><rect x="350" y="5" height="20" width="2.1" fill="#196b80"/></svg><table><tr><th>Experiment</th>
+    <th>Concurrency</th><th>Batch cap</th><th>RPS</th><th>P50 seconds</th><th>P95 seconds</th>
+    <th>P99 seconds</th><th>Unsuccessful</th></tr><tr><td>overload-1\summary.json</td><td>16</td><td>1</td><td>1.0441147282533525</td><td>0.23513074999209493</td><td>0.34064202493755147</td><td>0.39097200505202634</td><td>0</td></tr></table>
+    <p>Provenance: each summary JSON.
+    Tensor batching is application-level; vLLM continuous batching is runtime-provided.</p>

@@ -1,0 +1,128 @@
+{
+  "experiment": "Qwen0.5B FP16 versus published GPTQ-Int8 weights",
+  "quality_gate": {
+    "max_perplexity_ratio": 1.15,
+    "observed_ratio": 1.0043203175816784,
+    "passed": true
+  },
+  "files": {
+    "fp16.json": "e805bd5f5d345c55200cdd9ebdf813e1f3a06e71f06933101220f6302f209483",
+    "gptq.json": "4f52ea6ac913df93807ae1ea6a87bcf9b30dc10a1ecb7050c6ca02d245045d13",
+    "gpu-memory-fault.json": "1181866c12fb7b5e5fda374f78b6e0712093742a97eed489f5793cf4e9129c42"
+  },
+  "results": [
+    {
+      "precision": "fp16",
+      "startup_seconds": 117.66467305202968,
+      "perplexity": 100.02914732508265,
+      "peak_device_memory_bytes": 15695609856,
+      "suites": [
+        {
+          "concurrency": 1,
+          "output_tokens_per_second": 90.52940601539262,
+          "latency_seconds": {
+            "p50": 0.7031194850569591,
+            "p95": 0.7091002360102721,
+            "p99": 0.7642135483189486
+          },
+          "ttft_seconds": {
+            "p50": 0.025700490921735764,
+            "p95": 0.027752551005687562,
+            "p99": 0.08432541450951245
+          },
+          "failed_requests": 0
+        },
+        {
+          "concurrency": 4,
+          "output_tokens_per_second": 320.0909491077079,
+          "latency_seconds": {
+            "p50": 0.7982754624681547,
+            "p95": 0.8195191535865888,
+            "p99": 0.8200287899235263
+          },
+          "ttft_seconds": {
+            "p50": 0.0400330905104056,
+            "p95": 0.07806257625343278,
+            "p99": 0.07896227205172181
+          },
+          "failed_requests": 0
+        },
+        {
+          "concurrency": 8,
+          "output_tokens_per_second": 641.6082874102731,
+          "latency_seconds": {
+            "p50": 0.7888968320330605,
+            "p95": 0.8096460809581913,
+            "p99": 0.8108853454189375
+          },
+          "ttft_seconds": {
+            "p50": 0.03941802948247641,
+            "p95": 0.05459462733706459,
+            "p99": 0.05569489441113547
+          },
+          "failed_requests": 0
+        }
+      ]
+    },
+    {
+      "precision": "gptq",
+      "startup_seconds": 55.39918132615276,
+      "perplexity": 100.4613050089515,
+      "peak_device_memory_bytes": 15672541184,
+      "suites": [
+        {
+          "concurrency": 1,
+          "output_tokens_per_second": 64.85121853904224,
+          "latency_seconds": {
+            "p50": 0.9882805525558069,
+            "p95": 0.994359445036389,
+            "p99": 1.0146990218851715
+          },
+          "ttft_seconds": {
+            "p50": 0.03394057950936258,
+            "p95": 0.036571679112967104,
+            "p99": 0.06768155311467125
+          },
+          "failed_requests": 0
+        },
+        {
+          "concurrency": 4,
+          "output_tokens_per_second": 250.86098953761746,
+          "latency_seconds": {
+            "p50": 1.016301041468978,
+            "p95": 1.0269657017546705,
+            "p99": 1.0270708925649523
+          },
+          "ttft_seconds": {
+            "p50": 0.04951727483421564,
+            "p95": 0.05165510030928999,
+            "p99": 0.05247869090177119
+          },
+          "failed_requests": 0
+        },
+        {
+          "concurrency": 8,
+          "output_tokens_per_second": 491.2016021746583,
+          "latency_seconds": {
+            "p50": 1.0350096890470013,
+            "p95": 1.052435358450748,
+            "p99": 1.0527363446191884
+          },
+          "ttft_seconds": {
+            "p50": 0.04383619490545243,
+            "p95": 0.0693165112985298,
+            "p99": 0.07043096884852275
+          },
+          "failed_requests": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Small public drama likelihood probe, no general task-accuracy claim.",
+    "Quantized weights were downloaded, not quantized locally.",
+    "Sequential runs on one allocated A100; runtime cache warmup/order may affect startup.",
+    "GPU memory utilization0.35 reserves comparable KV pools; device-used memory is not weight-only size.",
+    "24 requests per concurrency point; tail estimates uncertain."
+  ]
+}
