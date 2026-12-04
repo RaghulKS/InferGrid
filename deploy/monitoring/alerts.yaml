@@ -17,7 +17,7 @@ groups:
         labels: {severity: warning}
         annotations: {summary: "Development queue has over 100 waiting jobs"}
       - alert: InferGridErrorRate
-        expr: sum(rate(infergrid_requests_total{outcome="failed"}[5m])) / clamp_min(sum(rate(infergrid_requests_total[5m])), 0.001) > 0.05
+        expr: sum(rate(infergrid_job_completions_total{outcome=~"failed|expired"}[5m])) / clamp_min(sum(rate(infergrid_job_completions_total[5m])), 0.001) > 0.05
         for: 2m
         labels: {severity: warning}
         annotations: {summary: "Request failure rate exceeds development threshold"}

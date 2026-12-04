@@ -6,7 +6,7 @@
     "infergrid"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -108,6 +108,228 @@
           "refId": "A",
           "expr": "infergrid_jobs{state=\"running\"}",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Host CPU utilization",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_cpu_utilization_ratio",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Worker supervisor RSS bytes",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_worker_process_rss_bytes",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Allocation-aware available RAM",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_ram_available_bytes",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Runtime temporary disk free bytes",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_runtime_disk_free_bytes",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Loaded model cache entries",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "infergrid_loaded_models",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Worker state transitions",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(infergrid_worker_transitions_total[5m])) by (transition)",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
         }
       ],
       "fieldConfig": {

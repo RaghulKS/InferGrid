@@ -6,7 +6,7 @@
     "infergrid"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -18,7 +18,7 @@
       "id": 1,
       "type": "timeseries",
       "title": "Used memory (bytes)",
-      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "description": "Allocation-visible GPU observations only; absent devices are filtered, not represented as measured zero.",
       "datasource": {
         "type": "prometheus",
         "uid": "infergrid-prometheus"
@@ -32,7 +32,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "infergrid_gpu_memory_used_bytes",
+          "expr": "(infergrid_gpu_memory_used_bytes) and on(job,instance) ((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes) > 0)",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
         }
       ],
@@ -55,7 +55,7 @@
       "id": 2,
       "type": "timeseries",
       "title": "Total memory (bytes)",
-      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "description": "Allocation-visible GPU observations only; absent devices are filtered, not represented as measured zero.",
       "datasource": {
         "type": "prometheus",
         "uid": "infergrid-prometheus"
@@ -69,7 +69,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "(infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes)",
+          "expr": "((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes)) and on(job,instance) ((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes) > 0)",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
         }
       ],
@@ -92,7 +92,7 @@
       "id": 3,
       "type": "timeseries",
       "title": "GPU utilization (percent)",
-      "description": "Measured data only. An empty panel means no matching observations have been exported.",
+      "description": "Allocation-visible GPU observations only; absent devices are filtered, not represented as measured zero.",
       "datasource": {
         "type": "prometheus",
         "uid": "infergrid-prometheus"
@@ -106,8 +106,82 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "(100 * infergrid_gpu_utilization_ratio)",
+          "expr": "((100 * infergrid_gpu_utilization_ratio)) and on(job,instance) ((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes) > 0)",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Allocated GPU temperature C",
+      "description": "Allocation-visible GPU observations only; absent devices are filtered, not represented as measured zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(infergrid_gpu_temperature_celsius) and on(job,instance) ((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes) > 0)",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Allocated GPU power watts",
+      "description": "Allocation-visible GPU observations only; absent devices are filtered, not represented as measured zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(infergrid_gpu_power_watts) and on(job,instance) ((infergrid_gpu_memory_used_bytes + infergrid_gpu_memory_free_bytes) > 0)",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
         }
       ],
       "fieldConfig": {

@@ -5,6 +5,12 @@ metadata:
 spec:
   template:
     spec:
+      initContainers:
+        - name: prepare-artifact
+          command: [python, /app/scripts/prepare_models.py, --output, /artifacts, --repetitions, "10"]
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "2", memory: 2Gi}
       nodeSelector:
         nvidia.com/gpu.present: "true"
       tolerations:

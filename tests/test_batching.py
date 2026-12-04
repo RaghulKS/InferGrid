@@ -85,3 +85,20 @@ async def test_expiration_during_execution_drops_result():
         await batcher.submit({"value": 1}, time.monotonic() + 0.005)
     await batcher.close()
     assert runtime.closed
+
+
+async def test_batch_row_budget_splits_large_requests_without_losing_association():
+    runtime = Runtime()
+    batcher = DynamicBatcher(runtime, max_size=128, wait_ms=20, capacity=128)
+    try:
+        results = await asyncio.gather(
+            *[
+                batcher.submit({"value": i, "inputs": [[1]] * 256}, time.monotonic() + 5)
+                for i in range(128)
+            ]
+        )
+        assert [r["value"] for r in results] == [i * 2 for i in range(128)]
+        assert len(runtime.batches) == 2
+        assert all(sum(len(p["inputs"]) for p in batch) <= 16384 for batch in runtime.batches)
+    finally:
+        await batcher.close()

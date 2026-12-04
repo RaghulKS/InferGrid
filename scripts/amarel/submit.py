@@ -16,9 +16,9 @@ def write_state(manifest: Path, state: dict) -> None:
 
 
 def submit(script: Path, manifest: Path, partition: str, minutes: int, gpus: int) -> str:
-    """Create a short GPU allocation without guessing partition or account names."""
-    if not script.is_file() or not 1 <= minutes <= 240 or not 1 <= gpus <= 2:
-        raise ValueError("need an existing script, 1..240 minutes, and 1..2 GPUs")
+    """Create a short owned allocation without guessing partition or account names."""
+    if not script.is_file() or not 1 <= minutes <= 240 or not 0 <= gpus <= 2:
+        raise ValueError("need an existing script, 1..240 minutes, and 0..2 GPUs")
     if not partition or not all(c.isascii() and (c.isalnum() or c in "_-") for c in partition):
         raise ValueError("partition must be a discovered SLURM partition name")
     manifest.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,7 @@ def submit_locked(script: Path, manifest: Path, partition: str, minutes: int, gp
             f"--job-name={name}",
             f"--partition={partition}",
             f"--time={minutes}",
-            f"--gres=gpu:{gpus}",
+            *([f"--gres=gpu:{gpus}"] if gpus else []),
             "--cpus-per-task=4",
             "--mem=16G",
             f"--output={manifest.parent / (name + '-%j.log')}",

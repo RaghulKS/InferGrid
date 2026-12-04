@@ -16,6 +16,7 @@ import time
 from contextlib import suppress
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 import numpy as np
@@ -47,7 +48,7 @@ def public_inventory():
     }
 
 
-def prepare_snapshot(model: Path, revision: str, memory_mb: int):
+def prepare_snapshot(model: Path, revision: str, memory_mb: int, precision="fp16"):
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("INFERGRID_MODEL_REVISION must be the downloaded 40-character HF commit")
     model = model.resolve(strict=True)
@@ -55,6 +56,16 @@ def prepare_snapshot(model: Path, revision: str, memory_mb: int):
     config = json.loads((model / "config.json").read_text(encoding="utf-8"))
     if config.get("model_type") != "qwen2" or config.get("hidden_size") != 896:
         raise ValueError("local model is not the expected Qwen2.5-0.5B architecture")
+    quantization = config.get("quantization_config", {})
+    if (
+        precision not in {"fp16", "gptq"}
+        or (
+            precision == "gptq"
+            and (quantization.get("quant_method") != "gptq" or quantization.get("bits") != 8)
+        )
+        or (precision == "fp16" and quantization)
+    ):
+        raise ValueError("precision must match FP16 or GPTQ-Int8 snapshot configuration")
     files = []
     for path in sorted(model.rglob("*")):
         if not path.is_file() or ".cache" in path.relative_to(model).parts:
@@ -66,7 +77,7 @@ def prepare_snapshot(model: Path, revision: str, memory_mb: int):
         files.append(
             {"path": relative, "size_bytes": path.stat().st_size, "sha256": sha256_file(path)}
         )
-    path = root / "qwen.snapshot.json"
+    path = root / (model.name + ".snapshot.json")
     encoded = json.dumps({"model": SERVED_MODEL, "files": files}, sort_keys=True, indent=2)
     if path.exists() and path.read_text(encoding="utf-8") != encoded:
         raise ValueError("snapshot contents changed; use a new artifact root/version")
@@ -74,22 +85,29 @@ def prepare_snapshot(model: Path, revision: str, memory_mb: int):
     validate_snapshot(path, root)
     manifest = ModelManifest(
         id="qwen",
-        version=revision[:12] + "-fp16",
+        version=revision[:12] + "-" + precision,
         runtime="vllm",
         path=path.name,
         sha256=sha256_file(path),
         size_bytes=path.stat().st_size,
-        precision="fp16",
+        precision=precision,
         accelerator="cuda",
         memory_mb=memory_mb,
         license="Apache-2.0",
-        provenance=f"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/{revision}",
+        provenance=(
+            "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
+            + ("-GPTQ-Int8" if precision == "gptq" else "")
+            + f"/tree/{revision}"
+        ),
     )
-    (root / "qwen.manifest.json").write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+    (root / (model.name + ".manifest.json")).write_text(
+        manifest.model_dump_json(indent=2), encoding="utf-8"
+    )
     return root, manifest
 
 
 def server_command(python: Path, model: Path):
+    quantized = os.getenv("INFERGRID_LLM_PRECISION", "fp16") == "gptq"
     return [
         str(python),
         "-c",
@@ -102,7 +120,7 @@ def server_command(python: Path, model: Path):
         "--host",
         "127.0.0.1",
         "--port",
-        "18080",
+        str(urlparse(ENDPOINT).port),
         "--gpu-memory-utilization",
         "0.35",
         "--max-model-len",
@@ -118,7 +136,7 @@ def server_command(python: Path, model: Path):
         "--disable-prefix-caching",
         "--attention-backend",
         "FLASH_ATTN",
-    ]
+    ] + (["--quantization", "gptq_marlin"] if quantized else [])
 
 
 def vllm_interpreter():
@@ -251,6 +269,60 @@ async def stream_suite(headers, count):
     return suites
 
 
+def quality_suite(headers, corpus: Path):
+    """Small pinned public-corpus likelihood probe, not a task-accuracy benchmark."""
+    if not 1 <= corpus.stat().st_size <= 4_000_000:
+        raise ValueError("quality corpus must contain 1..4000000 bytes")
+    if sha256_file(corpus) != "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed":
+        raise ValueError("quality corpus does not match the pinned public corpus digest")
+    text = corpus.read_text(encoding="utf-8")
+    if len(text) < 32_000:
+        raise ValueError("quality corpus is too short for the fixed sample plan")
+    samples = []
+    with httpx.Client(base_url=ENDPOINT, headers=headers, timeout=60, trust_env=False) as client:
+        for index in range(16):
+            prompt = text[index * 2048 : index * 2048 + 384]
+            response = client.post(
+                "completions",
+                json={
+                    "model": SERVED_MODEL,
+                    "prompt": prompt,
+                    "max_tokens": 1,
+                    "temperature": 0,
+                    "seed": 42,
+                    "echo": True,
+                    "logprobs": 1,
+                },
+            )
+            response.raise_for_status()
+            choice = response.json()["choices"][0]
+            # Echo logprobs cover prompt plus generated output; exclude that last token.
+            values = choice["logprobs"]["token_logprobs"][:-1]
+            scored = [v for v in values if v is not None]
+            if len(scored) < 8 or not all(math.isfinite(v) and v <= 0 for v in scored):
+                raise ValueError("server did not return finite echoed prompt logprobs")
+            samples.append(
+                {
+                    "sample": index,
+                    "scored_tokens": len(scored),
+                    "negative_log_likelihood": -sum(scored),
+                    "raw_logprobs": values,
+                }
+            )
+    tokens = sum(row["scored_tokens"] for row in samples)
+    nll = sum(row["negative_log_likelihood"] for row in samples) / tokens
+    return {
+        "source": "https://github.com/karpathy/char-rnn/blob/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt",
+        "corpus_sha256": sha256_file(corpus),
+        "samples": samples,
+        "scored_tokens": tokens,
+        "mean_negative_log_likelihood": nll,
+        "perplexity": math.exp(nll),
+        "sample_plan": "16 contiguous 384-character excerpts, offsets i*2048; first token unscored",
+        "scope": "English public-domain drama likelihood proxy; no general task-accuracy claim",
+    }
+
+
 async def distributed_smoke(root, manifest, private):
     """Actual queue -> gRPC -> CUDA worker -> vLLM -> fenced result publication."""
     from infergrid.store import Store
@@ -326,6 +398,7 @@ async def distributed_smoke(root, manifest, private):
 
 
 def run(model, output, requests=24):
+    global ENDPOINT
     if not os.environ.get("SLURM_JOB_ID"):
         raise ValueError("requires an authorized InferGrid SLURM GPU allocation")
     if requests < 8 or requests > 10000:
@@ -335,9 +408,11 @@ def run(model, output, requests=24):
     hardware = public_inventory()
     memory_mb = math.ceil(hardware["gpus"][0]["total_bytes"] * 0.35 / 2**20)
     revision = os.environ.get("INFERGRID_MODEL_REVISION", "")
-    root, manifest = prepare_snapshot(model, revision, memory_mb)
+    precision = os.getenv("INFERGRID_LLM_PRECISION", "fp16")
+    root, manifest = prepare_snapshot(model, revision, memory_mb, precision)
     with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 18080))
+        probe.bind(("127.0.0.1", 0))
+        ENDPOINT = f"http://127.0.0.1:{probe.getsockname()[1]}/v1/"
     private = Path(tempfile.mkdtemp(prefix="infergrid-llm-", dir=root))
     token = secrets.token_urlsafe(32)
     headers = {"Authorization": f"Bearer {token}"}
@@ -351,9 +426,11 @@ def run(model, output, requests=24):
         PATH=str(python.parent) + os.pathsep + environment.get("PATH", ""),
     )
     previous = {
-        name: os.environ.get(name) for name in ("INFERGRID_VLLM_URL", "INFERGRID_VLLM_TOKEN")
+        name: os.environ.get(name)
+        for name in ("INFERGRID_VLLM_URL", "INFERGRID_VLLM_TOKEN", "INFERGRID_VLLM_PRECISIONS")
     }
     os.environ.update(INFERGRID_VLLM_URL=ENDPOINT, INFERGRID_VLLM_TOKEN=token)
+    os.environ["INFERGRID_VLLM_PRECISIONS"] = precision
     telemetry, stop = [], threading.Event()
     process, runtime = None, None
     owner = {
@@ -364,7 +441,9 @@ def run(model, output, requests=24):
     report = {
         "timestamp": datetime.now(UTC).isoformat(),
         "commit": os.environ.get("INFERGRID_COMMIT", "unavailable"),
-        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "source_archive_sha256": os.getenv("INFERGRID_SOURCE_SHA256", "unavailable"),
+        "model": "Qwen/Qwen2.5-0.5B-Instruct" + ("-GPTQ-Int8" if precision == "gptq" else ""),
+        "precision": precision,
         "revision": revision,
         "license": "Apache-2.0",
         "manifest": manifest.model_dump(),
@@ -441,7 +520,20 @@ def run(model, output, requests=24):
             report["async_smoke"] = asyncio.run(
                 runtime.ainfer({"prompt": "The capital of France is", "max_tokens": 8}, 60)
             )
+            report["adapter_stream_smoke"] = list(
+                runtime.stream({"prompt": "The capital of France is", "max_tokens": 8})
+            )
+            if not any(
+                choice.get("text")
+                for event in report["adapter_stream_smoke"]
+                for choice in event.get("choices", [])
+            ):
+                raise ValueError("adapter stream returned no content")
             report["distributed_smoke"] = asyncio.run(distributed_smoke(root, manifest, private))
+            if os.getenv("INFERGRID_QUALITY_CORPUS"):
+                report["quality"] = quality_suite(
+                    headers, Path(os.environ["INFERGRID_QUALITY_CORPUS"])
+                )
             sampler.start()
             report["suites"] = asyncio.run(stream_suite(headers, requests))
             report["passed"] = (
@@ -485,6 +577,9 @@ def run(model, output, requests=24):
         "private_log": str(private.relative_to(root) / "server.log"),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
+    from prometheus_client import generate_latest
+
+    output.with_suffix(".prom").write_bytes(generate_latest())
     temporary = output.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(report, indent=2), encoding="utf-8")
     temporary.replace(output)

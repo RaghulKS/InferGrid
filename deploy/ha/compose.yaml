@@ -1,0 +1,68 @@
+x-controller: &controller
+  image: ${INFERGRID_HA_IMAGE:-infergrid-ha:local}
+  pull_policy: never
+  labels: {io.infergrid.owner: ha-validation}
+  environment:
+    INFERGRID_DATABASE_URL: postgresql://infergrid:${INFERGRID_HA_DATABASE_PASSWORD:?}@edge:5432/infergrid
+    INFERGRID_TOKEN: ${INFERGRID_HA_TOKEN:?private service token required}
+    INFERGRID_ALLOW_INSECURE: '1'
+  command: [serve, --host, 0.0.0.0, --artifacts, /artifacts, --lease-s, '60', --heartbeat-s, '90']
+  volumes:
+    - ${INFERGRID_HA_ARTIFACTS:?absolute immutable artifact directory required}:/artifacts:ro
+  ports: ['127.0.0.1::8080', '127.0.0.1::50051']
+  restart: unless-stopped
+  depends_on: [primary, standby]
+services:
+  primary:
+    image: postgres:18
+    labels: {io.infergrid.owner: ha-validation}
+    environment: &database_environment
+      POSTGRES_USER: infergrid
+      POSTGRES_DB: infergrid
+      POSTGRES_PASSWORD: ${INFERGRID_HA_DATABASE_PASSWORD:?private database password required}
+      PGPASSWORD: ${INFERGRID_HA_DATABASE_PASSWORD:?private database password required}
+    command: [postgres, -c, wal_level=replica, -c, max_wal_senders=8]
+    volumes:
+      - primary-data:/var/lib/postgresql
+      - ./primary-init.sh:/docker-entrypoint-initdb.d/10-infergrid.sh:ro
+      - ./standby.sh:/opt/infergrid/standby.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U infergrid -d infergrid']
+      interval: 1s
+      timeout: 3s
+      retries: 60
+  standby:
+    image: postgres:18
+    labels: {io.infergrid.owner: ha-validation}
+    environment:
+      <<: *database_environment
+      PGAPPNAME: infergrid_standby
+    entrypoint: [bash, /opt/infergrid/standby.sh]
+    volumes:
+      - standby-data:/var/lib/postgresql
+      - ./standby.sh:/opt/infergrid/standby.sh:ro
+    depends_on: [primary]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U infergrid -d infergrid']
+      interval: 1s
+      timeout: 3s
+      retries: 60
+  control-a:
+    <<: *controller
+    build:
+      context: ../..
+      dockerfile: deploy/ha/Dockerfile
+  control-b:
+    <<: *controller
+  edge:
+    image: haproxy:3.2
+    labels: {io.infergrid.owner: ha-validation}
+    volumes:
+      - ${INFERGRID_HA_PROXY_CONFIG:?absolute private proxy config path required}:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports: ['127.0.0.1::8080', '127.0.0.1::50051', '127.0.0.1::5432']
+    depends_on: [primary, standby]
+volumes:
+  primary-data:
+    labels: {io.infergrid.owner: ha-validation}
+  standby-data:
+    labels: {io.infergrid.owner: ha-validation}

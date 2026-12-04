@@ -6,7 +6,7 @@
     "infergrid"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -108,6 +108,117 @@
           "refId": "A",
           "expr": "rate(infergrid_stale_results_total[5m])",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Worker loss/recovery transitions",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(infergrid_worker_transitions_total[5m])) by (transition)",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "P95 reschedule delay",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum(rate(infergrid_reschedule_seconds_bucket[5m])) by (le))",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Durable failure and expiry ratio",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(infergrid_job_completions_total{outcome=~\"failed|expired\"}[5m])) / clamp_min(sum(rate(infergrid_job_completions_total[5m])), 0.001)",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
         }
       ],
       "fieldConfig": {

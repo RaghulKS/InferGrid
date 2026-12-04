@@ -1,0 +1,24 @@
+services:
+  cpu-edge:
+    image: infergrid:local
+    entrypoint: [python, /app/scripts/cpu_experiments.py]
+    command: [--config, /config/cpu-edge.json, --output, /results/edge]
+    cpus: 1.0
+    mem_limit: 512m
+    pids_limit: 128
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      INFERGRID_ORT_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONPATH: /app/src
+    tmpfs: ["/tmp:size=134217728,mode=1777"]
+    volumes:
+      - ../../scripts/cpu_experiments.py:/app/scripts/cpu_experiments.py:ro
+      - ../../src:/app/src:ro
+      - .:/config:ro
+      - ../../benchmarks/results/cpu-service:/results

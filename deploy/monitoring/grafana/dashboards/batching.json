@@ -6,7 +6,7 @@
     "infergrid"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
     "from": "now-15m",
@@ -71,6 +71,80 @@
           "refId": "A",
           "expr": "histogram_quantile(0.95, sum(rate(infergrid_batch_execution_seconds_bucket[5m])) by (le))",
           "legendFormat": "{{state}}{{outcome}}{{precision}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "P95 per-request batch queue wait",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum(rate(infergrid_batch_queue_seconds_bucket[5m])) by (le))",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "P95 tensor batch execution",
+      "description": "Real exported observations only; counters reset per process. Missing series remain empty.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "infergrid-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum(rate(infergrid_batch_execution_seconds_bucket[5m])) by (le))",
+          "legendFormat": "{{outcome}} {{reason}} {{transition}} {{operation}} {{status}}"
         }
       ],
       "fieldConfig": {
