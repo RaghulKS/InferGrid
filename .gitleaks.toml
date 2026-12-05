@@ -1,0 +1,14 @@
+title = "InferGrid: default rules with narrow source-digest context"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "SHA256 values keyed by source filenames in retained provenance"
+condition = "AND"
+paths = ['''^benchmarks/results/.*\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"(?:src/infergrid/api\.py|infergrid/api\.py|tests/test_api_transport\.py)"\s*:\s*"[a-f0-9]{64}",?\s*$''']

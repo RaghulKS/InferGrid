@@ -266,6 +266,7 @@ class Worker:
         memory_mb = int(
             (gpu[0]["free_bytes"] if gpu else inventory["ram_available_bytes"]) * 0.8 / 2**20
         )
+        LOG.info("worker %s connecting", self.id)
         async with channel(self.target) as connection:
             # DNS/HTTP2 startup has a separate budget from the registration transaction.
             await asyncio.wait_for(connection.channel_ready(), timeout=15)

@@ -60,4 +60,4 @@ jobs:
         with: {fetch-depth: 0}
       - name: Scan committed history for secrets
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.0 detect --source=/repo --redact --exit-code=1
+          docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.0 detect --source=/repo --config=/repo/.gitleaks.toml --redact --exit-code=1

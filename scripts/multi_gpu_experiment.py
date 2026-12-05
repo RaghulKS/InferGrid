@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import os
+import platform
 import secrets
 import signal
 import socket
@@ -39,7 +40,7 @@ def free_port():
         return connection.getsockname()[1]
 
 
-async def workload(url, headers, manifest, count):
+async def workload(url, headers, manifest, count, expected):
     semaphore = asyncio.Semaphore(32)
     async with httpx.AsyncClient(
         base_url=url, headers=headers, timeout=120, trust_env=False
@@ -68,6 +69,7 @@ async def workload(url, headers, manifest, count):
                     values.shape != (256, 3)
                     or not np.isfinite(values).all()
                     or not np.allclose(values.sum(axis=1), 1, atol=1e-5)
+                    or not np.allclose(values, expected, atol=1e-4, rtol=0)
                 ):
                     raise ValueError("invalid GPU inference outputs")
                 return {
@@ -77,6 +79,8 @@ async def workload(url, headers, manifest, count):
                     "attempts": row["attempts"],
                     "started": row["started"],
                     "completed": row["completed"],
+                    "output_first_row": values[0].tolist(),
+                    "max_abs_error": float(np.max(np.abs(values - expected))),
                     "latency_seconds_including_client_wait": time.perf_counter() - submitted,
                 }
 
@@ -126,16 +130,37 @@ def run(root, output, count=128):
     root = root.resolve(strict=True)
     manifest_path = root / "iris-fp32.manifest.json"
     manifest = ModelManifest.model_validate_json(manifest_path.read_text())
+    import onnxruntime as ort
+
+    from infergrid.runtimes import load_runtime
+
+    reference = load_runtime(manifest, root)
+    try:
+        expected = np.asarray(
+            reference.infer_batch([{"inputs": [[5.1, 3.5, 1.4, 0.2]]}])[0]["outputs"]
+        )
+    finally:
+        reference.close()
     environment = os.environ.copy()
     report = {
         "commit": os.getenv("INFERGRID_COMMIT", "unavailable"),
         "source_archive_sha256": os.getenv("INFERGRID_SOURCE_SHA256", "unavailable"),
         "gpu_count": 2,
+        "model_manifest": manifest.model_dump(),
+        "runtime_versions": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "onnxruntime": ort.__version__,
+        },
+        "input_row": [5.1, 3.5, 1.4, 0.2],
+        "expected_cpu_output": expected[0].tolist(),
         "configuration": {
             "concurrency": 32,
             "rows_per_request": 256,
             "batch_size": 8,
             "capacity_per_worker": 16,
+            "policy": "least-loaded",
+            "max_abs_error": 1e-4,
         },
         "limits": [
             "Two physical devices within one owned allocation; no tensor parallelism.",
@@ -206,6 +231,8 @@ def run(root, output, count=128):
                     "15",
                     "--heartbeat-s",
                     "10",
+                    "--policy",
+                    "least-loaded",
                 ],
                 environment,
                 "control",
@@ -252,9 +279,26 @@ def run(root, output, count=128):
                             raise TimeoutError("GPU worker registration timeout")
                         time.sleep(0.2)
                     # Exclude context/model cold-start from the measured repeated workload.
-                    asyncio.run(workload(url, headers, manifest, 32))
-                    measured = asyncio.run(workload(url, headers, manifest, count))
+                    warmup = asyncio.run(workload(url, headers, manifest, 32, expected))
+                    measured = asyncio.run(workload(url, headers, manifest, count, expected))
                     measured["worker_count"] = size
+                    measured["warmup_placement_counts"] = warmup["placement_counts"]
+                    measured["worker_resources"] = [
+                        {
+                            "worker": w["id"],
+                            "state": w["state"],
+                            "capacity": w["capacity"],
+                            "memory_budget_mb": w["memory_mb"],
+                            "loaded_models": w["loaded_models"],
+                            "gpu_telemetry": [
+                                {k: v for k, v in d.items() if k != "uuid"}
+                                for d in w["inventory"]
+                                .get("telemetry", w["inventory"])
+                                .get("gpus", [])
+                            ],
+                        }
+                        for w in client.get("/v1/workers").json()
+                    ]
                     report["suites"].append(measured)
             report["passed"] = (
                 len(report["suites"][1]["placement_counts"]) == 2
