@@ -1,0 +1,342 @@
+{
+  "wheel": "infergrid-1.0.0-py3-none-any.whl",
+  "sha256": "420160aa4ad2265582ec88d1c6c3742909ef6b100167bbb9e7b35d081e4ad926",
+  "author": "RaghulKS",
+  "version": "1.0.0",
+  "private_distribution_entries": 0,
+  "core_only_install_onnx_absent": true,
+  "executed_wheel_runtime_python_bytes_equal_to_final_wheel": true,
+  "actual_reference_experiments": [
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 1,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 3.9841434000991285,
+        "throughput_rps": 5.019899635013736,
+        "achieved_request_rate": 5.019899635013736,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 0.18711455014999956,
+          "90": 0.27409181990660736,
+          "95": 0.3254337200312875,
+          "99": 0.33047282400308176
+        },
+        "mean_latency_s": 0.19910805004183202,
+        "max_latency_s": 0.33173259999603033,
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 8,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 1.815504000056535,
+        "throughput_rps": 11.016224695388827,
+        "achieved_request_rate": 11.016224695388827,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 0.5834158998914063,
+          "90": 0.7439251499716195,
+          "95": 0.9146796050481499,
+          "99": 0.9795046410523354
+        },
+        "mean_latency_s": 0.6362623649998568,
+        "max_latency_s": 0.9957109000533819,
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 16,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 1,
+        "batch_wait_ms": 0,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 2.0925531000830233,
+        "throughput_rps": 9.557702501889432,
+        "achieved_request_rate": 9.557702501889432,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 1.3061722498387098,
+          "90": 1.6502078100806103,
+          "95": 1.7656263750744985,
+          "99": 1.9386339151253922
+        },
+        "mean_latency_s": 1.2171650399803184,
+        "max_latency_s": 1.9818858001381159,
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 1,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 4.337452200008556,
+        "throughput_rps": 4.611001822673814,
+        "achieved_request_rate": 4.611001822673814,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 0.19399429997429252,
+          "90": 0.25432509991806007,
+          "95": 0.30840329993516236,
+          "99": 0.6208803400024766
+        },
+        "mean_latency_s": 0.2167942150030285,
+        "max_latency_s": 0.6989996000193059,
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 8,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 1.7190962000750005,
+        "throughput_rps": 11.634020248039315,
+        "achieved_request_rate": 11.634020248039315,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 0.6196962000103667,
+          "90": 0.8267363199265675,
+          "95": 0.9159181100782008,
+          "99": 0.962316262004897
+        },
+        "mean_latency_s": 0.6153158399858512,
+        "max_latency_s": 0.9739157999865711,
+        "tail_estimate_warning": true
+      }
+    },
+    {
+      "config": {
+        "requests": 20,
+        "concurrency": 16,
+        "warmup": 5,
+        "job": {
+          "model": "reference",
+          "version": "1",
+          "timeout_s": 60,
+          "payload": {
+            "inputs": [
+              [
+                5.1,
+                3.5,
+                1.4,
+                0.2
+              ]
+            ]
+          }
+        },
+        "batch_size": 8,
+        "batch_wait_ms": 5,
+        "workers": 2,
+        "hardware": "CPU reference, two actual processes"
+      },
+      "summary": {
+        "requests": 20,
+        "succeeded": 20,
+        "failed": 0,
+        "outcomes": {
+          "succeeded": 20
+        },
+        "timed_out": 0,
+        "rejected": 0,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "rejection_rate": 0.0,
+        "elapsed_s": 1.616003599949181,
+        "throughput_rps": 12.376210053386606,
+        "achieved_request_rate": 12.376210053386606,
+        "offered_request_rate": null,
+        "latency_s": {
+          "50": 1.034112700028345,
+          "90": 1.292964900075458,
+          "95": 1.320460830058437,
+          "99": 1.536372725886758
+        },
+        "mean_latency_s": 0.9767338150064461,
+        "max_latency_s": 1.5903506998438388,
+        "tail_estimate_warning": true
+      }
+    }
+  ],
+  "recovery": {
+    "scenario": "owned_worker_process_killed",
+    "state_at_kill": "running",
+    "detection_s": 2.0537244000006467,
+    "recovery_s": 10.730150199960917,
+    "attempts": 2,
+    "generation": 2,
+    "retry_state": "retrying",
+    "result": {
+      "outputs": [
+        [
+          0.9957335591316223,
+          3.198244158397756e-08,
+          0.004266475327312946
+        ]
+      ]
+    }
+  },
+  "limits": "Executed smoke used identical wheel Python bytes before dependency minimum correction; final wheel reinstall/import independently verified."
+}

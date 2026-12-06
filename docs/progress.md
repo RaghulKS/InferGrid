@@ -4,7 +4,7 @@
 
 The mission remains active. Completed follow-up evidence now includes:
 
-- Committed core/tooling: 162 local tests passed with zero skips, including real
+- Committed core/tooling: 164 local tests passed with zero skips, including real
   PostgreSQL integration. Lint, formatting, typing and offline docs checks pass.
   Separate privacy/source-archive review and the CPU dependency audit pass.
   The current CPU image/Kubernetes regression has also passed. Final source,

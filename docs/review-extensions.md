@@ -23,12 +23,14 @@ registration retains its five-second RPC deadline. Shutdown intent persists acro
 connection retries. Focused tests verify ordering and no restart after shutdown.
 
 The retained [complete local test receipt](../benchmarks/results/validation/current-tests.json)
-records 162 passed, zero failed and zero skipped, including seven real PostgreSQL
+records 164 passed, zero failed and zero skipped, including seven real PostgreSQL
 container tests. Lint, formatting, typing, protocol generation and offline docs
 checks are separate gates. CPU dependency audit records zero known vulnerabilities;
 the GPU setuptools packaging exception remains disclosed in [security](security.md).
 Public source/evidence, including archive members, received a separate privacy pass.
 
-This does not certify production availability or close the queued multi-GPU and
-policy-blocked Amarel GPU Kubernetes requirements. New image/Kubernetes and remote
-CI receipts must be checked against their actual source/digests before release.
+Physical multi-GPU execution and the current CPU Kubernetes regression subsequently
+passed with their own retained source/digests. This does not certify production
+availability. Actual GPU Kubernetes remains conditional and policy-blocked under
+the original brief's permitted fallback. Remote CI/release receipts must still
+be checked before publication.

@@ -26,7 +26,7 @@ executed in-allocation controller/workers are the documented permitted alternati
 not an integrated cross-network hybrid claim. Actual GPU Kubernetes remains a
 conditional policy-blocked extension and does not prevent core delivery.
 Current committed core/tooling passed
-162 local tests with zero skips, lint/format/type checks and a separate privacy
+164 local tests with zero skips, lint/format/type checks and a separate privacy
 review; the CPU dependency audit is clean. Final source, remote CI/history
 scanning and release reconciliation remain active. No all-green remote CI claim
 is made before its actual run completes.
