@@ -1,5 +1,5 @@
 {
-  "rendered_at": "2026-12-07T02:05:30.746179+00:00",
+  "rendered_at": "2026-12-07T02:45:15.547896+00:00",
   "topics": [
     {
       "id": 1,
@@ -53,9 +53,10 @@
     },
     {
       "id": 7,
-      "title": "Actual CPU-worker scaling",
+      "title": "Actual CPU/GPU-worker scaling",
       "figures": [
-        "../results/cpu-service/figures/cpu-worker-scaling.svg"
+        "../results/cpu-service/figures/cpu-worker-scaling.svg",
+        "gpu-worker-scaling.svg"
       ],
       "available": true
     },
@@ -180,6 +181,8 @@
     "cpu-service/run-1/analysis.json": "98e314da92de62b1a5f75d2ed175e4260d7584c569360613935fdf8df16c9a89",
     "gpu/quantized/comparison.json": "9c05d0baa4f3f0269545bc28e808d8be5420b8a2f51af7461a95038be23973fa",
     "gpu/quantized/fp16.json": "e805bd5f5d345c55200cdd9ebdf813e1f3a06e71f06933101220f6302f209483",
+    "gpu/multi-gpu/result.json": "4ddabc0ebf5c90870ff7b4b0cf056e1e5185991473a6a98e0ead9b1fe6c6a8e0",
+    "gpu/multi-gpu/source-manifest.json": "3f65eeffcef9de24851480e6682f2969ccb7d7b628e3fde8dda89c0714280faa",
     "gpu/quantized/gptq.json": "4f52ea6ac913df93807ae1ea6a87bcf9b30dc10a1ecb7050c6ca02d245045d13",
     "faults/bounded_cpu_memory_pressure.json": "80aa625fa3d1bf97ced593088a63ab3a9c0a4857658b731bc758a2e73c598402",
     "faults/busy_drain.json": "5a34e111aed9ad2da18ad2b80ee88aabd7b551db78fc1732ab1cda483fdd2da9",
@@ -204,7 +207,7 @@
     "gpu/worker-oom/gpu-worker-oom.json": "92349f887e4f15d2aee0545bffa5d1b0e778f9038e2a76d4f78f6dd7ce28d196",
     "logical-fleet/suite.json": "00eacaff26880c29a200577e36fba8c312271c499869635f2fecd797e82b50e9"
   },
-  "renderer_sha256": "586c409c63671ecba3559cdd9b92fe3646b3ca5e07ea713376b340afca6a38db",
+  "renderer_sha256": "a03b67d725a3fbab269ec050e6e8b6cc9334d3bb85fd2aa43fcbea5ca7da1f45",
   "tool_versions": {
     "python": "3.13.15",
     "numpy": "2.5.5",

@@ -1,0 +1,7 @@
+{
+  "scenario": "SIGTERM while initial control-plane connection is unavailable",
+  "exit_code": 0,
+  "shutdown_seconds": 14.999553800094873,
+  "passed": true,
+  "image_source": "00a2c42ea4d71a3b861402c6b64bdf3e09248a39"
+}

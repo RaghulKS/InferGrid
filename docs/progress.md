@@ -7,7 +7,8 @@ The mission remains active. Completed follow-up evidence now includes:
 - Committed core/tooling: 162 local tests passed with zero skips, including real
   PostgreSQL integration. Lint, formatting, typing and offline docs checks pass.
   Separate privacy/source-archive review and the CPU dependency audit pass.
-  Current image/Kubernetes regression and remote CI qualification remain active.
+  The current CPU image/Kubernetes regression has also passed. Final source,
+  remote CI and release qualification remain active.
 
 - Real CPU scaling/policy/locality/overload: 21 scenarios, 624 offers, 556 verified
   successes and 68 expected admission rejections. The shared-host results do not
@@ -25,6 +26,13 @@ The mission remains active. Completed follow-up evidence now includes:
 - Actual allocated GPU worker OOM: two bounded failed attempts, then a successful
   healthy ONNX request, with CUDA kernel evidence and no lost jobs. This is not
   hardware loss or GPU Kubernetes recovery.
+- Two distinct physical A100-PCIE-40GB devices executed real distributed CUDA
+  inference from pinned source `9d1ab39`: 128 jobs at one worker and 128 at two,
+  per-device kernel proof, overlapping execution intervals and placement 93/35.
+  The 1e-4 CPU correctness gate passed. Throughput declined from 57.61 to 18.90
+  RPS; this is a negative scaling result, not an inferred multi-GPU speedup.
+- Current CPU Kubernetes active retry, three-worker scaling, persistent controller
+  restart and fresh inference passed in `current-active-recovery.json`.
 - Local two-controller/synchronous-PostgreSQL failover: 5/5 jobs, automatic
   controller proxy recovery in 2.968 s, fenced operator-driven database promotion
   and replica restoration in 18.617 s. No duplicate valid results or lost jobs.
@@ -45,14 +53,16 @@ Evidence and precise limits are indexed in [remaining-requirements.md](remaining
 and [observability.md](observability.md). These runs preserve their separate
 executed-source hashes; they are not relabeled as a later release commit.
 
-Still open: the exactly tracked two-GPU Amarel request is queued; physical
-independent-device scaling has not run. Actual GPU Kubernetes is blocked by the
-[executed Amarel policy/prerequisite check](amarel-kubernetes.md), requiring an
-administrator-supported resource. Final current-source full tests, CPU Kubernetes,
-CI/security and publication reconciliation are being verified. No final test count
-or new all-green CI claim is made here. Live ownership/queue/checker state stays
-private in `.local/execution-state.json`; historical cleanup below is not current
-global resource state.
+The mandatory Kubernetes/GPU fallback is satisfied: current CPU Kubernetes,
+validated GPU manifests and real Amarel GPU control/worker execution remain
+separate and accurately labeled. The verified-key hybrid authentication probe
+failed; the original brief permits the executed in-allocation fallback. Actual
+GPU Kubernetes is still conditionally blocked by the
+[Amarel policy/prerequisite check](amarel-kubernetes.md). It is not a core delivery
+stop or authorization to bypass HPC restrictions. Final source/CI/security and
+publication qualification remain active; no all-green remote CI assertion is
+made here. Live ownership stays private in `.local/execution-state.json`;
+historical cleanup below is not current global resource state.
 
 ## Original prerelease execution record (2026-12-06; historical)
 

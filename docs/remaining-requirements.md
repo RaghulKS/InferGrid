@@ -10,31 +10,44 @@ checked against the acceptance conditions below.
 This overlay supersedes the **status** of the original gap tables below; their
 baseline findings and finish conditions are preserved for auditability. Evidence
 comes from separate recorded source snapshots, not one unchanged-source final
-release run. The mission remains active. Final current-source tests, Kubernetes
-verification, CI/security checks and release reconciliation are still pending.
+release run. The mission remains active. Recorded local checks and the current
+CPU Kubernetes regression have passed; final source/CI/security and release
+qualification are still pending.
 Do not reuse the historical 86-test count as a current completion certificate.
+
+**Core scope correction from the original brief:** section 18 explicitly requires
+real local CPU Kubernetes, validated GPU manifests and real Amarel GPU workers
+when no authorized GPU Kubernetes service exists. Section 19 permits a real
+in-allocation controller/worker experiment plus separate local Kubernetes when an
+approved hybrid path is unavailable. Section 35 lists actual GPU Kubernetes as
+conditional and states, “Stretch goals must not prevent delivery of the complete
+core project.” Those mandatory fallbacks have executed. The blocked conditional
+GPU-pod experiment remains honestly unvalidated; it is not a core completion stop
+or authorization to bypass HPC policy. Separate demonstrations are not relabeled
+as an integrated cross-network hybrid deployment.
 
 | IDs | Current status | Retained evidence and remaining boundary |
 | --- | --- | --- |
-| H1 | **Open; resource request queued** | The exactly owned two-device Amarel request is still waiting for resources. A checker and wider approved GPU-feature constraint do not prove allocation or execution. Independent physical GPU placement, one-versus-two measurements and collection remain required. |
-| H2 | **Blocked by executed environment policy** | [Amarel prerequisite check](amarel-kubernetes.md) and `benchmarks/results/gpu/kubernetes-preflight/result.json`: user namespaces work, but approved fakeroot networking/cgroup prerequisites do not. No GPU Kubernetes pod or GPU pod-deletion recovery has run. An administrator-supported resource is needed; no host policy was changed. |
+| H1 | **Executed on two distinct physical GPUs** | `benchmarks/results/gpu/multi-gpu/result.json`: two A100-PCIE-40GB devices within one owned allocation, CUDA kernel evidence per device, concurrent execution intervals and 128 jobs at each worker count. Both workers received real jobs (93/35). CPU correctness gate 1e-4 passed. Throughput fell from 57.61 to 18.90 RPS; no scaling gain is claimed. Exact executed source is `9d1ab39` with archive digest. |
+| H2 | **Mandatory fallback satisfied; conditional GPU Kubernetes blocked** | [Amarel prerequisite check](amarel-kubernetes.md) and `benchmarks/results/gpu/kubernetes-preflight/result.json` establish the policy boundary. `kubernetes/current-active-recovery.json` proves current CPU orchestration; GPU manifests validate and actual Amarel distributed GPU inference ran. `gpu/hybrid-path-preflight.json` records denied noninteractive tunnel authentication with a verified pinned key, followed by the permitted in-allocation fallback. Actual GPU pod/recovery needs an administrator-supported service; no policy was changed. |
 | H3 | **Executed** | `benchmarks/results/gpu/quantized/`: actual A100 FP16/published GPTQ-Int8 comparison, immutable revisions, distributed worker publication and pinned public-corpus likelihood. Perplexity ratio 1.00432 passed the 1.15 gate. GPTQ was slower here; comparable reserved KV pools do not establish weight-memory savings or general task quality. Actual generation/exporter metrics are also retained under `gpu/worker-oom/`. |
 | H4 | **Executed locally with explicit operations boundary** | `benchmarks/results/ha/summary.json`: two controllers and synchronous PostgreSQL pair, automatic proxy controller recovery in 2.968 s, fenced operator-orchestrated primary promotion/rebuild in 18.617 s, 5/5 jobs, zero lost jobs/duplicate valid results. Database promotion is not autonomous; no GPU/Kubernetes HA or production-SLO claim. |
-| E1–E4 | **Executed on real CPU services** | `benchmarks/results/cpu-service/run-1/`: 21 scenarios, 624 offers, 556 verified successes and 68 expected admission rejections; repeated 1/2/3-worker, four-policy, two-model locality and overload runs. `low-load/` provides the healthy offered-rate point. Scaling/locality gains were not consistent; a configured 300 RPS was not achieved by the generator. Physical GPU scaling remains H1. |
-| R1 | **Executed CPU matrix plus actual allocated GPU OOM; GPU pod extension open** | `benchmarks/results/faults/summary.json`: 17 passing real CPU service cases; the original CPU pod-deletion evidence remains separate. `gpu/worker-oom/gpu-worker-oom.json` records two bounded OOM attempts followed by healthy CUDA inference. GPU pod recovery still depends on H2. |
+| E1–E4 | **Executed on real CPU services and physical GPU worker comparison** | `benchmarks/results/cpu-service/run-1/`: 21 scenarios, 624 offers, 556 verified successes and 68 expected admission rejections; repeated 1/2/3-worker, four-policy, two-model locality and overload runs. `low-load/` supplies the healthy offered-rate point. Scaling/locality gains were not consistent; configured 300 RPS was not achieved by the generator. H1 adds a negative one-versus-two physical GPU comparison. |
+| R1 | **Executed mandatory fault/fallback matrix; conditional GPU pod extension open** | `benchmarks/results/faults/summary.json`: 17 passing real CPU service cases. `kubernetes/current-active-recovery.json` proves active CPU pod retry/scaling/persistent restart on the current image. `gpu/worker-oom/gpu-worker-oom.json` records two bounded OOM attempts then healthy CUDA inference. GPU pod recovery remains conditional under H2. |
 | R2 | **Measured with explicit counting limits** | CPU fault cases retain 43 unique accepted IDs, 41 successes plus 2 expected terminal failures, 51 lease attempts, zero lost/unfinished IDs and zero duplicate valid publications. Probe ratios use their recorded observation windows; deliberate controller restarts can dominate them. Exact duplicate kernel executions are not measured: attempts and accepted results are reported separately, never relabeled as kernel counts. |
 | M1 | **Implemented and live validated** | `benchmarks/results/observability/current/validation.json`: 139 actual CPU jobs, new scheduler/loading/batching/resource/recovery/outcome series, actual Prometheus scrapes and 55 accepted queries across nine dashboards. Actual allocated GPU/generation snapshot is separately validated. Seven CPU alert categories pass observed-source virtual-time fixtures; the actual below-threshold GPU trace is non-firing. Sustained positive GPU-pressure alert firing was not observed. |
-| W1 | **Implemented; focused regression coverage** | Fresh allocation-aware RAM/disk/health handling and capacity/compatibility decisions are implemented. Review fixes cover deprecation after a retry lease and switching an idle cached model when live memory is scarce. These final fixes require the final current-source check run; earlier workloads retain their original snapshots. |
+| W1 | **Implemented; recorded local checks pass** | Fresh allocation-aware RAM/disk/health handling and capacity/compatibility decisions are implemented. Review fixes cover deprecation after a retry lease and idle cached-model switching when live memory is scarce. Final release-source/remote CI qualification remains pending; earlier workloads retain their original snapshots. |
 | B1–B2 | **Implemented and recorded for the new experiments** | Raw offered/accepted/rejected/terminal outcomes, means/maxima/tails, repetitions, model/data hashes, versions and frozen executed-source manifests accompany the CPU/GPU runs. Historical runs are not backfilled or relabeled; the matrix combines documented snapshots and shared-host conditions. Final release-source qualification remains pending. |
-| A1–A3 | **Implemented; pipeline and focused tests recorded** | Durable registry validation/state/history, correlation identity and safe immutable input-artifact references exist. Two public-data model configurations, real inference and an actual failed numerical gate are in the CPU pipeline evidence. Deprecation blocks fresh/retried placement; exact runtime/precision capabilities are transported in typed protocol field 8. Final full-suite verification remains pending. |
+| A1–A3 | **Implemented; pipeline and recorded local checks pass** | Durable registry validation/state/history, correlation identity and safe immutable input-artifact references exist. Two public-data model configurations, real inference and an actual failed numerical gate are in the CPU pipeline evidence. Deprecation blocks fresh/retried placement; exact runtime/precision capabilities are transported in typed protocol field 8. Final release-source qualification remains pending. |
 | Q1 | **Executed as CPU-constrained infrastructure** | `benchmarks/results/cpu-service/edge/`: actual one-CPU/512 MiB Docker limits, 32/32 requests, cgroup memory pressure and runtime measurements. This is not embedded-device or custom-accelerator evidence. |
-| C1 | **Operator workflows extended** | Reproducible owned allocation scripts cover quantized generation, GPU worker OOM and the queued multi-GPU experiment. Pending hardware execution is not converted into a workflow failure or a success claim. |
+| C1 | **Operator workflows extended and executed** | Reproducible owned allocation scripts cover quantized generation, GPU worker OOM and the passed physical multi-GPU experiment. Source archives, model revisions, metrics and scoped cleanup remain retained. |
 | C2 | **Implemented and checked** | [Flow index](flows.md) covers 14 topics in seven diagrams. The offline validator checks maintained Markdown links/fences and actual public contract limits; CI includes it, PostgreSQL integration and observed-source promtool fixtures. External URLs and Mermaid visual rendering are outside that offline check. |
-| P1 / J | **Report and all 19 figure topics rendered** | `benchmarks/figures/index.json` records all 19 topics available with real input hashes and tool versions. Expanded logical-fleet evidence is `benchmarks/results/logical-fleet/suite.json`: 3/10/100 descriptors × four policies. Scheduler calls are timed; service, utilization and fragmentation are explicitly simulated. This does not close H1 or H2. |
+| P1 / J | **Report and all 19 figure topics rendered** | `benchmarks/figures/index.json` records all 19 topics with input hashes/tool versions. The reporting update incorporates actual multi-GPU and current Kubernetes evidence. `benchmarks/results/logical-fleet/suite.json` covers 3/10/100 descriptors × four policies; scheduler calls are timed, while service/utilization/fragmentation remain simulated. Simulation does not substitute for hardware execution. |
 | T1 | **Reconnect/recovery executed; operating limits documented** | Actual heartbeat/partition/rejoin, controller restart, runtime death, busy drain and fleet-loss cases ran. Runtime-child cleanup and idle cache switching have regression coverage. Polling, one cached model, trusted artifacts and external runtime/server ownership remain explicit supported boundaries. |
 
-The genuine remaining execution gates are H1, H2 and final current-source/release
-qualification. The report also retains measurement limits: exact kernel execution
+The remaining core delivery gates are final source/CI/security and release
+qualification. Actual GPU Kubernetes remains a conditional blocked extension,
+not a missing mandatory fallback. The report retains limits: exact kernel execution
 counts, sustained production availability, positive sustained GPU alert firing,
 cross-device/embedded hardware and general language-task quality are not inferred
 from these short experiments. Conditional features listed below remain conditional.
@@ -56,11 +69,11 @@ finished. Publishing `v0.1.0-rc.1` did not satisfy every feasible requirement.
 - An absent optional optimization is not automatically a core defect. Conversely,
   honestly documenting a mandatory missing experiment does not complete it.
 
-The four currently expected extensions are multi-GPU/multiple independent GPU
-workers, actual GPU Kubernetes execution, quantized-vLLM execution, and real
-control-plane failover. GPU Kubernetes and HA were conditional stretch goals in
-the original brief; they are included in the current execution target, rather
-than silently dropped because the previous release was a prerelease.
+At this original audit, four extensions were being pursued: independent multi-GPU
+workers, actual GPU Kubernetes, quantized-vLLM and control-plane failover. The
+current overlay records the executed extensions and corrects the GPU Kubernetes
+scope using the original brief's explicit mandatory fallback/conditional rule.
+The baseline tables remain preserved; they do not override that rule.
 
 ## Original baseline evidence (preserved)
 
@@ -229,6 +242,10 @@ design. Do not claim large physical fleet execution from J's simulated fleet.
   distributed GPU control plane when approved connectivity is unavailable.
 
 ## Final release gate
+
+Apply this gate to the mandatory core and its executed approved fallback.
+Conditional hardware extensions remain explicitly classified; unsupported HPC
+privileges or policy workarounds are not prerequisites for delivery.
 
 1. Close each selected implementation row with source/tests and each execution
    row with immutable sanitized raw results. External resource unavailability

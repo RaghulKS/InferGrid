@@ -2,11 +2,11 @@
 
 InferGrid executes actual inference through durable admission, typed gRPC workers,
 validated immutable artifacts and fenced result publication. This report separates
-executed hardware/software evidence from explicit simulation. **Selected hardware
-work remains open:** the two-GPU experiment awaits resources and GPU Kubernetes
-execution is blocked by the discovered authorized environment. GPU worker OOM
-retry and recovery have now executed successfully. This is not a whole-project completion
-certificate.
+executed hardware/software evidence from explicit simulation. **Physical two-GPU
+execution and GPU worker OOM recovery have passed.** GPU Kubernetes execution is
+a blocked conditional extension; the original scope's CPU Kubernetes plus real
+SLURM GPU fallback has executed. Final CI/release checks remain pending, so this
+report is not a whole-project completion certificate.
 
 ## Evidence and reproducibility
 
@@ -18,8 +18,9 @@ certificate.
 | ONNX CUDA execution | `benchmarks/results/gpu/onnx.json`, `cuda-profile.json` | Actual one-A100 FP32/FP16 correctness, profiling, timings and batching. |
 | Original language generation | `benchmarks/results/gpu/vllm.json` | Pinned Qwen FP16, 72 streams, actual gRPC CUDA-worker publication. |
 | FP16 versus GPTQ | `benchmarks/results/gpu/quantized/` | Separate sequential A100 runs, fixed public quality corpus, downloaded quantized weights, real distributed generation. |
+| Two physical GPU workers | `benchmarks/results/gpu/multi-gpu/result.json`, `source-manifest.json` | Two distinct A100-PCIE-40GB devices, CUDA proofs, one-versus-two actual worker service comparison. |
 | Controlled CPU faults | `benchmarks/results/faults/` | 17 passing scenario records; latest per-scenario source hashes/timestamps, not one uninterrupted run of one source version. |
-| Local Kubernetes | `benchmarks/results/kubernetes/active-recovery.json` | Actual CPU pods, observed lease before deletion, scaling and retained-state restart. |
+| Current local Kubernetes | `benchmarks/results/kubernetes/current-active-recovery.json` | Actual CPU pods, observed active lease before deletion, required retry, scaling and restart; pinned container image identities. |
 | Local controller/database failover | `benchmarks/results/ha/summary.json` | Two controllers, synchronous PostgreSQL pair, automatic controller routing and explicitly orchestrated fenced DB promotion. |
 | Logical fleet | `benchmarks/results/logical-fleet/suite.json` | Real scheduler-call costs; simulated descriptors, service, queue and utilization. Zero physical GPUs. |
 
@@ -29,6 +30,8 @@ commits (`b0c3bee…` and `da342d4…`). New quantized execution records
 `6a2334c…-dirty` plus its executed-source archive hash. CPU service snapshots and
 fault-case source identities remain inspectable. Model revisions, data hashes,
 runtime versions, configuration and raw observations accompany the results.
+The successful physical two-GPU run pins exact committed source `9d1ab39d687e3a2781c3d2e9c024b994bba77b0c`
+and archive SHA-256 `69634d757bdc610034c515e99f54608368da49151f8e0c21e2460f7709bd72db`.
 
 Reproduce the CPU suite with [cpu-experiments.md](cpu-experiments.md), GPU runs with
 [reproduction.md](reproduction.md), and local HA with
@@ -98,6 +101,37 @@ monotonic throughput improvement**. Concurrent authorized development, Docker
 builds and earlier validation affected the host. Tiny models emphasize process,
 HTTP/gRPC, filesystem and durable-state overhead. Two repetitions and 48 requests
 per point do not establish a causal scaling speedup.
+
+## Physical two-GPU scaling
+
+Two distinct **A100-PCIE-40GB** devices in one owned SLURM allocation each produced
+CUDA kernel evidence. Each independent worker saw only its assigned device.
+The real HTTP/gRPC service used the same tiny FP32 ONNX model, 256 rows per
+request, client concurrency 32, batch cap eight, worker capacity 16 and the
+least-loaded policy. All 256 measured requests completed with CPU-output error
+within the predeclared `1e-4` gate.
+
+| GPU workers | Measured requests | Successful RPS | P50 / P95 / P99 seconds | Worker placements |
+| --- | --- | --- | --- | --- |
+| 1 | 128 | 57.607 | 1.233 / 2.111 / 2.152 | gpu-0: 128 |
+| 2 | 128 | 18.903 | 3.992 / 6.367 / 6.643 | gpu-0: 93, gpu-1: 35 |
+
+**Two workers were slower in this observed run.** Both participated and their
+durable job-execution intervals overlapped. Those intervals include worker/batch
+processing; they are not per-kernel GPU simultaneity measurements. Sanitized
+per-worker telemetry, all job IDs/results/times and independent device probes
+remain in the report. Client latency includes client waiting. A single short
+comparison, tiny kernels, asymmetric placement and shared scheduler/transport
+costs do not identify a universal scaling law or prove which cost caused the
+regression. See the [actual GPU scaling figure](../benchmarks/figures/gpu-worker-scaling.svg).
+
+The earlier **L40S** locality-policy attempt is retained separately. Its two
+devices passed CUDA probes, but all service jobs went to the warm gpu-0; the
+required two-worker participation gate correctly failed. The successful retry
+changed policy and used a different allocation with A100 devices. These separate
+attempts do not support a causal cross-architecture performance comparison.
+
+## CPU scheduling, locality and overload
 
 The mixed-model runs also found no consistent real-policy winner. FIFO achieved
 0.535–0.626 RPS, least-loaded 0.314–0.614, best-fit 0.465–0.698 and locality
@@ -281,10 +315,14 @@ long-term availability, admitted-workload success ratios, or evidence of a 95% S
 
 The historical Windows worker-kill experiment remains separately reproducible:
 2.39 s detection and 15.29 s recovery on attempt two during model loading.
-Kubernetes `active-recovery.json` observed an active lease before deleting an
-owned CPU pod, then completed ten jobs including a retry, scaling to three workers
-and persistent controller restart. Its controlled retry window was 1000 ms;
-default 5 ms configuration passed separately and is not assigned that timing.
+Historical Kubernetes `active-recovery.json` observed an active lease before
+deleting an owned CPU pod. The current committed-source deployment repeated the
+test in `current-active-recovery.json`, with pinned image IDs, ten completed jobs,
+one required retry, scaling to three workers, persistent controller restart and
+verified fresh post-restart inference. The current controlled batch window was
+1000 ms. Historical default 5 ms behavior passed separately and is not assigned
+the controlled run's recovery timing. Runner metadata records a dirty helper
+tree alongside the committed source/image identities rather than concealing it.
 
 The initial oversized-allocation probe observed CUDA OOM and a healthy device
 afterward. A separate **actual GPU worker job** subsequently exercised an ONNX
@@ -295,7 +333,9 @@ next real ONNX GPU job succeeded with no lost job. A safe allocation-kernel prob
 confirmed CUDA-node execution before the failing request. Its events, provider
 profile and source hash are in `benchmarks/results/gpu/worker-oom/gpu-worker-oom.json`.
 This establishes actual request-level GPU OOM retry and subsequent worker health.
-GPU-pod failure recovery remains open while GPU Kubernetes execution is unavailable.
+GPU-pod failure recovery remains unvalidated as part of the blocked conditional
+GPU Kubernetes extension; actual CPU-pod recovery and actual SLURM GPU execution
+satisfy the original scope's permitted fallback.
 
 ## Observability, networking and remaining scaling limits
 
@@ -332,7 +372,8 @@ overlap; summing them into an exact admission/queue/load/network/kernel
 decomposition would be unjustified.
 
 Workers and controller frontends can be added, and real CPU/Kubernetes worker
-scaling plus local dual-controller failover have executed. The authoritative
+scaling, physical two-GPU participation and local dual-controller failover have
+executed. The authoritative
 writer, advisory lock, shared artifact distribution, proxy, model initialization
 and status/pull polling remain bottlenecks/failure domains. More replicas do not
 automatically increase queue-write throughput or provide replicated storage.
@@ -344,12 +385,25 @@ streaming dispatch, role-scoped identities/TLS, topology-aware device placement,
 admission budgets, automated fencing/operations, backups and sustained fault/load
 testing. The logical 100-descriptor simulation does not validate that deployment.
 
-The authorized environment explicitly denied the GPU Kubernetes network preflight
-and lacked subordinate-ID setup for an alternate user-namespace route. No shared
-cluster plugin, node or account configuration was changed. CPU Kubernetes and
-SLURM GPU execution remain correctly separated. The pending multi-GPU allocation
-must execute before closing that selected hardware item. Historical seven
-one-GPU allocations used 1180 allocated seconds;
+The original brief explicitly permits real CPU Kubernetes, GPU scheduling
+configuration and actual Amarel GPU workers when no approved GPU Kubernetes
+environment exists, and classifies actual GPU Kubernetes as conditional stretch
+work that must not prevent core delivery. The discovered route denied its GPU
+Kubernetes network preflight and lacked subordinate-ID setup for an alternate
+user-namespace route. No shared cluster plugin, node or account configuration was
+changed. That conditional extension remains blocked; the permitted fallback is
+executed, and CPU Kubernetes is not described as GPU Kubernetes.
+
+The tested compute-to-login SSH tunnel path also failed noninteractive
+authentication using its verified pinned host key, with no account/host changes.
+`benchmarks/results/gpu/hybrid-path-preflight.json` records the exact scope: it
+does not establish that every hypothetical network path is impossible. InferGrid
+instead executed its real control plane and GPU workers inside owned SLURM
+allocations, alongside a separate local CPU Kubernetes demonstration, as the
+original brief permits. An integrated local-Kubernetes-to-remote-GPU transport
+claim is not made. Final CI/release checks still gate completion.
+
+Historical seven one-GPU allocations used 1180 allocated seconds;
 that older accounting artifact is not a total for newly submitted work.
 
 ## Figures and report regeneration
@@ -362,6 +416,6 @@ uv run python scripts/scheduler_experiment.py --output benchmarks/results/logica
 The renderer draws only observed traces or explicitly labeled logical simulation.
 Missing inputs produce open topics, not invented samples. The index maps all
 19 requested visualization topics to files, including real CPU scaling/overload,
-GPU batching/telemetry, quantized generation, faults, cold/warm inference and
+physical GPU scaling, GPU batching/telemetry, quantized generation, faults, cold/warm inference and
 heterogeneous logical resource use. It preserves original experiment provenance;
 render time is not execution time.

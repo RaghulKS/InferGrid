@@ -333,7 +333,7 @@ wheels = [
 
 [[package]]
 name = "infergrid"
-version = "0.1.0rc1"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
@@ -379,7 +379,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
-    { name = "grpcio", specifier = ">=1.78,<2" },
+    { name = "grpcio", specifier = ">=1.86,<2" },
     { name = "httpx", specifier = ">=0.28,<1" },
     { name = "numpy", specifier = ">=2.2,<3" },
     { name = "nvidia-ml-py", marker = "extra == 'gpu'", specifier = ">=12,<14" },
@@ -388,7 +388,7 @@ requires-dist = [
     { name = "onnxruntime", marker = "extra == 'evaluation'", specifier = ">=1.22,<2" },
     { name = "onnxruntime", marker = "extra == 'onnx'", specifier = ">=1.22,<2" },
     { name = "prometheus-client", specifier = ">=0.21,<1" },
-    { name = "protobuf", specifier = ">=6.33.5,<8" },
+    { name = "protobuf", specifier = ">=7.35.1,<8" },
     { name = "psutil", specifier = ">=7,<8" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'postgres'", specifier = ">=3.2,<4" },
     { name = "pydantic", specifier = ">=2.10,<3" },
@@ -400,7 +400,7 @@ provides-extras = ["postgres", "onnx", "evaluation", "gpu"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "grpcio-tools", specifier = ">=1.78,<2" },
+    { name = "grpcio-tools", specifier = ">=1.86,<2" },
     { name = "mypy", specifier = ">=1.19,<2" },
     { name = "pip-audit", specifier = ">=2.9,<3" },
     { name = "pytest", specifier = ">=8,<10" },

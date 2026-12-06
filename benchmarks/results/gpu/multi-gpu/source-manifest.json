@@ -1,0 +1,6 @@
+{
+  "commit": "9d1ab39d687e3a2781c3d2e9c024b994bba77b0c",
+  "archive_sha256": "69634d757bdc610034c515e99f54608368da49151f8e0c21e2460f7709bd72db",
+  "reproduction": "git archive --format=tar.gz COMMIT src scripts proto pyproject.toml uv.lock README.md LICENSE",
+  "report_sha256": "4ddabc0ebf5c90870ff7b4b0cf056e1e5185991473a6a98e0ead9b1fe6c6a8e0"
+}

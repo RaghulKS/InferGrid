@@ -23,3 +23,13 @@ GPU Slurm inference, including multiple independent devices, remains a distinct
 execution path. Neither the Slurm jobs nor the local CPU Kubernetes cluster count
 as an executed GPU Kubernetes pod. The [GPU validator](gpu-kubernetes.md) is ready
 for an approved context; its actual GPU execution requirement stays open.
+
+Under the original brief's sections 18/19/35, this GPU Kubernetes run is a
+conditional stretch. The mandatory alternative has executed: current local CPU
+Kubernetes recovery, validated GPU scheduling manifests and real distributed
+Amarel GPU workers, including two physical A100 devices. The verified-key
+[hybrid authentication probe](../benchmarks/results/gpu/hybrid-path-preflight.json)
+failed, so the explicitly permitted in-allocation controller/worker alternative
+was used. These remain separate demonstrations, not an integrated cross-network
+hybrid claim. Unsupported privilege, networking or host-policy changes are not
+required or authorized to deliver the complete core fallback.

@@ -1,0 +1,8 @@
+{
+  "scenario": "Owned CPU Slurm compute-to-login SSH probe using verified pinned host key",
+  "exit_code": 255,
+  "result": "Noninteractive authentication denied; no available approved credentials for this tunnel path",
+  "account_or_host_configuration_changed": false,
+  "fallback": "Separate real CPU Kubernetes orchestration and real GPU control-plane/workers inside owned Slurm allocations",
+  "limits": "Does not claim every possible direct network path is impossible; no public service or security-policy workaround attempted."
+}

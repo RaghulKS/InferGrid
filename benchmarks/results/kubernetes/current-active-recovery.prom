@@ -1,0 +1,357 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 9412.0
+python_gc_objects_collected_total{generation="1"} 432.0
+python_gc_objects_collected_total{generation="2"} 0.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 170.0
+python_gc_collections_total{generation="1"} 15.0
+python_gc_collections_total{generation="2"} 1.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 2.509672448e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 8.6134784e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79661110075e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 10.120000000000001
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 19.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 2.147483584e+09
+# HELP infergrid_requests_total Admission outcomes
+# TYPE infergrid_requests_total counter
+infergrid_requests_total{outcome="accepted"} 1.0
+# HELP infergrid_requests_created Admission outcomes
+# TYPE infergrid_requests_created gauge
+infergrid_requests_created{outcome="accepted"} 1.7966111300018146e+09
+# HELP infergrid_job_duration_seconds End-to-end completed job duration
+# TYPE infergrid_job_duration_seconds histogram
+infergrid_job_duration_seconds_bucket{le="0.005"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.01"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.025"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.05"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.075"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.1"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.25"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.5"} 0.0
+infergrid_job_duration_seconds_bucket{le="0.75"} 0.0
+infergrid_job_duration_seconds_bucket{le="1.0"} 0.0
+infergrid_job_duration_seconds_bucket{le="2.5"} 19.0
+infergrid_job_duration_seconds_bucket{le="5.0"} 50.0
+infergrid_job_duration_seconds_bucket{le="7.5"} 55.0
+infergrid_job_duration_seconds_bucket{le="10.0"} 55.0
+infergrid_job_duration_seconds_bucket{le="+Inf"} 63.0
+infergrid_job_duration_seconds_count 63.0
+infergrid_job_duration_seconds_sum 274.22185015678406
+# HELP infergrid_job_duration_seconds_created End-to-end completed job duration
+# TYPE infergrid_job_duration_seconds_created gauge
+infergrid_job_duration_seconds_created 1.7966111024251544e+09
+# HELP infergrid_queue_wait_seconds Time from admission to placement
+# TYPE infergrid_queue_wait_seconds histogram
+infergrid_queue_wait_seconds_bucket{le="0.005"} 1.0
+infergrid_queue_wait_seconds_bucket{le="0.01"} 2.0
+infergrid_queue_wait_seconds_bucket{le="0.025"} 8.0
+infergrid_queue_wait_seconds_bucket{le="0.05"} 17.0
+infergrid_queue_wait_seconds_bucket{le="0.075"} 25.0
+infergrid_queue_wait_seconds_bucket{le="0.1"} 26.0
+infergrid_queue_wait_seconds_bucket{le="0.25"} 53.0
+infergrid_queue_wait_seconds_bucket{le="0.5"} 59.0
+infergrid_queue_wait_seconds_bucket{le="0.75"} 59.0
+infergrid_queue_wait_seconds_bucket{le="1.0"} 59.0
+infergrid_queue_wait_seconds_bucket{le="2.5"} 62.0
+infergrid_queue_wait_seconds_bucket{le="5.0"} 63.0
+infergrid_queue_wait_seconds_bucket{le="7.5"} 63.0
+infergrid_queue_wait_seconds_bucket{le="10.0"} 63.0
+infergrid_queue_wait_seconds_bucket{le="+Inf"} 71.0
+infergrid_queue_wait_seconds_count 71.0
+infergrid_queue_wait_seconds_sum 130.9493761062622
+# HELP infergrid_queue_wait_seconds_created Time from admission to placement
+# TYPE infergrid_queue_wait_seconds_created gauge
+infergrid_queue_wait_seconds_created 1.7966111024252205e+09
+# HELP infergrid_retries_total Retry transitions
+# TYPE infergrid_retries_total counter
+infergrid_retries_total 8.0
+# HELP infergrid_retries_created Retry transitions
+# TYPE infergrid_retries_created gauge
+infergrid_retries_created 1.7966111024252744e+09
+# HELP infergrid_lease_expirations_total Lost lease recoveries
+# TYPE infergrid_lease_expirations_total counter
+infergrid_lease_expirations_total 8.0
+# HELP infergrid_lease_expirations_created Lost lease recoveries
+# TYPE infergrid_lease_expirations_created gauge
+infergrid_lease_expirations_created 1.7966111024252875e+09
+# HELP infergrid_stale_results_total Rejected stale result publications
+# TYPE infergrid_stale_results_total counter
+infergrid_stale_results_total 0.0
+# HELP infergrid_stale_results_created Rejected stale result publications
+# TYPE infergrid_stale_results_created gauge
+infergrid_stale_results_created 1.796611102425298e+09
+# HELP infergrid_jobs Durable jobs
+# TYPE infergrid_jobs gauge
+infergrid_jobs{state="queued"} 0.0
+infergrid_jobs{state="retrying"} 0.0
+infergrid_jobs{state="scheduled"} 0.0
+infergrid_jobs{state="running"} 0.0
+infergrid_jobs{state="succeeded"} 63.0
+infergrid_jobs{state="failed"} 0.0
+infergrid_jobs{state="cancelled"} 0.0
+infergrid_jobs{state="expired"} 0.0
+# HELP infergrid_workers Registered workers by health
+# TYPE infergrid_workers gauge
+infergrid_workers{state="ready"} 3.0
+infergrid_workers{state="busy"} 0.0
+infergrid_workers{state="degraded"} 0.0
+infergrid_workers{state="draining"} 1.0
+infergrid_workers{state="unavailable"} 33.0
+# HELP infergrid_models Approved immutable model versions
+# TYPE infergrid_models gauge
+infergrid_models 1.0
+# HELP infergrid_artifact_validations_total Artifact admission
+# TYPE infergrid_artifact_validations_total counter
+# HELP infergrid_model_load_failures_total Runtime load failures
+# TYPE infergrid_model_load_failures_total counter
+infergrid_model_load_failures_total 0.0
+# HELP infergrid_model_load_failures_created Runtime load failures
+# TYPE infergrid_model_load_failures_created gauge
+infergrid_model_load_failures_created 1.7966111024253602e+09
+# HELP infergrid_gpu_memory_used_bytes Allocation-visible GPU used memory
+# TYPE infergrid_gpu_memory_used_bytes gauge
+infergrid_gpu_memory_used_bytes 0.0
+# HELP infergrid_gpu_memory_free_bytes Allocation-visible GPU free memory
+# TYPE infergrid_gpu_memory_free_bytes gauge
+infergrid_gpu_memory_free_bytes 0.0
+# HELP infergrid_gpu_utilization_ratio Allocation-visible GPU utilization
+# TYPE infergrid_gpu_utilization_ratio gauge
+infergrid_gpu_utilization_ratio 0.0
+# HELP infergrid_worker_heartbeat_age_seconds Maximum tracked heartbeat age
+# TYPE infergrid_worker_heartbeat_age_seconds gauge
+infergrid_worker_heartbeat_age_seconds 9228.617146968842
+# HELP infergrid_job_completions_total Durable terminal transitions
+# TYPE infergrid_job_completions_total counter
+infergrid_job_completions_total{outcome="succeeded"} 63.0
+# HELP infergrid_job_completions_created Durable terminal transitions
+# TYPE infergrid_job_completions_created gauge
+infergrid_job_completions_created{outcome="succeeded"} 1.7966111028407838e+09
+# HELP infergrid_http_request_seconds HTTP response latency
+# TYPE infergrid_http_request_seconds histogram
+infergrid_http_request_seconds_bucket{le="0.005",operation="read",status="2xx"} 46.0
+infergrid_http_request_seconds_bucket{le="0.01",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.025",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.05",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.075",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.1",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.25",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.5",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="0.75",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="1.0",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="2.5",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="5.0",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="7.5",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="10.0",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_bucket{le="+Inf",operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_count{operation="read",status="2xx"} 50.0
+infergrid_http_request_seconds_sum{operation="read",status="2xx"} 0.14321811200716184
+infergrid_http_request_seconds_bucket{le="0.005",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.01",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.025",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.05",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.075",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.1",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.25",operation="submit",status="2xx"} 0.0
+infergrid_http_request_seconds_bucket{le="0.5",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="0.75",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="1.0",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="2.5",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="5.0",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="7.5",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="10.0",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_bucket{le="+Inf",operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_count{operation="submit",status="2xx"} 1.0
+infergrid_http_request_seconds_sum{operation="submit",status="2xx"} 0.2704449750017375
+# HELP infergrid_http_request_seconds_created HTTP response latency
+# TYPE infergrid_http_request_seconds_created gauge
+infergrid_http_request_seconds_created{operation="read",status="2xx"} 1.7966111045435603e+09
+infergrid_http_request_seconds_created{operation="submit",status="2xx"} 1.7966111300024972e+09
+# HELP infergrid_scheduling_seconds Transactional acquisition call duration
+# TYPE infergrid_scheduling_seconds histogram
+infergrid_scheduling_seconds_bucket{le="0.005"} 1418.0
+infergrid_scheduling_seconds_bucket{le="0.01"} 1459.0
+infergrid_scheduling_seconds_bucket{le="0.025"} 1468.0
+infergrid_scheduling_seconds_bucket{le="0.05"} 1471.0
+infergrid_scheduling_seconds_bucket{le="0.075"} 1472.0
+infergrid_scheduling_seconds_bucket{le="0.1"} 1472.0
+infergrid_scheduling_seconds_bucket{le="0.25"} 1474.0
+infergrid_scheduling_seconds_bucket{le="0.5"} 1475.0
+infergrid_scheduling_seconds_bucket{le="0.75"} 1475.0
+infergrid_scheduling_seconds_bucket{le="1.0"} 1475.0
+infergrid_scheduling_seconds_bucket{le="2.5"} 1475.0
+infergrid_scheduling_seconds_bucket{le="5.0"} 1475.0
+infergrid_scheduling_seconds_bucket{le="7.5"} 1475.0
+infergrid_scheduling_seconds_bucket{le="10.0"} 1475.0
+infergrid_scheduling_seconds_bucket{le="+Inf"} 1475.0
+infergrid_scheduling_seconds_count 1475.0
+infergrid_scheduling_seconds_sum 3.3886635161106824
+# HELP infergrid_scheduling_seconds_created Transactional acquisition call duration
+# TYPE infergrid_scheduling_seconds_created gauge
+infergrid_scheduling_seconds_created 1.7966111024254236e+09
+# HELP infergrid_scheduling_decisions_total Candidate evaluations and placements
+# TYPE infergrid_scheduling_decisions_total counter
+infergrid_scheduling_decisions_total{outcome="scheduled",reason="none"} 1.0
+# HELP infergrid_scheduling_decisions_created Candidate evaluations and placements
+# TYPE infergrid_scheduling_decisions_created gauge
+infergrid_scheduling_decisions_created{outcome="scheduled",reason="none"} 1.7966111300412183e+09
+# HELP infergrid_model_load_seconds Runtime construction duration
+# TYPE infergrid_model_load_seconds histogram
+# HELP infergrid_loaded_models Currently cached immutable versions in this worker
+# TYPE infergrid_loaded_models gauge
+infergrid_loaded_models 0.0
+# HELP infergrid_active_jobs Active durable reservations
+# TYPE infergrid_active_jobs gauge
+infergrid_active_jobs 0.0
+# HELP infergrid_reserved_memory_bytes Durable active memory reservations
+# TYPE infergrid_reserved_memory_bytes gauge
+infergrid_reserved_memory_bytes 0.0
+# HELP infergrid_worker_transitions_total Observed health changes
+# TYPE infergrid_worker_transitions_total counter
+infergrid_worker_transitions_total{transition="lost"} 5.0
+infergrid_worker_transitions_total{transition="recovered"} 3.0
+infergrid_worker_transitions_total{transition="health"} 3.0
+# HELP infergrid_worker_transitions_created Observed health changes
+# TYPE infergrid_worker_transitions_created gauge
+infergrid_worker_transitions_created{transition="lost"} 1.796611104873962e+09
+infergrid_worker_transitions_created{transition="recovered"} 1.796611107435282e+09
+infergrid_worker_transitions_created{transition="health"} 1.796611113033975e+09
+# HELP infergrid_reschedule_seconds Lease-loss to subsequent placement delay
+# TYPE infergrid_reschedule_seconds histogram
+infergrid_reschedule_seconds_bucket{le="0.005"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.01"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.025"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.05"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.075"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.1"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.25"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.5"} 0.0
+infergrid_reschedule_seconds_bucket{le="0.75"} 0.0
+infergrid_reschedule_seconds_bucket{le="1.0"} 0.0
+infergrid_reschedule_seconds_bucket{le="2.5"} 2.0
+infergrid_reschedule_seconds_bucket{le="5.0"} 2.0
+infergrid_reschedule_seconds_bucket{le="7.5"} 2.0
+infergrid_reschedule_seconds_bucket{le="10.0"} 2.0
+infergrid_reschedule_seconds_bucket{le="+Inf"} 2.0
+infergrid_reschedule_seconds_count 2.0
+infergrid_reschedule_seconds_sum 4.028409242630005
+# HELP infergrid_reschedule_seconds_created Lease-loss to subsequent placement delay
+# TYPE infergrid_reschedule_seconds_created gauge
+infergrid_reschedule_seconds_created 1.7966111024255118e+09
+# HELP infergrid_cpu_utilization_ratio Host CPU utilization sample
+# TYPE infergrid_cpu_utilization_ratio gauge
+infergrid_cpu_utilization_ratio 0.0
+# HELP infergrid_worker_process_rss_bytes Worker supervisor resident memory
+# TYPE infergrid_worker_process_rss_bytes gauge
+infergrid_worker_process_rss_bytes 0.0
+# HELP infergrid_ram_available_bytes Allocation-aware available system memory
+# TYPE infergrid_ram_available_bytes gauge
+infergrid_ram_available_bytes 0.0
+# HELP infergrid_runtime_disk_free_bytes Available runtime temporary filesystem space
+# TYPE infergrid_runtime_disk_free_bytes gauge
+infergrid_runtime_disk_free_bytes 0.0
+# HELP infergrid_gpu_temperature_celsius Allocation-visible GPU temperature
+# TYPE infergrid_gpu_temperature_celsius gauge
+infergrid_gpu_temperature_celsius 0.0
+# HELP infergrid_gpu_power_watts Allocation-visible GPU power
+# TYPE infergrid_gpu_power_watts gauge
+infergrid_gpu_power_watts 0.0
+# HELP infergrid_output_tokens_total Authoritative completed generation tokens
+# TYPE infergrid_output_tokens_total counter
+infergrid_output_tokens_total 0.0
+# HELP infergrid_output_tokens_created Authoritative completed generation tokens
+# TYPE infergrid_output_tokens_created gauge
+infergrid_output_tokens_created 1.7966111024255884e+09
+# HELP infergrid_generation_seconds Completed nonstreaming generation latency
+# TYPE infergrid_generation_seconds histogram
+infergrid_generation_seconds_bucket{le="0.005"} 0.0
+infergrid_generation_seconds_bucket{le="0.01"} 0.0
+infergrid_generation_seconds_bucket{le="0.025"} 0.0
+infergrid_generation_seconds_bucket{le="0.05"} 0.0
+infergrid_generation_seconds_bucket{le="0.075"} 0.0
+infergrid_generation_seconds_bucket{le="0.1"} 0.0
+infergrid_generation_seconds_bucket{le="0.25"} 0.0
+infergrid_generation_seconds_bucket{le="0.5"} 0.0
+infergrid_generation_seconds_bucket{le="0.75"} 0.0
+infergrid_generation_seconds_bucket{le="1.0"} 0.0
+infergrid_generation_seconds_bucket{le="2.5"} 0.0
+infergrid_generation_seconds_bucket{le="5.0"} 0.0
+infergrid_generation_seconds_bucket{le="7.5"} 0.0
+infergrid_generation_seconds_bucket{le="10.0"} 0.0
+infergrid_generation_seconds_bucket{le="+Inf"} 0.0
+infergrid_generation_seconds_count 0.0
+infergrid_generation_seconds_sum 0.0
+# HELP infergrid_generation_seconds_created Completed nonstreaming generation latency
+# TYPE infergrid_generation_seconds_created gauge
+infergrid_generation_seconds_created 1.7966111024256327e+09
+# HELP infergrid_generation_ttft_seconds Streaming time to first content
+# TYPE infergrid_generation_ttft_seconds histogram
+infergrid_generation_ttft_seconds_bucket{le="0.005"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.01"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.025"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.05"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.075"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.1"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.25"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.5"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="0.75"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="1.0"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="2.5"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="5.0"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="7.5"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="10.0"} 0.0
+infergrid_generation_ttft_seconds_bucket{le="+Inf"} 0.0
+infergrid_generation_ttft_seconds_count 0.0
+infergrid_generation_ttft_seconds_sum 0.0
+# HELP infergrid_generation_ttft_seconds_created Streaming time to first content
+# TYPE infergrid_generation_ttft_seconds_created gauge
+infergrid_generation_ttft_seconds_created 1.796611102425673e+09
+# HELP infergrid_generation_itl_estimate_seconds Streaming mean inter-token interval estimate
+# TYPE infergrid_generation_itl_estimate_seconds histogram
+infergrid_generation_itl_estimate_seconds_bucket{le="0.005"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.01"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.025"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.05"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.075"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.1"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.25"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.5"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="0.75"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="1.0"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="2.5"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="5.0"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="7.5"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="10.0"} 0.0
+infergrid_generation_itl_estimate_seconds_bucket{le="+Inf"} 0.0
+infergrid_generation_itl_estimate_seconds_count 0.0
+infergrid_generation_itl_estimate_seconds_sum 0.0
+# HELP infergrid_generation_itl_estimate_seconds_created Streaming mean inter-token interval estimate
+# TYPE infergrid_generation_itl_estimate_seconds_created gauge
+infergrid_generation_itl_estimate_seconds_created 1.7966111024257047e+09
+# HELP infergrid_benchmark_latency_seconds Measured benchmark median latency
+# TYPE infergrid_benchmark_latency_seconds gauge
+# HELP infergrid_benchmark_artifact_bytes Measured artifact size
+# TYPE infergrid_benchmark_artifact_bytes gauge
+# HELP infergrid_benchmark_accuracy Measured held-out accuracy
+# TYPE infergrid_benchmark_accuracy gauge

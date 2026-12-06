@@ -23,6 +23,13 @@ CI scans dependencies and committed history; scanner execution must be observed
 before reporting a clean scan. Dependency scanning is a point-in-time check, not
 a guarantee. Do not publish unreviewed private metadata in benchmark artifacts.
 
+The full-history scan initially flagged 122 source-file SHA256 values whose JSON
+keys contain `api.py`. `.gitleaks.toml` retains all default rules and adds one
+exception requiring both a provenance JSON path and an exact source-filename /
+64-hex-digest line. Credential fields receive no exception. A generated synthetic
+credential still triggers the default detector; the full retained history then
+passes. Raw benchmark observations were preserved.
+
 ## Recorded GPU dependency findings
 
 The exact GPU environment audit reported three records representing two unique

@@ -3,6 +3,13 @@
 Real GPU Kubernetes execution remains **unvalidated**. SLURM CUDA evidence and
 CPU kind evidence do not establish CUDA execution under Kubernetes.
 
+This is a **conditional stretch** experiment. The original brief explicitly
+accepts real CPU Kubernetes plus GPU manifests and actual Amarel inference when
+no authorized GPU Kubernetes service is available. That mandatory fallback has
+executed, including current CPU pod recovery and two physical Amarel GPUs.
+The blocked stretch does not prevent core delivery. See the
+[Amarel policy check](amarel-kubernetes.md) and [current scope](remaining-requirements.md).
+
 ## Local hardware discovery (2026-12-06)
 
 - Windows `Win32_VideoController`: Intel Iris Xe only; no NVIDIA adapter or

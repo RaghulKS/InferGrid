@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "infergrid"
-version = "0.1.0rc1"
+version = "1.0.0"
 description = "Durable, resource-aware distributed inference with fenced recovery"
 requires-python = ">=3.12,<3.14"
 license = "MIT"
 authors = [{name = "RaghulKS"}]
 dependencies = [
-  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "grpcio>=1.78,<2",
-  "protobuf>=6.33.5,<8", "pydantic>=2.10,<3", "numpy>=2.2,<3",
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "grpcio>=1.86,<2",
+  "protobuf>=7.35.1,<8", "pydantic>=2.10,<3", "numpy>=2.2,<3",
   "httpx>=0.28,<1", "prometheus-client>=0.21,<1", "psutil>=7,<8",
 ]
 
@@ -22,7 +22,7 @@ evaluation = ["scikit-learn>=1.6,<2", "skl2onnx>=1.19,<2", "onnx>=1.18,<2", "onn
 gpu = ["nvidia-ml-py>=12,<14"]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.14,<1", "grpcio-tools>=1.78,<2", "mypy>=1.19,<2", "pip-audit>=2.9,<3", "pyyaml>=6,<7"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.14,<1", "grpcio-tools>=1.86,<2", "mypy>=1.19,<2", "pip-audit>=2.9,<3", "pyyaml>=6,<7"]
 
 [project.scripts]
 infergrid = "infergrid.cli:main"

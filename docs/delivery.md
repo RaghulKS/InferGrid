@@ -14,12 +14,20 @@ two-controller failover, durable registry lifecycle and safe input metadata, liv
 new metrics/dashboard queries, and all 19 rendered figure topics. See the
 [current acceptance overlay](remaining-requirements.md) and [progress](progress.md).
 
-**The project is not declared fully complete.** The owned two-GPU request is still
-queued, so physical one-versus-two GPU execution is unvalidated. GPU Kubernetes
-is blocked by the executed Amarel networking/cgroup prerequisite result; an
-administrator-supported resource is required. Current committed core/tooling passed
+Physical multi-GPU execution has also passed on two distinct A100-PCIE-40GB
+devices: 128 jobs at each worker count, observed overlap, per-device CUDA evidence
+and a 1e-4 CPU correctness gate. Two workers were slower here (57.61 to 18.90 RPS).
+Current CPU Kubernetes active recovery/scaling/persistent restart passed.
+
+**Final release qualification remains pending.** The original brief's mandatory
+fallback is satisfied: real CPU Kubernetes, GPU manifests and Amarel distributed
+GPU execution. A verified-key hybrid authentication probe failed; the separately
+executed in-allocation controller/workers are the documented permitted alternative,
+not an integrated cross-network hybrid claim. Actual GPU Kubernetes remains a
+conditional policy-blocked extension and does not prevent core delivery.
+Current committed core/tooling passed
 162 local tests with zero skips, lint/format/type checks and a separate privacy
-review; the CPU dependency audit is clean. Kubernetes regression, remote CI/history
+review; the CPU dependency audit is clean. Final source, remote CI/history
 scanning and release reconciliation remain active. No all-green remote CI claim
 is made before its actual run completes.
 

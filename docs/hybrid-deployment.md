@@ -20,3 +20,10 @@ on shared university nodes is required or authorized by this example.
 
 GPU Kubernetes manifests, CPU Kubernetes execution and SLURM GPU execution are
 separate validation categories. Only actual executed evidence changes status.
+
+The retained [compute-to-login prerequisite check](../benchmarks/results/gpu/hybrid-path-preflight.json)
+used a verified pinned SSH host key and failed noninteractive authentication.
+No account authorization, public listener or shared network policy was changed.
+This is evidence for the tested path only. The delivered deployment uses the
+original brief's permitted alternative: real CPU Kubernetes locally, plus a real
+authenticated control plane and GPU workers inside owned Slurm allocations.

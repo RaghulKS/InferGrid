@@ -127,6 +127,38 @@ def main(root, output):
             "Sequential actual runs; memory includes KV reservation; no general quality claim",
         )
 
+    multi = read("gpu/multi-gpu/result.json")
+    if multi and multi.get("passed"):
+        read("gpu/multi-gpu/source-manifest.json")
+        rows = sorted(multi["suites"], key=lambda row: row["worker_count"])
+        x = [row["worker_count"] for row in rows]
+        fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+        axes[0].bar(x, [row["requests_per_second"] for row in rows], color="#196b80")
+        axes[0].set_ylabel("Successful service requests / second")
+        for quantile in ("p50", "p95", "p99"):
+            axes[1].plot(
+                x, [row["latency_seconds"][quantile] for row in rows], "o-", label=quantile.upper()
+            )
+        axes[1].set_ylabel("Client latency including client wait (seconds)")
+        axes[1].legend()
+        workers = sorted({worker for row in rows for worker in row["placement_counts"]})
+        bottom = np.zeros(len(rows))
+        for worker in workers:
+            counts = [row["placement_counts"].get(worker, 0) for row in rows]
+            axes[2].bar(x, counts, bottom=bottom, label=worker)
+            bottom += np.asarray(counts)
+        axes[2].set_ylabel("Completed requests by worker")
+        axes[2].legend()
+        for axis in axes:
+            axis.set_xlabel("Independent allocated GPU workers")
+            axis.set_xticks(x)
+        model = ", ".join(sorted({device["device"]["model"] for device in multi["devices"]}))
+        save(
+            fig,
+            "gpu-worker-scaling.svg",
+            f"Actual {model}: 128 jobs/point, least-loaded, tiny ONNX workload; two workers slower",
+        )
+
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     plotted = False
     for name, label in (
@@ -375,7 +407,11 @@ def main(root, output):
             "Scheduling policies",
             [cpu_fig / "cpu-policies.svg", output / "logical-fleet-scheduler.svg"],
         ),
-        (7, "Actual CPU-worker scaling", [cpu_fig / "cpu-worker-scaling.svg"]),
+        (
+            7,
+            "Actual CPU/GPU-worker scaling",
+            [cpu_fig / "cpu-worker-scaling.svg", output / "gpu-worker-scaling.svg"],
+        ),
         (8, "Actual GPU utilization", [output / "gpu-telemetry.svg"]),
         (9, "Actual GPU device memory", [output / "gpu-telemetry.svg"]),
         (

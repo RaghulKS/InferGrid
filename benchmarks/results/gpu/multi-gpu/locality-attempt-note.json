@@ -1,0 +1,7 @@
+{
+  "result_file": "locality-attempt.json",
+  "sha256": "aebe80249143ba33068ef61129d0e3a2724152a5db7190b15ce44d92c53e3d22",
+  "passed": false,
+  "interpretation": "Both allocated L40S devices executed CUDA probe kernels, but default locality policy sent all service requests to already warm gpu-0. Two-worker participation gate correctly failed; not a multiworker scaling success.",
+  "retry_policy": "least-loaded, identical one-versus-two configuration, numerical CPU-output gate"
+}
