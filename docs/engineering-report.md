@@ -3,9 +3,11 @@
 InferGrid executes actual inference through durable admission, typed gRPC workers,
 validated immutable artifacts and fenced result publication. This report separates
 executed hardware/software evidence from explicit simulation. **Physical two-GPU
-execution and GPU worker OOM recovery have passed.** GPU Kubernetes execution is
-a blocked conditional extension; the original scope's CPU Kubernetes plus real
-SLURM GPU fallback has executed. [Core release CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
+execution and GPU worker OOM recovery have passed.** Actual GPU Kubernetes
+execution, pod replacement and controlled active-lease recovery have now also
+passed on an RTX 2060 under WSL2/K3s. The retained evidence and boundaries are
+in [GPU Kubernetes validation](gpu-kubernetes.md). The original CPU Kubernetes/SLURM
+fallback remains valid as historical qualification. [Core release CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
 passed all 164 tests, CPU Kubernetes, dependency/history scans and documentation
 checks. The report preserves experimental limits rather than asserting production SLOs.
 
@@ -26,12 +28,12 @@ checks. The report preserves experimental limits rather than asserting productio
 | Logical fleet | `benchmarks/results/logical-fleet/suite.json` | Real scheduler-call costs; simulated descriptors, service, queue and utilization. Zero physical GPUs. |
 
 Dirty-tree experiments retain source hashes/snapshots instead of being relabeled
-as a later final commit. GPU ONNX and original vLLM artifacts retain their original
-commits (`b0c3bee…` and `da342d4…`). New quantized execution records
-`6a2334c…-dirty` plus its executed-source archive hash. CPU service snapshots and
+as a later final commit. GPU ONNX and original vLLM artifacts map to rewritten
+commits (`cd30abb…` and `97a67a5…`). The new quantized execution maps to
+`15c43c3…-dirty` plus its executed-source archive hash. CPU service snapshots and
 fault-case source identities remain inspectable. Model revisions, data hashes,
 runtime versions, configuration and raw observations accompany the results.
-The successful physical two-GPU run pins exact committed source `9d1ab39d687e3a2781c3d2e9c024b994bba77b0c`
+The successful physical two-GPU run pins exact committed source `07778d866380895be1ddfe5fab5390d849013545`
 and archive SHA-256 `69634d757bdc610034c515e99f54608368da49151f8e0c21e2460f7709bd72db`.
 
 Reproduce the CPU suite with [cpu-experiments.md](cpu-experiments.md), GPU runs with
@@ -334,9 +336,9 @@ next real ONNX GPU job succeeded with no lost job. A safe allocation-kernel prob
 confirmed CUDA-node execution before the failing request. Its events, provider
 profile and source hash are in `benchmarks/results/gpu/worker-oom/gpu-worker-oom.json`.
 This establishes actual request-level GPU OOM retry and subsequent worker health.
-GPU-pod failure recovery remains unvalidated as part of the blocked conditional
-GPU Kubernetes extension; actual CPU-pod recovery and actual SLURM GPU execution
-satisfy the original scope's permitted fallback.
+That OOM run did not test GPU-pod failure. The separate RTX 2060 Kubernetes
+qualification now records actual pod replacement and controlled active-lease
+recovery; see [GPU Kubernetes](gpu-kubernetes.md) for its precise fault boundary.
 
 ## Observability, networking and remaining scaling limits
 
@@ -392,8 +394,9 @@ environment exists, and classifies actual GPU Kubernetes as conditional stretch
 work that must not prevent core delivery. The discovered route denied its GPU
 Kubernetes network preflight and lacked subordinate-ID setup for an alternate
 user-namespace route. No shared cluster plugin, node or account configuration was
-changed. That conditional extension remains blocked; the permitted fallback is
-executed, and CPU Kubernetes is not described as GPU Kubernetes.
+changed. That Amarel route remains blocked; the separate RTX 2060 WSL2/K3s
+experiment now validates the conditional GPU-pod extension. The permitted
+fallback remains executed, and CPU evidence is not relabeled as GPU execution.
 
 The tested compute-to-login SSH tunnel path also failed noninteractive
 authentication using its verified pinned host key, with no account/host changes.

@@ -26,6 +26,21 @@ def visible_cuda_uuid():
     return "GPU-" + str(uuid.UUID(bytes=bytes(identity)))
 
 
+def visible_cuda_name():
+    """Query the single allocation-visible device when WSL NVML returns bad text."""
+    import ctypes
+
+    visible_cuda_uuid()  # Recheck the single-device boundary before using ordinal zero.
+    driver = ctypes.CDLL("nvcuda.dll" if os.name == "nt" else "libcuda.so.1")
+    device = ctypes.c_int()
+    name = ctypes.create_string_buffer(256)
+    if driver.cuDeviceGet(ctypes.byref(device), 0) or driver.cuDeviceGetName(
+        name, len(name), device
+    ):
+        raise ValueError("cannot resolve allocation device name")
+    return name.value.decode("utf-8")
+
+
 def discover(provider="CPUExecutionProvider"):
     info = {
         "os": platform.system(),
@@ -74,9 +89,12 @@ def discover(provider="CPUExecutionProvider"):
             identity = nv.nvmlDeviceGetUUID(handle)
             if isinstance(identity, bytes):
                 identity = identity.decode()
-            name = nv.nvmlDeviceGetName(handle)
-            if isinstance(name, bytes):
-                name = name.decode()
+            try:
+                name = nv.nvmlDeviceGetName(handle)
+                if isinstance(name, bytes):
+                    name = name.decode()
+            except UnicodeDecodeError:
+                name = visible_cuda_name()
             data = {
                 "uuid": identity,
                 "model": name,

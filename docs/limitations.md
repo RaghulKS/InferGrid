@@ -26,7 +26,9 @@
   pruning and large physical fleets remain unvalidated. GPTQ has a small pinned
   public-corpus likelihood comparison; it does not establish general task quality.
 - Amarel's executed container-network prerequisite check was explicitly denied by
-  administrator policy. GPU Kubernetes remains open; see amarel-kubernetes.md.
+  administrator policy. Separate RTX 2060 WSL2/K3s GPU pod inference and controlled
+  recovery now pass; this does not grant Kubernetes networking access on Amarel.
+  See gpu-kubernetes.md and amarel-kubernetes.md.
 - CLI focuses on supported operations; it does not implement every illustrative command in
   the initial brief. See `infergrid --help` for actual syntax.
 - The tested vLLM environment needs a pinned upstream metadata-import backport to

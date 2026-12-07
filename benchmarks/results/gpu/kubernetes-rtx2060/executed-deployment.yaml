@@ -1,0 +1,382 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    app.kubernetes.io/part-of: infergrid
+    pod-security.kubernetes.io/enforce: restricted
+  name: infergrid
+---
+apiVersion: v1
+automountServiceAccountToken: false
+kind: ServiceAccount
+metadata:
+  name: infergrid
+  namespace: infergrid
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infergrid-control
+  namespace: infergrid
+spec:
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+  - name: grpc
+    port: 50051
+    targetPort: grpc
+  selector:
+    app: infergrid-control
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infergrid-worker-metrics
+  namespace: infergrid
+spec:
+  clusterIP: None
+  ports:
+  - name: metrics
+    port: 9101
+    targetPort: metrics
+  selector:
+    app: infergrid-worker
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: infergrid-artifacts
+  namespace: infergrid
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: infergrid-state
+  namespace: infergrid
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infergrid-control
+  namespace: infergrid
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infergrid-control
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: infergrid-control
+        app.kubernetes.io/part-of: infergrid
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - serve
+        - --db
+        - /state/infergrid.db
+        - --artifacts
+        - /artifacts
+        - --host
+        - 0.0.0.0
+        env:
+        - name: INFERGRID_ALLOW_INSECURE
+          value: '1'
+        - name: INFERGRID_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: infergrid-auth
+        image: infergrid:local
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+        name: control
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 50051
+          name: grpc
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: '2'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 2
+        volumeMounts:
+        - mountPath: /state
+          name: state
+        - mountPath: /artifacts
+          name: artifacts
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      initContainers:
+      - command:
+        - python
+        - /app/scripts/prepare_models.py
+        - --output
+        - /artifacts
+        - --repetitions
+        - '10'
+        image: infergrid:local
+        imagePullPolicy: IfNotPresent
+        name: prepare-artifact
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2Gi
+          requests:
+            cpu: '1'
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /artifacts
+          name: artifacts
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        nvidia.com/gpu.present: 'true'
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: infergrid
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - effect: NoSchedule
+        key: nvidia.com/gpu
+        operator: Exists
+      volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: infergrid-state
+      - name: artifacts
+        persistentVolumeClaim:
+          claimName: infergrid-artifacts
+      - emptyDir:
+          sizeLimit: 256Mi
+        name: tmp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infergrid-worker
+  namespace: infergrid
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infergrid-worker
+  template:
+    metadata:
+      labels:
+        app: infergrid-worker
+        app.kubernetes.io/part-of: infergrid
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: infergrid-control
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - worker
+        - --target
+        - infergrid-control:50051
+        - --artifacts
+        - /artifacts
+        - --id
+        - $(POD_NAME)
+        - --provider
+        - CUDAExecutionProvider
+        - --capacity
+        - '8'
+        - --metrics-host
+        - 0.0.0.0
+        - --metrics-port
+        - '9101'
+        - --batch-wait-ms
+        - '5'
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: INFERGRID_ALLOW_INSECURE
+          value: '1'
+        - name: INFERGRID_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: infergrid-auth
+        - name: CUDA_VISIBLE_DEVICES
+          value: '0'
+        image: infergrid:gpu-validated
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text())
+              < 60
+          failureThreshold: 3
+          periodSeconds: 10
+          timeoutSeconds: 5
+        name: worker
+        ports:
+        - containerPort: 9101
+          name: metrics
+        readinessProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text())
+              < 30
+          periodSeconds: 5
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: '4'
+            memory: 8Gi
+            nvidia.com/gpu: '1'
+          requests:
+            cpu: '1'
+            memory: 2Gi
+            nvidia.com/gpu: '1'
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - import pathlib,time; assert time.time()-float(pathlib.Path('/tmp/infergrid-worker-ready').read_text())
+              < 30
+          failureThreshold: 24
+          periodSeconds: 5
+          timeoutSeconds: 5
+        volumeMounts:
+        - mountPath: /artifacts
+          name: artifacts
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      nodeSelector:
+        nvidia.com/gpu.present: 'true'
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: infergrid
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - effect: NoSchedule
+        key: nvidia.com/gpu
+        operator: Exists
+      volumes:
+      - name: artifacts
+        persistentVolumeClaim:
+          claimName: infergrid-artifacts
+      - emptyDir:
+          sizeLimit: 256Mi
+        name: tmp
+  strategy:
+    type: Recreate
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: infergrid-private
+  namespace: infergrid
+spec:
+  egress:
+  - ports:
+    - port: 8080
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 9101
+      protocol: TCP
+    to:
+    - podSelector: {}
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+  ingress:
+  - from:
+    - podSelector: {}
+    ports:
+    - port: 8080
+      protocol: TCP
+    - port: 50051
+      protocol: TCP
+    - port: 9101
+      protocol: TCP
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress

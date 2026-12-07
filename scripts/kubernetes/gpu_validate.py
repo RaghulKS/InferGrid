@@ -8,7 +8,7 @@ import json
 import os
 import subprocess
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -60,9 +60,36 @@ print(json.dumps({'manifest': gpu.model_dump(), 'payload': payload, 'expected': 
     'runtime_output': output, 'kernel_events_by_provider': dict(counts),
     'gpu_count': len(devices), 'devices': devices, 'driver': str(info.get('driver', '')),
     'profile_scope': 'separate ORT session in the InferGrid worker pod',
+    'runtime_versions': {'onnxruntime': ort.__version__, 'numpy': np.__version__},
     'raw_profile': events}))
 profile.unlink()
 """
+
+
+def local_worker_pid(pod: dict, endpoint: str) -> tuple[int, str]:
+    """Resolve a host-local CRI task only after validating its pod UID and cgroup."""
+    container = next(c for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
+    container_id = container["containerID"].removeprefix("containerd://")
+    inspected = json.loads(
+        subprocess.run(
+            ["crictl", "--runtime-endpoint", endpoint, "inspect", container_id],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        ).stdout
+    )
+    status = inspected["status"]
+    pid = int(inspected["info"]["pid"])
+    if (
+        status["id"] != container_id
+        or status["metadata"]["name"] != "worker"
+        or status["labels"].get("io.kubernetes.pod.uid") != pod["metadata"]["uid"]
+        or pid <= 1
+        or container_id not in Path(f"/proc/{pid}/cgroup").read_text()
+    ):
+        raise ValueError("local CRI task does not match the UID-verified worker")
+    return pid, container_id
 
 
 def kubectl(context: str, namespace: str, *args: str) -> str:
@@ -179,7 +206,7 @@ def forward(context: str, namespace: str, port: int, log_path: Path):
                     process.wait()
 
 
-def infer(client: httpx.Client, manifest: ModelManifest, probe: dict) -> dict:
+def submit(client: httpx.Client, manifest: ModelManifest, probe: dict) -> str:
     response = client.post(
         "/v1/jobs",
         json={
@@ -192,7 +219,11 @@ def infer(client: httpx.Client, manifest: ModelManifest, probe: dict) -> dict:
         },
     )
     response.raise_for_status()
-    job_id = response.json()["id"]
+    return response.json()["id"]
+
+
+def infer(client: httpx.Client, manifest: ModelManifest, probe: dict, job_id=None) -> dict:
+    job_id = job_id or submit(client, manifest, probe)
     until = time.monotonic() + 130
     while time.monotonic() < until:
         response = client.get(f"/v1/jobs/{job_id}")
@@ -220,7 +251,13 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path(".local/gpu-kubernetes-evidence.json"))
     parser.add_argument("--port", type=int, default=18081)
     parser.add_argument("--restart-worker", action="store_true")
+    parser.add_argument("--interrupt-worker", action="store_true")
+    parser.add_argument("--local-cri-endpoint")
     args = parser.parse_args()
+    if args.interrupt_worker and not args.local_cri_endpoint:
+        parser.error("--interrupt-worker requires an explicit host-local --local-cri-endpoint")
+    if args.interrupt_worker and not args.restart_worker:
+        parser.error("--interrupt-worker requires --restart-worker")
     owner = json.loads(args.ownership.read_text())
 
     def kube(*parts):
@@ -235,6 +272,13 @@ def main() -> None:
         raise ValueError("validate the single-worker GPU overlay without terminating pods")
     pod = pods[0]
     worker = validate_worker(pod, sets, deployment["metadata"]["uid"])
+    if args.interrupt_worker:
+        worker_args = worker.get("args", [])
+        if (
+            "--batch-wait-ms" not in worker_args
+            or float(worker_args[worker_args.index("--batch-wait-ms") + 1]) < 1000
+        ):
+            raise ValueError("interrupt test requires an explicit >=1000ms test batch window")
     probe = json.loads(
         kube("exec", pod["metadata"]["name"], "-c", "worker", "--", "python", "-c", POD_PROBE)
     )
@@ -249,6 +293,7 @@ def main() -> None:
         "gpu_validation": False,
         "pod_uid": pod["metadata"]["uid"],
         "resources": worker["resources"],
+        "worker_args": worker["args"],
         "images": [
             {"name": status["name"], "image_id": status.get("imageID", "")}
             for status in pod.get("status", {}).get("containerStatuses", [])
@@ -267,7 +312,48 @@ def main() -> None:
                 raise ValueError("job was not executed by the verified GPU pod")
             report["job"] = job
             if args.restart_worker:
-                kube("delete", "pod", pod["metadata"]["name"], "--wait=true", "--timeout=120s")
+                interrupted = None
+                if args.interrupt_worker:
+                    import signal
+
+                    pid, container_id = local_worker_pid(pod, args.local_cri_endpoint)
+                    interrupted_id = submit(client, manifest, probe)
+                    until = time.monotonic() + 20
+                    while time.monotonic() < until:
+                        response = client.get(f"/v1/jobs/{interrupted_id}")
+                        response.raise_for_status()
+                        candidate = response.json()
+                        if candidate["state"] in {"scheduled", "running"}:
+                            interrupted = candidate
+                            break
+                        if candidate["state"] in {"succeeded", "failed", "expired", "cancelled"}:
+                            raise RuntimeError("job finished before fault; no interruption claimed")
+                        time.sleep(0.01)
+                    if not interrupted or interrupted["worker_id"] != pod["metadata"]["name"]:
+                        raise RuntimeError("no active job on the UID-verified GPU worker")
+                    if container_id not in Path(f"/proc/{pid}/cgroup").read_text():
+                        raise ValueError("owned worker PID changed before fault")
+                    os.kill(pid, signal.SIGSTOP)
+                    report["active_at_deletion"] = {
+                        key: interrupted[key]
+                        for key in ("id", "state", "worker_id", "generation", "attempts")
+                    }
+                delete_args = ["--grace-period=0", "--force"] if interrupted else []
+                try:
+                    kube(
+                        "delete",
+                        "pod",
+                        pod["metadata"]["name"],
+                        "--wait=true",
+                        "--timeout=120s",
+                        *delete_args,
+                    )
+                except BaseException:
+                    if interrupted:
+                        with suppress(OSError):
+                            if container_id in Path(f"/proc/{pid}/cgroup").read_text():
+                                os.kill(pid, signal.SIGCONT)
+                    raise
                 kube("rollout", "status", "deployment/infergrid-worker", "--timeout=150s")
                 replacements = json.loads(
                     kube("get", "pods", "-l", "app=infergrid-worker", "-o", "json")
@@ -300,6 +386,24 @@ def main() -> None:
                     "probe": replacement_probe,
                     "scope": "post-restart inference; no in-flight retry claim",
                 }
+                if interrupted:
+                    retried = infer(client, manifest, probe, interrupted["id"])
+                    report["interrupted_job_recovery"] = retried
+                    if (
+                        retried["attempts"] <= interrupted["attempts"]
+                        or retried["generation"] <= interrupted["generation"]
+                        or retried["worker_id"] != replacement["metadata"]["name"]
+                    ):
+                        args.output.with_suffix(".failed.json").write_text(
+                            json.dumps(report, indent=2) + "\n"
+                        )
+                        raise ValueError("interrupted GPU job did not recover with a newer lease")
+                    report["pod_recovery"]["scope"] = (
+                        "verified worker PID 1 paused during controlled batching window, "
+                        "then its pod deleted; "
+                        "newer-generation retry and post-restart CUDA inference; "
+                        "not GPU kernel preemption"
+                    )
     report.update(gpu_validation=True, finished_at=datetime.now(UTC).isoformat())
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"gpu_validation": True, "evidence": str(args.output)}))

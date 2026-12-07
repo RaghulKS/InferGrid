@@ -1,0 +1,32 @@
+{
+  "base_commit": "3cf1c6101a89e4f3be6049902e803e6dec2a399a",
+  "runtime_source": "base commit plus inventory.py correction; base image package metadata remains 1.0.0",
+  "gpu_image_build": "infergrid:gpu-cuda12 built with ONNXRUNTIME_GPU_VERSION=1.26.0; thin derived image copies corrected inventory.py",
+  "derived_dockerfile": "FROM infergrid:gpu-cuda12\nCOPY src/infergrid/inventory.py /app/.venv/lib/python3.12/site-packages/infergrid/inventory.py\n",
+  "source_sha256": {
+    "src/infergrid/inventory.py": "b44f90ff39060dbd2b22755a1f6ff78265845284f8a58cc75109d5720610a698",
+    "scripts/kubernetes/gpu_validate.py": "9cc38e04a9a34196493e8cd0010f97f76785fd255233fd4f95fb1be7be3b6969",
+    "deploy/docker/Dockerfile.gpu": "e837c8912b83d7b07c30bd87da16b1e55cd7005e3439668d720c1dfb25ea8b6e",
+    "deploy/kubernetes/overlays/gpu/worker.yaml": "92c479b2f7511849b75d97107380a70ca8173defd2dc65a8ab9530ed05fb0889"
+  },
+  "patch_sha256": "ef831008532633d1da876c8c657986fe3ddeb7906e7e209d28cfe45a85432ab1",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 2060",
+    "vram_mib": 6144,
+    "windows_driver": "555.99",
+    "host": "Windows 10 Home 22H2, Ubuntu 24.04 under WSL2",
+    "gpu_count": 1
+  },
+  "software": {
+    "kubernetes": "v1.37.3+k3s1",
+    "nvidia_device_plugin": "v0.20.2",
+    "nvidia_container_toolkit": "1.20.2",
+    "onnxruntime_gpu": "1.26.0"
+  },
+  "limits": [
+    "Single-node, single-GPU development validation",
+    "Active fault pauses the verified host-local CRI worker task during a 1000ms batching window, then deletes its pod",
+    "Not an interrupted GPU kernel, multi-node GPU cluster, or production SLO test",
+    "ORT kernel profile uses a separate session in each verified worker pod"
+  ]
+}

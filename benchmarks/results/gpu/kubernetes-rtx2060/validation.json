@@ -1,0 +1,17 @@
+{
+  "tests": 170,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_s": 19.213,
+  "platform": "Ubuntu 24.04 WSL2, real PostgreSQL Docker integration enabled",
+  "checks": {
+    "ruff": "passed",
+    "format": "passed",
+    "mypy": "passed",
+    "docs": "passed",
+    "protocol_regeneration": "unchanged"
+  },
+  "dependency_audits": "No known vulnerabilities in pinned CPU/dev environment and exact CUDA12 image package set at check time; historical Amarel vLLM advisories remain documented",
+  "executed_hardware_provenance": "provenance.json preserves the hardware run source snapshots separately from final release code"
+}

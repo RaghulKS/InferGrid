@@ -37,9 +37,11 @@ def test_token_file_rotation_preserves_explicit_auth(tmp_path, monkeypatch):
         security.service_token()
 
 
-def test_remapped_cuda_ordinal_uses_driver_uuid_not_nvml_index(monkeypatch):
+@pytest.mark.parametrize("invalid_nvml_name", [False, True])
+def test_remapped_cuda_ordinal_uses_driver_uuid_not_nvml_index(monkeypatch, invalid_nvml_name):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
     monkeypatch.setattr(inventory, "visible_cuda_uuid", lambda: "GPU-allocated-physical-one")
+    monkeypatch.setattr(inventory, "visible_cuda_name", lambda: "Test allocated GPU")
     calls = []
 
     def by_uuid(value):
@@ -57,7 +59,7 @@ def test_remapped_cuda_ordinal_uses_driver_uuid_not_nvml_index(monkeypatch):
         nvmlDeviceGetHandleByIndex=by_index,
         nvmlDeviceGetMemoryInfo=lambda h: SimpleNamespace(total=1024, free=800, used=224),
         nvmlDeviceGetUUID=lambda h: "GPU-allocated-physical-one",
-        nvmlDeviceGetName=lambda h: "Test allocated GPU",
+        nvmlDeviceGetName=lambda h: b"\xff" if invalid_nvml_name else "Test allocated GPU",
         nvmlDeviceGetUtilizationRates=lambda h: SimpleNamespace(gpu=20),
         nvmlDeviceGetTemperature=lambda h, sensor: 40,
         nvmlDeviceGetPowerUsage=lambda h: 50000,
@@ -69,6 +71,7 @@ def test_remapped_cuda_ordinal_uses_driver_uuid_not_nvml_index(monkeypatch):
     result = inventory.discover("CUDAExecutionProvider")
     assert result["gpu_uuids"] == ["GPU-allocated-physical-one"]
     assert result["gpus"][0]["free_bytes"] == 800
+    assert result["gpus"][0]["model"] == "Test allocated GPU"
     assert calls == ["GPU-allocated-physical-one"]
 
 

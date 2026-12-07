@@ -1,7 +1,9 @@
 """GPU validation guards use fixtures; these tests do not validate real hardware."""
 
 import importlib.util
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -122,3 +124,36 @@ def test_gpu_overlay_provisions_actual_onnx_artifacts():
     assert "--reference-only" not in init["command"]
     assert "prepare_models.py" in " ".join(init["command"])
     assert init["resources"]["limits"]["memory"] == "2Gi"
+
+
+@pytest.mark.parametrize("mismatch", [None, "pod", "container", "pid", "cgroup"])
+def test_local_fault_requires_matching_cri_identity_and_cgroup(monkeypatch, mismatch):
+    pod = {
+        "metadata": {"uid": "owned-pod"},
+        "status": {"containerStatuses": [{"name": "worker", "containerID": "containerd://abc"}]},
+    }
+    inspected = {
+        "status": {
+            "id": "abc",
+            "metadata": {"name": "worker"},
+            "labels": {"io.kubernetes.pod.uid": "owned-pod"},
+        },
+        "info": {"pid": 22},
+    }
+    if mismatch == "pod":
+        inspected["status"]["labels"]["io.kubernetes.pod.uid"] = "another-pod"
+    if mismatch == "container":
+        inspected["status"]["id"] = "another-container"
+    if mismatch == "pid":
+        inspected["info"]["pid"] = 1
+    monkeypatch.setattr(
+        gpu.subprocess, "run", lambda *a, **kw: SimpleNamespace(stdout=json.dumps(inspected))
+    )
+    monkeypatch.setattr(
+        Path, "read_text", lambda *a, **kw: "other" if mismatch == "cgroup" else "/abc"
+    )
+    if mismatch:
+        with pytest.raises(ValueError, match="UID-verified"):
+            gpu.local_worker_pid(pod, "unix:///owned/socket")
+    else:
+        assert gpu.local_worker_pid(pod, "unix:///owned/socket") == (22, "abc")

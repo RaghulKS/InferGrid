@@ -1,0 +1,1880 @@
+{
+  "started_at": "2026-12-07T22:23:20.027972+00:00",
+  "gpu_validation": true,
+  "pod_uid": "f3aa0b99-1b0c-4408-8c6e-047a89ff29ef",
+  "resources": {
+    "limits": {
+      "cpu": "4",
+      "memory": "8Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "1",
+      "memory": "2Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "images": [
+    {
+      "name": "worker",
+      "image_id": "sha256:9456e3b5a4d591fe1e097d40d16bdf67eb3d5f7baf2cbe442f74998e6d3ec7db"
+    }
+  ],
+  "probe": {
+    "manifest": {
+      "id": "iris",
+      "version": "fp32-cuda",
+      "runtime": "onnx",
+      "path": "iris-fp32.onnx",
+      "sha256": "d720f068033116939e0551f37945d6c1bb74062594367f5a138f37d57d5834cc",
+      "size_bytes": 2084,
+      "precision": "fp32",
+      "input_width": 4,
+      "output_width": 3,
+      "memory_mb": 16,
+      "accelerator": "cuda",
+      "license": "MIT (generated model); CC-BY-4.0 (Iris data)",
+      "provenance": "sklearn.datasets.load_iris; deterministic stratified split, seed=42",
+      "numerical_gate": {
+        "inputs": [
+          [
+            5.900000095367432,
+            3.0,
+            4.199999809265137,
+            1.5
+          ],
+          [
+            5.0,
+            3.200000047683716,
+            1.2000000476837158,
+            0.20000000298023224
+          ],
+          [
+            6.300000190734863,
+            3.299999952316284,
+            4.699999809265137,
+            1.600000023841858
+          ],
+          [
+            4.800000190734863,
+            3.4000000953674316,
+            1.600000023841858,
+            0.20000000298023224
+          ],
+          [
+            6.5,
+            3.0,
+            5.199999809265137,
+            2.0
+          ],
+          [
+            5.199999809265137,
+            3.4000000953674316,
+            1.399999976158142,
+            0.20000000298023224
+          ],
+          [
+            6.599999904632568,
+            2.9000000953674316,
+            4.599999904632568,
+            1.2999999523162842
+          ],
+          [
+            5.0,
+            3.299999952316284,
+            1.399999976158142,
+            0.20000000298023224
+          ],
+          [
+            6.400000095367432,
+            2.799999952316284,
+            5.599999904632568,
+            2.200000047683716
+          ],
+          [
+            4.699999809265137,
+            3.200000047683716,
+            1.2999999523162842,
+            0.20000000298023224
+          ],
+          [
+            6.300000190734863,
+            2.700000047683716,
+            4.900000095367432,
+            1.7999999523162842
+          ],
+          [
+            6.099999904632568,
+            2.5999999046325684,
+            5.599999904632568,
+            1.399999976158142
+          ],
+          [
+            6.199999809265137,
+            2.9000000953674316,
+            4.300000190734863,
+            1.2999999523162842
+          ],
+          [
+            5.599999904632568,
+            3.0,
+            4.5,
+            1.5
+          ],
+          [
+            5.599999904632568,
+            2.5,
+            3.9000000953674316,
+            1.100000023841858
+          ],
+          [
+            5.099999904632568,
+            3.299999952316284,
+            1.7000000476837158,
+            0.5
+          ],
+          [
+            5.0,
+            2.299999952316284,
+            3.299999952316284,
+            1.0
+          ],
+          [
+            5.099999904632568,
+            3.700000047683716,
+            1.5,
+            0.4000000059604645
+          ],
+          [
+            5.699999809265137,
+            2.799999952316284,
+            4.5,
+            1.2999999523162842
+          ],
+          [
+            6.900000095367432,
+            3.0999999046325684,
+            5.099999904632568,
+            2.299999952316284
+          ],
+          [
+            6.699999809265137,
+            3.0999999046325684,
+            5.599999904632568,
+            2.4000000953674316
+          ],
+          [
+            4.400000095367432,
+            3.200000047683716,
+            1.2999999523162842,
+            0.20000000298023224
+          ],
+          [
+            5.0,
+            3.4000000953674316,
+            1.5,
+            0.20000000298023224
+          ],
+          [
+            6.300000190734863,
+            2.799999952316284,
+            5.099999904632568,
+            1.5
+          ],
+          [
+            4.900000095367432,
+            2.4000000953674316,
+            3.299999952316284,
+            1.0
+          ],
+          [
+            5.400000095367432,
+            3.700000047683716,
+            1.5,
+            0.20000000298023224
+          ],
+          [
+            5.800000190734863,
+            2.700000047683716,
+            4.099999904632568,
+            1.0
+          ],
+          [
+            7.699999809265137,
+            2.799999952316284,
+            6.699999809265137,
+            2.0
+          ],
+          [
+            6.400000095367432,
+            2.700000047683716,
+            5.300000190734863,
+            1.899999976158142
+          ],
+          [
+            6.0,
+            3.0,
+            4.800000190734863,
+            1.7999999523162842
+          ]
+        ],
+        "expected": [
+          [
+            0.0,
+            1.0,
+            6.990855761488406e-38
+          ],
+          [
+            1.0,
+            3.210830534544892e-171,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.7533938762411285e-26
+          ],
+          [
+            1.0,
+            2.3856513783828123e-116,
+            0.0
+          ],
+          [
+            0.0,
+            3.7200836123176906e-17,
+            1.0
+          ],
+          [
+            1.0,
+            7.134847719180902e-156,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6661231426273945e-34
+          ],
+          [
+            1.0,
+            2.350982433739965e-145,
+            0.0
+          ],
+          [
+            0.0,
+            7.825167424043792e-35,
+            1.0
+          ],
+          [
+            1.0,
+            1.6116378556707917e-155,
+            0.0
+          ],
+          [
+            0.0,
+            1.317518795287249e-07,
+            0.9999998682481204
+          ],
+          [
+            0.0,
+            0.9981753491433335,
+            0.0018246508566664623
+          ],
+          [
+            0.0,
+            1.0,
+            4.3873396711809816e-45
+          ],
+          [
+            0.0,
+            1.0,
+            1.431925144259804e-28
+          ],
+          [
+            0.0,
+            1.0,
+            4.2072004543515e-53
+          ],
+          [
+            1.0,
+            5.966226874902806e-48,
+            1.3144353810128868e-264
+          ],
+          [
+            0.0,
+            1.0,
+            3.613342270621178e-75
+          ],
+          [
+            1.0,
+            3.239900264375596e-145,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.4449291458058565e-34
+          ],
+          [
+            0.0,
+            4.717537343515061e-31,
+            1.0
+          ],
+          [
+            0.0,
+            3.2675791569902116e-41,
+            1.0
+          ],
+          [
+            1.0,
+            1.938920469716244e-156,
+            0.0
+          ],
+          [
+            1.0,
+            4.12568288842214e-136,
+            0.0
+          ],
+          [
+            0.0,
+            0.9999999989656567,
+            1.034343366818806e-09
+          ],
+          [
+            0.0,
+            1.0,
+            3.605851780655413e-79
+          ],
+          [
+            1.0,
+            1.8266192613814786e-167,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            3.1785069965279607e-63
+          ],
+          [
+            0.0,
+            1.224185300967895e-43,
+            1.0
+          ],
+          [
+            0.0,
+            1.1755922424562186e-19,
+            1.0
+          ],
+          [
+            0.0,
+            0.9937458220433204,
+            0.0062541779566795295
+          ]
+        ],
+        "max_abs_error": 0.05
+      }
+    },
+    "payload": {
+      "inputs": [
+        [
+          5.1,
+          3.5,
+          1.4,
+          0.2
+        ],
+        [
+          6.4,
+          3.2,
+          4.5,
+          1.5
+        ]
+      ]
+    },
+    "expected": {
+      "outputs": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          4.067211619725437e-38
+        ]
+      ]
+    },
+    "runtime_output": {
+      "outputs": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          4.067708239901194e-38
+        ]
+      ]
+    },
+    "kernel_events_by_provider": {
+      "CUDAExecutionProvider": 10,
+      "CPUExecutionProvider": 1
+    },
+    "gpu_count": 1,
+    "devices": [
+      {
+        "model": "NVIDIA GeForce RTX 2060",
+        "total_bytes": 6442450944,
+        "free_bytes": 5895536640,
+        "used_bytes": 546914304,
+        "utilization": 0.08,
+        "temperature_c": 69,
+        "power_w": 26.738,
+        "compute_capability": [
+          7,
+          5
+        ]
+      }
+    ],
+    "driver": "555.99",
+    "profile_scope": "separate ORT session in the InferGrid worker pod",
+    "raw_profile": [
+      {
+        "cat": "Session",
+        "pid": 186,
+        "tid": 186,
+        "dur": 308,
+        "ts": 1,
+        "ph": "X",
+        "name": "model_loading_uri",
+        "args": {}
+      },
+      {
+        "cat": "Session",
+        "pid": 186,
+        "tid": 186,
+        "dur": 2496,
+        "ts": 456,
+        "ph": "X",
+        "name": "session_initialization",
+        "args": {}
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 88,
+        "ts": 4769,
+        "ph": "X",
+        "name": "MatMul/MatMulAddFusion_kernel_time",
+        "args": {
+          "output_size": "256",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                4
+              ]
+            },
+            {
+              "float": [
+                4,
+                32
+              ]
+            },
+            {
+              "float": [
+                1,
+                32
+              ]
+            }
+          ],
+          "node_index": "12",
+          "output_type_shape": [
+            {
+              "float": [
+                2,
+                32
+              ]
+            }
+          ],
+          "thread_scheduling_stats": "",
+          "parameter_size": "640",
+          "activation_size": "32",
+          "provider": "CUDAExecutionProvider",
+          "op_name": "Gemm"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 12,
+        "ts": 4861,
+        "ph": "X",
+        "name": "Relu_kernel_time",
+        "args": {
+          "output_size": "256",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                32
+              ]
+            }
+          ],
+          "activation_size": "256",
+          "output_type_shape": [
+            {
+              "float": [
+                2,
+                32
+              ]
+            }
+          ],
+          "provider": "CUDAExecutionProvider",
+          "node_index": "3",
+          "op_name": "Relu",
+          "thread_scheduling_stats": "",
+          "parameter_size": "0"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 26,
+        "ts": 4879,
+        "ph": "X",
+        "name": "MatMul1/MatMulAddFusion_kernel_time",
+        "args": {
+          "output_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "op_name": "Gemm",
+          "node_index": "13",
+          "thread_scheduling_stats": "",
+          "provider": "CUDAExecutionProvider",
+          "activation_size": "256",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                32
+              ]
+            },
+            {
+              "float": [
+                32,
+                3
+              ]
+            },
+            {
+              "float": [
+                1,
+                3
+              ]
+            }
+          ],
+          "parameter_size": "396",
+          "output_size": "24"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 11,
+        "ts": 4908,
+        "ph": "X",
+        "name": "Relu1_kernel_time",
+        "args": {
+          "output_size": "24",
+          "parameter_size": "0",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "activation_size": "24",
+          "provider": "CUDAExecutionProvider",
+          "op_name": "Softmax",
+          "output_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "node_index": "6",
+          "thread_scheduling_stats": ""
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 17,
+        "ts": 4921,
+        "ph": "X",
+        "name": "Identity_kernel_time",
+        "args": {
+          "output_size": "24",
+          "provider": "CUDAExecutionProvider",
+          "node_index": "7",
+          "output_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "thread_scheduling_stats": "",
+          "parameter_size": "0",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "activation_size": "24",
+          "op_name": "Identity"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 54,
+        "ts": 4943,
+        "ph": "X",
+        "name": "ArgMax_kernel_time",
+        "args": {
+          "parameter_size": "0",
+          "provider": "CUDAExecutionProvider",
+          "node_index": "8",
+          "op_name": "ArgMax",
+          "input_type_shape": [
+            {
+              "float": [
+                2,
+                3
+              ]
+            }
+          ],
+          "activation_size": "24",
+          "output_size": "16",
+          "thread_scheduling_stats": "",
+          "output_type_shape": [
+            {
+              "int64": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 1282,
+        "ts": 5000,
+        "ph": "X",
+        "name": "Memcpy_token_0_kernel_time",
+        "args": {
+          "thread_scheduling_stats": "",
+          "activation_size": "16",
+          "op_name": "MemcpyToHost",
+          "node_index": "15",
+          "input_type_shape": [
+            {
+              "int64": [
+                2,
+                1
+              ]
+            }
+          ],
+          "output_type_shape": [
+            {
+              "int64": [
+                2,
+                1
+              ]
+            }
+          ],
+          "output_size": "16",
+          "parameter_size": "0",
+          "provider": "CUDAExecutionProvider"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 22,
+        "ts": 6375,
+        "ph": "X",
+        "name": "ArrayFeatureExtractor_kernel_time",
+        "args": {
+          "input_type_shape": [
+            {
+              "int32": [
+                3
+              ]
+            },
+            {
+              "int64": [
+                2,
+                1
+              ]
+            }
+          ],
+          "output_type_shape": [
+            {
+              "int32": [
+                1,
+                2
+              ]
+            }
+          ],
+          "node_index": "9",
+          "output_size": "8",
+          "provider": "CPUExecutionProvider",
+          "op_name": "ArrayFeatureExtractor",
+          "thread_scheduling_stats": "",
+          "parameter_size": "12",
+          "activation_size": "16"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 14,
+        "ts": 6402,
+        "ph": "X",
+        "name": "Memcpy_kernel_time",
+        "args": {
+          "output_type_shape": [
+            {
+              "int32": [
+                1,
+                2
+              ]
+            }
+          ],
+          "node_index": "14",
+          "provider": "CUDAExecutionProvider",
+          "output_size": "8",
+          "activation_size": "8",
+          "thread_scheduling_stats": "",
+          "parameter_size": "0",
+          "input_type_shape": [
+            {
+              "int32": [
+                1,
+                2
+              ]
+            }
+          ],
+          "op_name": "MemcpyFromHost"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 4,
+        "ts": 6420,
+        "ph": "X",
+        "name": "Reshape_kernel_time",
+        "args": {
+          "output_type_shape": [
+            {
+              "int32": [
+                2
+              ]
+            }
+          ],
+          "input_type_shape": [
+            {
+              "int32": [
+                1,
+                2
+              ]
+            },
+            {
+              "int64": [
+                1
+              ]
+            }
+          ],
+          "op_name": "Reshape",
+          "node_index": "10",
+          "output_size": "8",
+          "thread_scheduling_stats": "",
+          "parameter_size": "8",
+          "activation_size": "8",
+          "provider": "CUDAExecutionProvider"
+        }
+      },
+      {
+        "cat": "Node",
+        "pid": 186,
+        "tid": 186,
+        "dur": 15,
+        "ts": 6426,
+        "ph": "X",
+        "name": "Cast1_kernel_time",
+        "args": {
+          "node_index": "11",
+          "op_name": "Cast",
+          "parameter_size": "0",
+          "thread_scheduling_stats": "",
+          "output_size": "16",
+          "input_type_shape": [
+            {
+              "int32": [
+                2
+              ]
+            }
+          ],
+          "activation_size": "8",
+          "output_type_shape": [
+            {
+              "int64": [
+                2
+              ]
+            }
+          ],
+          "provider": "CUDAExecutionProvider"
+        }
+      },
+      {
+        "cat": "Session",
+        "pid": 186,
+        "tid": 186,
+        "dur": 1681,
+        "ts": 4764,
+        "ph": "X",
+        "name": "SequentialExecutor::Execute",
+        "args": {}
+      },
+      {
+        "cat": "Session",
+        "pid": 186,
+        "tid": 186,
+        "dur": 3529,
+        "ts": 3035,
+        "ph": "X",
+        "name": "model_run",
+        "args": {}
+      }
+    ]
+  },
+  "pod_recovery": {
+    "new_pod_uid": "f44f4983-d165-488a-afce-6408ed19df34",
+    "job": {
+      "id": "dff4736904524b628c7897ff0be2f279",
+      "request": {
+        "accelerator": "cuda",
+        "correlation_id": "dff4736904524b628c7897ff0be2f279",
+        "max_attempts": 3,
+        "memory_mb": 0,
+        "model": "iris",
+        "payload": {
+          "inputs": [
+            [
+              5.1,
+              3.5,
+              1.4,
+              0.2
+            ],
+            [
+              6.4,
+              3.2,
+              4.5,
+              1.5
+            ]
+          ]
+        },
+        "precision": "fp32",
+        "priority": 0,
+        "timeout_s": 120.0,
+        "version": "fp32-cuda"
+      },
+      "idempotency_key": null,
+      "state": "succeeded",
+      "created": 1796682215.8559875,
+      "deadline": 1796682335.8559875,
+      "ready_at": 1796682215.8559875,
+      "priority": 0,
+      "attempts": 1,
+      "generation": 1,
+      "worker_id": "infergrid-worker-6896cd7c96-dkd9z",
+      "lease_until": null,
+      "started": 1796682215.8916733,
+      "completed": 1796682217.1196752,
+      "result": {
+        "outputs": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            4.067708239901194e-38
+          ]
+        ]
+      },
+      "error": null,
+      "memory_mb": 16,
+      "correlation_id": "dff4736904524b628c7897ff0be2f279"
+    },
+    "probe": {
+      "manifest": {
+        "id": "iris",
+        "version": "fp32-cuda",
+        "runtime": "onnx",
+        "path": "iris-fp32.onnx",
+        "sha256": "d720f068033116939e0551f37945d6c1bb74062594367f5a138f37d57d5834cc",
+        "size_bytes": 2084,
+        "precision": "fp32",
+        "input_width": 4,
+        "output_width": 3,
+        "memory_mb": 16,
+        "accelerator": "cuda",
+        "license": "MIT (generated model); CC-BY-4.0 (Iris data)",
+        "provenance": "sklearn.datasets.load_iris; deterministic stratified split, seed=42",
+        "numerical_gate": {
+          "inputs": [
+            [
+              5.900000095367432,
+              3.0,
+              4.199999809265137,
+              1.5
+            ],
+            [
+              5.0,
+              3.200000047683716,
+              1.2000000476837158,
+              0.20000000298023224
+            ],
+            [
+              6.300000190734863,
+              3.299999952316284,
+              4.699999809265137,
+              1.600000023841858
+            ],
+            [
+              4.800000190734863,
+              3.4000000953674316,
+              1.600000023841858,
+              0.20000000298023224
+            ],
+            [
+              6.5,
+              3.0,
+              5.199999809265137,
+              2.0
+            ],
+            [
+              5.199999809265137,
+              3.4000000953674316,
+              1.399999976158142,
+              0.20000000298023224
+            ],
+            [
+              6.599999904632568,
+              2.9000000953674316,
+              4.599999904632568,
+              1.2999999523162842
+            ],
+            [
+              5.0,
+              3.299999952316284,
+              1.399999976158142,
+              0.20000000298023224
+            ],
+            [
+              6.400000095367432,
+              2.799999952316284,
+              5.599999904632568,
+              2.200000047683716
+            ],
+            [
+              4.699999809265137,
+              3.200000047683716,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              6.300000190734863,
+              2.700000047683716,
+              4.900000095367432,
+              1.7999999523162842
+            ],
+            [
+              6.099999904632568,
+              2.5999999046325684,
+              5.599999904632568,
+              1.399999976158142
+            ],
+            [
+              6.199999809265137,
+              2.9000000953674316,
+              4.300000190734863,
+              1.2999999523162842
+            ],
+            [
+              5.599999904632568,
+              3.0,
+              4.5,
+              1.5
+            ],
+            [
+              5.599999904632568,
+              2.5,
+              3.9000000953674316,
+              1.100000023841858
+            ],
+            [
+              5.099999904632568,
+              3.299999952316284,
+              1.7000000476837158,
+              0.5
+            ],
+            [
+              5.0,
+              2.299999952316284,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              5.099999904632568,
+              3.700000047683716,
+              1.5,
+              0.4000000059604645
+            ],
+            [
+              5.699999809265137,
+              2.799999952316284,
+              4.5,
+              1.2999999523162842
+            ],
+            [
+              6.900000095367432,
+              3.0999999046325684,
+              5.099999904632568,
+              2.299999952316284
+            ],
+            [
+              6.699999809265137,
+              3.0999999046325684,
+              5.599999904632568,
+              2.4000000953674316
+            ],
+            [
+              4.400000095367432,
+              3.200000047683716,
+              1.2999999523162842,
+              0.20000000298023224
+            ],
+            [
+              5.0,
+              3.4000000953674316,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              6.300000190734863,
+              2.799999952316284,
+              5.099999904632568,
+              1.5
+            ],
+            [
+              4.900000095367432,
+              2.4000000953674316,
+              3.299999952316284,
+              1.0
+            ],
+            [
+              5.400000095367432,
+              3.700000047683716,
+              1.5,
+              0.20000000298023224
+            ],
+            [
+              5.800000190734863,
+              2.700000047683716,
+              4.099999904632568,
+              1.0
+            ],
+            [
+              7.699999809265137,
+              2.799999952316284,
+              6.699999809265137,
+              2.0
+            ],
+            [
+              6.400000095367432,
+              2.700000047683716,
+              5.300000190734863,
+              1.899999976158142
+            ],
+            [
+              6.0,
+              3.0,
+              4.800000190734863,
+              1.7999999523162842
+            ]
+          ],
+          "expected": [
+            [
+              0.0,
+              1.0,
+              6.990855761488406e-38
+            ],
+            [
+              1.0,
+              3.210830534544892e-171,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.7533938762411285e-26
+            ],
+            [
+              1.0,
+              2.3856513783828123e-116,
+              0.0
+            ],
+            [
+              0.0,
+              3.7200836123176906e-17,
+              1.0
+            ],
+            [
+              1.0,
+              7.134847719180902e-156,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.6661231426273945e-34
+            ],
+            [
+              1.0,
+              2.350982433739965e-145,
+              0.0
+            ],
+            [
+              0.0,
+              7.825167424043792e-35,
+              1.0
+            ],
+            [
+              1.0,
+              1.6116378556707917e-155,
+              0.0
+            ],
+            [
+              0.0,
+              1.317518795287249e-07,
+              0.9999998682481204
+            ],
+            [
+              0.0,
+              0.9981753491433335,
+              0.0018246508566664623
+            ],
+            [
+              0.0,
+              1.0,
+              4.3873396711809816e-45
+            ],
+            [
+              0.0,
+              1.0,
+              1.431925144259804e-28
+            ],
+            [
+              0.0,
+              1.0,
+              4.2072004543515e-53
+            ],
+            [
+              1.0,
+              5.966226874902806e-48,
+              1.3144353810128868e-264
+            ],
+            [
+              0.0,
+              1.0,
+              3.613342270621178e-75
+            ],
+            [
+              1.0,
+              3.239900264375596e-145,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.4449291458058565e-34
+            ],
+            [
+              0.0,
+              4.717537343515061e-31,
+              1.0
+            ],
+            [
+              0.0,
+              3.2675791569902116e-41,
+              1.0
+            ],
+            [
+              1.0,
+              1.938920469716244e-156,
+              0.0
+            ],
+            [
+              1.0,
+              4.12568288842214e-136,
+              0.0
+            ],
+            [
+              0.0,
+              0.9999999989656567,
+              1.034343366818806e-09
+            ],
+            [
+              0.0,
+              1.0,
+              3.605851780655413e-79
+            ],
+            [
+              1.0,
+              1.8266192613814786e-167,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              3.1785069965279607e-63
+            ],
+            [
+              0.0,
+              1.224185300967895e-43,
+              1.0
+            ],
+            [
+              0.0,
+              1.1755922424562186e-19,
+              1.0
+            ],
+            [
+              0.0,
+              0.9937458220433204,
+              0.0062541779566795295
+            ]
+          ],
+          "max_abs_error": 0.05
+        }
+      },
+      "payload": {
+        "inputs": [
+          [
+            5.1,
+            3.5,
+            1.4,
+            0.2
+          ],
+          [
+            6.4,
+            3.2,
+            4.5,
+            1.5
+          ]
+        ]
+      },
+      "expected": {
+        "outputs": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            4.067211619725437e-38
+          ]
+        ]
+      },
+      "runtime_output": {
+        "outputs": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            4.067708239901194e-38
+          ]
+        ]
+      },
+      "kernel_events_by_provider": {
+        "CUDAExecutionProvider": 10,
+        "CPUExecutionProvider": 1
+      },
+      "gpu_count": 1,
+      "devices": [
+        {
+          "model": "NVIDIA GeForce RTX 2060",
+          "total_bytes": 6442450944,
+          "free_bytes": 5890621440,
+          "used_bytes": 551829504,
+          "utilization": 0.1,
+          "temperature_c": 69,
+          "power_w": 26.746,
+          "compute_capability": [
+            7,
+            5
+          ]
+        }
+      ],
+      "driver": "555.99",
+      "profile_scope": "separate ORT session in the InferGrid worker pod",
+      "raw_profile": [
+        {
+          "cat": "Session",
+          "pid": 181,
+          "tid": 181,
+          "dur": 200,
+          "ts": 1,
+          "ph": "X",
+          "name": "model_loading_uri",
+          "args": {}
+        },
+        {
+          "cat": "Session",
+          "pid": 181,
+          "tid": 181,
+          "dur": 3148,
+          "ts": 390,
+          "ph": "X",
+          "name": "session_initialization",
+          "args": {}
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 79,
+          "ts": 5302,
+          "ph": "X",
+          "name": "MatMul/MatMulAddFusion_kernel_time",
+          "args": {
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "float": [
+                  4,
+                  32
+                ]
+              },
+              {
+                "float": [
+                  1,
+                  32
+                ]
+              }
+            ],
+            "provider": "CUDAExecutionProvider",
+            "output_size": "256",
+            "thread_scheduling_stats": "",
+            "op_name": "Gemm",
+            "parameter_size": "640",
+            "output_type_shape": [
+              {
+                "float": [
+                  2,
+                  32
+                ]
+              }
+            ],
+            "node_index": "12",
+            "activation_size": "32"
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 14,
+          "ts": 5385,
+          "ph": "X",
+          "name": "Relu_kernel_time",
+          "args": {
+            "provider": "CUDAExecutionProvider",
+            "op_name": "Relu",
+            "activation_size": "256",
+            "thread_scheduling_stats": "",
+            "parameter_size": "0",
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  32
+                ]
+              }
+            ],
+            "output_size": "256",
+            "output_type_shape": [
+              {
+                "float": [
+                  2,
+                  32
+                ]
+              }
+            ],
+            "node_index": "3"
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 24,
+          "ts": 5402,
+          "ph": "X",
+          "name": "MatMul1/MatMulAddFusion_kernel_time",
+          "args": {
+            "parameter_size": "396",
+            "provider": "CUDAExecutionProvider",
+            "output_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "output_size": "24",
+            "activation_size": "256",
+            "op_name": "Gemm",
+            "node_index": "13",
+            "thread_scheduling_stats": "",
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  32
+                ]
+              },
+              {
+                "float": [
+                  32,
+                  3
+                ]
+              },
+              {
+                "float": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 12,
+          "ts": 5430,
+          "ph": "X",
+          "name": "Relu1_kernel_time",
+          "args": {
+            "thread_scheduling_stats": "",
+            "op_name": "Softmax",
+            "provider": "CUDAExecutionProvider",
+            "output_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "node_index": "6",
+            "activation_size": "24",
+            "parameter_size": "0",
+            "output_size": "24",
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 16,
+          "ts": 5446,
+          "ph": "X",
+          "name": "Identity_kernel_time",
+          "args": {
+            "provider": "CUDAExecutionProvider",
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "op_name": "Identity",
+            "node_index": "7",
+            "output_size": "24",
+            "parameter_size": "0",
+            "activation_size": "24",
+            "output_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "thread_scheduling_stats": ""
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 53,
+          "ts": 5465,
+          "ph": "X",
+          "name": "ArgMax_kernel_time",
+          "args": {
+            "output_type_shape": [
+              {
+                "int64": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "node_index": "8",
+            "output_size": "16",
+            "parameter_size": "0",
+            "activation_size": "24",
+            "provider": "CUDAExecutionProvider",
+            "op_name": "ArgMax",
+            "input_type_shape": [
+              {
+                "float": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "thread_scheduling_stats": ""
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 1295,
+          "ts": 5521,
+          "ph": "X",
+          "name": "Memcpy_token_0_kernel_time",
+          "args": {
+            "parameter_size": "0",
+            "input_type_shape": [
+              {
+                "int64": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "thread_scheduling_stats": "",
+            "output_size": "16",
+            "node_index": "15",
+            "op_name": "MemcpyToHost",
+            "output_type_shape": [
+              {
+                "int64": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "activation_size": "16",
+            "provider": "CUDAExecutionProvider"
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 29,
+          "ts": 7516,
+          "ph": "X",
+          "name": "ArrayFeatureExtractor_kernel_time",
+          "args": {
+            "parameter_size": "12",
+            "op_name": "ArrayFeatureExtractor",
+            "activation_size": "16",
+            "provider": "CPUExecutionProvider",
+            "node_index": "9",
+            "output_size": "8",
+            "output_type_shape": [
+              {
+                "int32": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "input_type_shape": [
+              {
+                "int32": [
+                  3
+                ]
+              },
+              {
+                "int64": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "thread_scheduling_stats": ""
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 17,
+          "ts": 7555,
+          "ph": "X",
+          "name": "Memcpy_kernel_time",
+          "args": {
+            "provider": "CUDAExecutionProvider",
+            "output_type_shape": [
+              {
+                "int32": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "output_size": "8",
+            "parameter_size": "0",
+            "activation_size": "8",
+            "op_name": "MemcpyFromHost",
+            "input_type_shape": [
+              {
+                "int32": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "thread_scheduling_stats": "",
+            "node_index": "14"
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 5,
+          "ts": 7575,
+          "ph": "X",
+          "name": "Reshape_kernel_time",
+          "args": {
+            "input_type_shape": [
+              {
+                "int32": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "int64": [
+                  1
+                ]
+              }
+            ],
+            "op_name": "Reshape",
+            "provider": "CUDAExecutionProvider",
+            "output_size": "8",
+            "output_type_shape": [
+              {
+                "int32": [
+                  2
+                ]
+              }
+            ],
+            "thread_scheduling_stats": "",
+            "activation_size": "8",
+            "node_index": "10",
+            "parameter_size": "8"
+          }
+        },
+        {
+          "cat": "Node",
+          "pid": 181,
+          "tid": 181,
+          "dur": 20,
+          "ts": 7583,
+          "ph": "X",
+          "name": "Cast1_kernel_time",
+          "args": {
+            "input_type_shape": [
+              {
+                "int32": [
+                  2
+                ]
+              }
+            ],
+            "op_name": "Cast",
+            "activation_size": "8",
+            "output_type_shape": [
+              {
+                "int64": [
+                  2
+                ]
+              }
+            ],
+            "parameter_size": "0",
+            "output_size": "16",
+            "provider": "CUDAExecutionProvider",
+            "node_index": "11",
+            "thread_scheduling_stats": ""
+          }
+        },
+        {
+          "cat": "Session",
+          "pid": 181,
+          "tid": 181,
+          "dur": 2312,
+          "ts": 5298,
+          "ph": "X",
+          "name": "SequentialExecutor::Execute",
+          "args": {}
+        },
+        {
+          "cat": "Session",
+          "pid": 181,
+          "tid": 181,
+          "dur": 4073,
+          "ts": 3667,
+          "ph": "X",
+          "name": "model_run",
+          "args": {}
+        }
+      ]
+    },
+    "scope": "post-restart inference; no in-flight retry claim"
+  },
+  "job": {
+    "id": "535b848cee6546bf9a21d4b1972484db",
+    "request": {
+      "accelerator": "cuda",
+      "correlation_id": "535b848cee6546bf9a21d4b1972484db",
+      "max_attempts": 3,
+      "memory_mb": 0,
+      "model": "iris",
+      "payload": {
+        "inputs": [
+          [
+            5.1,
+            3.5,
+            1.4,
+            0.2
+          ],
+          [
+            6.4,
+            3.2,
+            4.5,
+            1.5
+          ]
+        ]
+      },
+      "precision": "fp32",
+      "priority": 0,
+      "timeout_s": 120.0,
+      "version": "fp32-cuda"
+    },
+    "idempotency_key": null,
+    "state": "succeeded",
+    "created": 1796682200.747355,
+    "deadline": 1796682320.747355,
+    "ready_at": 1796682200.747355,
+    "priority": 0,
+    "attempts": 1,
+    "generation": 1,
+    "worker_id": "infergrid-worker-6896cd7c96-wwxqf",
+    "lease_until": null,
+    "started": 1796682200.7959342,
+    "completed": 1796682202.251407,
+    "result": {
+      "outputs": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          4.067708239901194e-38
+        ]
+      ]
+    },
+    "error": null,
+    "memory_mb": 16,
+    "correlation_id": "535b848cee6546bf9a21d4b1972484db"
+  },
+  "finished_at": "2026-12-07T22:23:37.321544+00:00"
+}

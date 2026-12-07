@@ -101,8 +101,11 @@ failover with synchronously replicated PostgreSQL. These are short development
 experiments. Two independent physical A100 workers also passed numerical and
 concurrent-execution checks; two workers were slower on this tiny workload.
 The [v1.0.0 core release](https://github.com/RaghulKS/InferGrid/releases/tag/v1.0.0)
-uses the original brief's validated CPU Kubernetes/Amarel fallback. Actual GPU
-Kubernetes remains conditional and policy-blocked.
+retains its original CPU Kubernetes/Amarel qualification. GPU Kubernetes has
+now also passed on an RTX 2060 under WSL2/K3s: authenticated CUDA inference,
+replacement-pod inference, and controlled active-lease recovery from attempt 1
+to attempt 2 with a newer generation. [GPU pod evidence and reproduction](docs/gpu-kubernetes.md)
+include raw kernel profiles and exact fault-test limits.
 
 [CI qualification](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
 passed all 164 tests, actual CPU Kubernetes, dependency and history-secret checks.
