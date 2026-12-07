@@ -32,5 +32,6 @@ Public source/evidence, including archive members, received a separate privacy p
 Physical multi-GPU execution and the current CPU Kubernetes regression subsequently
 passed with their own retained source/digests. This does not certify production
 availability. Actual GPU Kubernetes remains conditional and policy-blocked under
-the original brief's permitted fallback. Remote CI/release receipts must still
-be checked before publication.
+the original brief's permitted fallback. [Remote CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096) also passed
+all 164 tests and actual CPU Kubernetes on the qualified core. Release artifacts
+retain their hashes and independent clean-install checks.

@@ -1,0 +1,10 @@
+{
+  "tool": "gitleaks8.30.0",
+  "scope": "38 committed history entries through b6430b4; later final CI repeats exact complete history",
+  "result": "passed",
+  "unresolved_findings": 0,
+  "reviewed_false_positives": 122,
+  "exception": "AND of provenance JSON path and exact api.py-source-key/64-hex-digest line only; all default rules retained",
+  "positive_control": "Generated synthetic api_key detected",
+  "raw_reports": "Private redacted diagnostics retained locally"
+}

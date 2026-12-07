@@ -5,8 +5,9 @@ validated immutable artifacts and fenced result publication. This report separat
 executed hardware/software evidence from explicit simulation. **Physical two-GPU
 execution and GPU worker OOM recovery have passed.** GPU Kubernetes execution is
 a blocked conditional extension; the original scope's CPU Kubernetes plus real
-SLURM GPU fallback has executed. Final CI/release checks remain pending, so this
-report is not a whole-project completion certificate.
+SLURM GPU fallback has executed. [Core release CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
+passed all 164 tests, CPU Kubernetes, dependency/history scans and documentation
+checks. The report preserves experimental limits rather than asserting production SLOs.
 
 ## Evidence and reproducibility
 

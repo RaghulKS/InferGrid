@@ -98,8 +98,14 @@ and vLLM Qwen2.5-0.5B FP16/GPTQ generation through a real gRPC worker. New evide
 includes 17 CPU service fault cases, real GPU allocator failure/retry/recovery,
 CPU scaling/policies/overload, a one-CPU/512-MiB container profile, and two-controller
 failover with synchronously replicated PostgreSQL. These are short development
-experiments. Multi-GPU work and the blocked Amarel GPU Kubernetes path remain in
-the [active acceptance ledger](docs/remaining-requirements.md).
+experiments. Two independent physical A100 workers also passed numerical and
+concurrent-execution checks; two workers were slower on this tiny workload.
+The [v1.0.0 core release](https://github.com/RaghulKS/InferGrid/releases/tag/v1.0.0)
+uses the original brief's validated CPU Kubernetes/Amarel fallback. Actual GPU
+Kubernetes remains conditional and policy-blocked.
+
+[CI qualification](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
+passed all 164 tests, actual CPU Kubernetes, dependency and history-secret checks.
 
 ![Actual vLLM GPU measurements](benchmarks/figures/gpu-vllm.svg)
 

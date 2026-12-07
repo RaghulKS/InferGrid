@@ -22,7 +22,7 @@
 - GPU SLURM and CPU Kubernetes evidence are separate unless an actual tunnel-integrated run
   is recorded. GPU Kubernetes profiles alone do not validate GPU pods.
 - Short controlled experiments do not establish long-term availability, SLOs or scaling gains.
-  A CPU-constrained container is not embedded hardware. Multi-GPU remains pending;
+  A CPU-constrained container is not embedded hardware. Two physical GPUs executed;
   pruning and large physical fleets remain unvalidated. GPTQ has a small pinned
   public-corpus likelihood comparison; it does not establish general task quality.
 - Amarel's executed container-network prerequisite check was explicitly denied by

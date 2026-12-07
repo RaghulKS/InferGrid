@@ -1,0 +1,161 @@
+{
+  "version": "1.0.0",
+  "qualified_source_commit": "5a79d23cfbdb3f89c7f20ca31f6058492e28302d",
+  "local_tests": {
+    "passed": 164,
+    "failed": 0,
+    "skipped": 0,
+    "postgres_actual": true
+  },
+  "local_check_commands": [
+    "ruff check .",
+    "ruff format --check .",
+    "mypy src/infergrid --ignore-missing-imports --follow-imports skip --check-untyped-defs --exclude proto",
+    "python scripts/generate_proto.py + no binding diff",
+    "python scripts/validate_docs.py"
+  ],
+  "source_files": [
+    {
+      "path": "pyproject.toml",
+      "sha256": "1b13b31f1014f042bb7a6876a1f614f2161ee5066b3321df74b8230e2ea9160d"
+    },
+    {
+      "path": "src/infergrid/__init__.py",
+      "sha256": "e9830d77945f04de69d4a965f4ac0e1043b4d718a8c7b1185d38e32814e760ef"
+    },
+    {
+      "path": "src/infergrid/api.py",
+      "sha256": "81c3e4ad26cd4790b058a6b1f1cacbb023468619df650c419b38a64601f9d4e3"
+    },
+    {
+      "path": "src/infergrid/artifacts.py",
+      "sha256": "c04eb45af7c99fdb6267e4754e184f41e11ef1a7b4663d73f9c0d9be54ab21ba"
+    },
+    {
+      "path": "src/infergrid/batching.py",
+      "sha256": "e44a65bd4ad1aa33de6b8eab917b454c9b93a74dbdedd200bb5de6013d0ac99b"
+    },
+    {
+      "path": "src/infergrid/benchmarks.py",
+      "sha256": "4df2ceddac4052dd726ade5ae6d30b66250b985cc40d1a7573b21081c23868f9"
+    },
+    {
+      "path": "src/infergrid/cli.py",
+      "sha256": "adb543bed6f30d8c94fda82b8c4998ad7e0177c0b7014ea91dc8bb3ec04bd90c"
+    },
+    {
+      "path": "src/infergrid/compression.py",
+      "sha256": "43a9e2b36347941760b4699a61ba4e5a98ec82457e729f3da285a2d19b8d05f1"
+    },
+    {
+      "path": "src/infergrid/contracts.py",
+      "sha256": "e3d9a436dbb85b27f3d1557674b760d5c08d81dcdc367a31b63d3494affae90d"
+    },
+    {
+      "path": "src/infergrid/database.py",
+      "sha256": "bdc9cc7e18b271db2019835a10ed5ec16927d616792950b8c8357604ecb7d6a4"
+    },
+    {
+      "path": "src/infergrid/inventory.py",
+      "sha256": "7ac8730d159d34733387751a3c542e2c58d5a24c391b0fa550613104c5db56e8"
+    },
+    {
+      "path": "src/infergrid/metrics.py",
+      "sha256": "7dd4c03be45c912bd9ea0b10daec308cb940d6dedd9a67c5db085158dcd1dabb"
+    },
+    {
+      "path": "src/infergrid/postgres.py",
+      "sha256": "27d17e94a06b106406a13c85e0d687a4de3fa9f62e185f87b7f0ee77630529c0"
+    },
+    {
+      "path": "src/infergrid/proto/__init__.py",
+      "sha256": "da010e530860fe10325769d4a2742061ef8f43de961b0749492a662a336edd78"
+    },
+    {
+      "path": "src/infergrid/proto/control_pb2.py",
+      "sha256": "a3120ded11ddfbdc43df87e87d95948e80b849303e28d1837c484014567dfd53"
+    },
+    {
+      "path": "src/infergrid/proto/control_pb2_grpc.py",
+      "sha256": "e44b7b385cf1d28cd1ad8e9f84f125f8a400b62710bb8edf0cfa795c0703da30"
+    },
+    {
+      "path": "src/infergrid/runtime_process.py",
+      "sha256": "517fff7fcdb4c000edb4df7db4a76a28c48821131afb9f61bdd1a0089261b9a7"
+    },
+    {
+      "path": "src/infergrid/runtimes.py",
+      "sha256": "566c6a8a6e672e7d916a5a1ee9d9a2c6805daf2703a66da35b3a71e1f9264157"
+    },
+    {
+      "path": "src/infergrid/security.py",
+      "sha256": "a0de0581454fcc321f65534bb41031f322672999e5c17f1cbb13278322e9f8ba"
+    },
+    {
+      "path": "src/infergrid/store.py",
+      "sha256": "37e34afa3f7a74f5be44713e93b3691aa515ce2f388d0f33c861d27f671c1327"
+    },
+    {
+      "path": "src/infergrid/transport.py",
+      "sha256": "7e59c30397ecd9f915641b32331999af528fee86ef71d5eea3ab3be72e571a71"
+    },
+    {
+      "path": "src/infergrid/worker.py",
+      "sha256": "7deeea507546fd70f5013668299e432fe64ad6bf142318de1ff6532580a63e7c"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "4eaa7353e94b41c8b5c6eb2c7d11315c71d8be0e50e492957093b87c577259cf"
+    }
+  ],
+  "history_secret_scan": {
+    "commits": null,
+    "findings_after_verified_source_digest_exception": 0,
+    "synthetic_credential_control_detected": true,
+    "scope": "Exact qualified core commit complete history; GitHub CI success"
+  },
+  "hardware_execution_reports": [
+    "gpu/quantized/comparison.json",
+    "gpu/worker-oom/gpu-worker-oom.json",
+    "gpu/multi-gpu/result.json"
+  ],
+  "mandatory_fallback_satisfied": true,
+  "conditional_not_executed": [
+    "GPU Kubernetes under unavailable administrator-approved networking",
+    "actual embedded hardware",
+    "large physical fleet"
+  ],
+  "limits": [
+    "Recorded experiments preserve their individual source revisions and hardware.",
+    "GPU dependency audit retains two disclosed setuptools packaging advisories."
+  ],
+  "github_ci": {
+    "id": 47744621096,
+    "url": "https://github.com/RaghulKS/InferGrid/actions/runs/47744621096",
+    "conclusion": "success",
+    "jobs": {
+      "cpu": "success",
+      "secrets": "success"
+    },
+    "linux_tests_passed": 164,
+    "includes": [
+      "real PostgreSQL integration",
+      "lint/format/types",
+      "offline docs",
+      "promtool alerts",
+      "protocol drift",
+      "dependency audit",
+      "Kustomize/Compose",
+      "Docker image",
+      "actual CPU Kubernetes inference/replacement/scaling/restart",
+      "complete history secrets scan"
+    ]
+  },
+  "owned_slurm_accounting": {
+    "tracked_jobs": 14,
+    "all_finished": true,
+    "gpu_allocated_hours": 0.5541666666666667,
+    "includes_failed_diagnostics": true
+  },
+  "source_files_note": "Runtime source and lockfile match the qualified core; later documentation/evidence receipt commit is separately checked by CI before tagging."
+}

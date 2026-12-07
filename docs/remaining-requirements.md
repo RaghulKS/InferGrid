@@ -10,9 +10,9 @@ checked against the acceptance conditions below.
 This overlay supersedes the **status** of the original gap tables below; their
 baseline findings and finish conditions are preserved for auditability. Evidence
 comes from separate recorded source snapshots, not one unchanged-source final
-release run. The mission remains active. Recorded local checks and the current
-CPU Kubernetes regression have passed; final source/CI/security and release
-qualification are still pending.
+release run. The v1.0.0 core scope and permitted fallback are qualified. Local and
+[remote CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096) checks passed
+all 164 tests, actual CPU Kubernetes, dependency/history scans and docs checks.
 Do not reuse the historical 86-test count as a current completion certificate.
 
 **Core scope correction from the original brief:** section 18 explicitly requires
@@ -36,17 +36,18 @@ as an integrated cross-network hybrid deployment.
 | R1 | **Executed mandatory fault/fallback matrix; conditional GPU pod extension open** | `benchmarks/results/faults/summary.json`: 17 passing real CPU service cases. `kubernetes/current-active-recovery.json` proves active CPU pod retry/scaling/persistent restart on the current image. `gpu/worker-oom/gpu-worker-oom.json` records two bounded OOM attempts then healthy CUDA inference. GPU pod recovery remains conditional under H2. |
 | R2 | **Measured with explicit counting limits** | CPU fault cases retain 43 unique accepted IDs, 41 successes plus 2 expected terminal failures, 51 lease attempts, zero lost/unfinished IDs and zero duplicate valid publications. Probe ratios use their recorded observation windows; deliberate controller restarts can dominate them. Exact duplicate kernel executions are not measured: attempts and accepted results are reported separately, never relabeled as kernel counts. |
 | M1 | **Implemented and live validated** | `benchmarks/results/observability/current/validation.json`: 139 actual CPU jobs, new scheduler/loading/batching/resource/recovery/outcome series, actual Prometheus scrapes and 55 accepted queries across nine dashboards. Actual allocated GPU/generation snapshot is separately validated. Seven CPU alert categories pass observed-source virtual-time fixtures; the actual below-threshold GPU trace is non-firing. Sustained positive GPU-pressure alert firing was not observed. |
-| W1 | **Implemented; recorded local checks pass** | Fresh allocation-aware RAM/disk/health handling and capacity/compatibility decisions are implemented. Review fixes cover deprecation after a retry lease and idle cached-model switching when live memory is scarce. Final release-source/remote CI qualification remains pending; earlier workloads retain their original snapshots. |
-| B1–B2 | **Implemented and recorded for the new experiments** | Raw offered/accepted/rejected/terminal outcomes, means/maxima/tails, repetitions, model/data hashes, versions and frozen executed-source manifests accompany the CPU/GPU runs. Historical runs are not backfilled or relabeled; the matrix combines documented snapshots and shared-host conditions. Final release-source qualification remains pending. |
-| A1–A3 | **Implemented; pipeline and recorded local checks pass** | Durable registry validation/state/history, correlation identity and safe immutable input-artifact references exist. Two public-data model configurations, real inference and an actual failed numerical gate are in the CPU pipeline evidence. Deprecation blocks fresh/retried placement; exact runtime/precision capabilities are transported in typed protocol field 8. Final release-source qualification remains pending. |
+| W1 | **Implemented; recorded local checks pass** | Fresh allocation-aware RAM/disk/health handling and capacity/compatibility decisions are implemented. Review fixes cover deprecation after a retry lease and idle cached-model switching when live memory is scarce. Final local/remote CI qualification passed; earlier workloads retain their original snapshots. |
+| B1–B2 | **Implemented and recorded for the new experiments** | Raw offered/accepted/rejected/terminal outcomes, means/maxima/tails, repetitions, model/data hashes, versions and frozen executed-source manifests accompany the CPU/GPU runs. Historical runs are not backfilled or relabeled; the matrix combines documented snapshots and shared-host conditions. Final local/remote CI qualification passed. |
+| A1–A3 | **Implemented; pipeline and recorded local checks pass** | Durable registry validation/state/history, correlation identity and safe immutable input-artifact references exist. Two public-data model configurations, real inference and an actual failed numerical gate are in the CPU pipeline evidence. Deprecation blocks fresh/retried placement; exact runtime/precision capabilities are transported in typed protocol field 8. Final local/remote CI qualification passed. |
 | Q1 | **Executed as CPU-constrained infrastructure** | `benchmarks/results/cpu-service/edge/`: actual one-CPU/512 MiB Docker limits, 32/32 requests, cgroup memory pressure and runtime measurements. This is not embedded-device or custom-accelerator evidence. |
 | C1 | **Operator workflows extended and executed** | Reproducible owned allocation scripts cover quantized generation, GPU worker OOM and the passed physical multi-GPU experiment. Source archives, model revisions, metrics and scoped cleanup remain retained. |
 | C2 | **Implemented and checked** | [Flow index](flows.md) covers 14 topics in seven diagrams. The offline validator checks maintained Markdown links/fences and actual public contract limits; CI includes it, PostgreSQL integration and observed-source promtool fixtures. External URLs and Mermaid visual rendering are outside that offline check. |
 | P1 / J | **Report and all 19 figure topics rendered** | `benchmarks/figures/index.json` records all 19 topics with input hashes/tool versions. The reporting update incorporates actual multi-GPU and current Kubernetes evidence. `benchmarks/results/logical-fleet/suite.json` covers 3/10/100 descriptors × four policies; scheduler calls are timed, while service/utilization/fragmentation remain simulated. Simulation does not substitute for hardware execution. |
 | T1 | **Reconnect/recovery executed; operating limits documented** | Actual heartbeat/partition/rejoin, controller restart, runtime death, busy drain and fleet-loss cases ran. Runtime-child cleanup and idle cache switching have regression coverage. Polling, one cached model, trusted artifacts and external runtime/server ownership remain explicit supported boundaries. |
 
-The remaining core delivery gates are final source/CI/security and release
-qualification. Actual GPU Kubernetes remains a conditional blocked extension,
+The core delivery gates are qualified in the retained release receipt. The tables
+below preserve historical gaps and must be read with this current overlay.
+Actual GPU Kubernetes remains a conditional blocked extension,
 not a missing mandatory fallback. The report retains limits: exact kernel execution
 counts, sustained production availability, positive sustained GPU alert firing,
 cross-device/embedded hardware and general language-task quality are not inferred

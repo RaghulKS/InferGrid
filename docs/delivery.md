@@ -1,7 +1,7 @@
 # InferGrid delivery status and original prerelease record
 
 [Repository](https://github.com/RaghulKS/InferGrid) ·
-[Prerelease and exact source tag](https://github.com/RaghulKS/InferGrid/releases/tag/v0.1.0-rc.1) ·
+[Core release](https://github.com/RaghulKS/InferGrid/releases/tag/v1.0.0) ·
 [Capability matrix](capabilities.md) · [Measured report](engineering-report.md)
 
 ## Current status
@@ -19,7 +19,7 @@ devices: 128 jobs at each worker count, observed overlap, per-device CUDA eviden
 and a 1e-4 CPU correctness gate. Two workers were slower here (57.61 to 18.90 RPS).
 Current CPU Kubernetes active recovery/scaling/persistent restart passed.
 
-**Final release qualification remains pending.** The original brief's mandatory
+**The v1.0.0 core scope is qualified.** The original brief's mandatory
 fallback is satisfied: real CPU Kubernetes, GPU manifests and Amarel distributed
 GPU execution. A verified-key hybrid authentication probe failed; the separately
 executed in-allocation controller/workers are the documented permitted alternative,
@@ -27,9 +27,10 @@ not an integrated cross-network hybrid claim. Actual GPU Kubernetes remains a
 conditional policy-blocked extension and does not prevent core delivery.
 Current committed core/tooling passed
 164 local tests with zero skips, lint/format/type checks and a separate privacy
-review; the CPU dependency audit is clean. Final source, remote CI/history
-scanning and release reconciliation remain active. No all-green remote CI claim
-is made before its actual run completes.
+review; the CPU dependency audit is clean. [GitHub CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
+passed the full Linux suite, actual Kubernetes inference/recovery, packaging,
+alerts, dependency checks and complete history scan. Distribution checks and
+exact source/digests are retained in `benchmarks/results/validation/`.
 
 Current resource ownership is tracked privately. Do not interpret the original
 seven-allocation count, GPU-hours or stopped-resource statements below as the

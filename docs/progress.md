@@ -2,13 +2,13 @@
 
 ## Current working-tree reconciliation
 
-The mission remains active. Completed follow-up evidence now includes:
+The v1.0.0 core scope and permitted hardware fallback are validated. Retained evidence includes:
 
 - Committed core/tooling: 164 local tests passed with zero skips, including real
   PostgreSQL integration. Lint, formatting, typing and offline docs checks pass.
   Separate privacy/source-archive review and the CPU dependency audit pass.
-  The current CPU image/Kubernetes regression has also passed. Final source,
-  remote CI and release qualification remain active.
+  Current CPU Kubernetes and [GitHub CI](https://github.com/RaghulKS/InferGrid/actions/runs/47744621096)
+  passed, including all 164 tests, real PostgreSQL, alerts and history scanning.
 
 - Real CPU scaling/policy/locality/overload: 21 scenarios, 624 offers, 556 verified
   successes and 68 expected admission rejections. The shared-host results do not
@@ -59,10 +59,12 @@ separate and accurately labeled. The verified-key hybrid authentication probe
 failed; the original brief permits the executed in-allocation fallback. Actual
 GPU Kubernetes is still conditionally blocked by the
 [Amarel policy/prerequisite check](amarel-kubernetes.md). It is not a core delivery
-stop or authorization to bypass HPC restrictions. Final source/CI/security and
-publication qualification remain active; no all-green remote CI assertion is
-made here. Live ownership stays private in `.local/execution-state.json`;
-historical cleanup below is not current global resource state.
+stop or authorization to bypass HPC restrictions. The complete qualification
+receipt is in `benchmarks/results/validation/release-qualification-v1.json`.
+All 14 owned Slurm allocations are finished (0.55417 allocated GPU-hours including
+failed diagnostics); no inference jobs, containers or forwards remain running.
+The dedicated authenticated SSH connection is preserved; local model storage and
+environments remain available. Private live ownership stays outside Git.
 
 ## Original prerelease execution record (2026-12-06; historical)
 
@@ -110,7 +112,8 @@ preloading) were fixed with regression coverage. Raw negative reports remain.
 
 ## Delivery status
 
-The full mission is **active again** after the user's completion correction.
+The original prerelease was reopened for the full acceptance pass. That work is
+now recorded in the validated core scope above.
 The statements below describe the original prerelease boundary, not the current
 project's completion. The live acceptance ledger is [remaining-requirements.md](remaining-requirements.md).
 New work includes real CPU scaling/policy/locality/overload and constrained-memory
